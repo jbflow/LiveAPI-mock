@@ -44,11 +44,16 @@ Add your own browser content with `Live._behaviors.add_browser_item(browser, "in
 ## Develop
 
 ```
-pip install -e . pytest
-pytest tests                                  # 130 tests
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python -m pytest tests -v
 LIVEAPI_STUBS=<stubs>/12.3.6/Live pytest tests/test_api_surface.py   # every stub member exists
-docker build -t mantra-liveapi-mock . && docker run --rm mantra-liveapi-mock   # Python 3.7
+docker build -t mantra-liveapi-mock . && docker run --rm mantra-liveapi-mock
 ```
+
+The Docker image runs the mock's test suite with its pinned test dependencies. The Mantra-wide
+pipeline also uses this mock when testing the Remote Script; passing either suite is not a real
+Ableton Live integration test.
 
 ## Limits
 
