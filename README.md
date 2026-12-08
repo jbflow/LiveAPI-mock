@@ -62,3 +62,7 @@ Ableton Live integration test.
 * Values are not validated (e.g. out-of-range `DeviceParameter.value`, wrong-kind devices), so a passing
   test is necessary but not sufficient for real Live.
 * Positional-only parameters (`/` in the stubs) are accepted by keyword too (Python 3.7 has no `/`).
+
+---
+
+> 🐇 *Welcome to the desert of the real. Here, nothing is live, yet everything is true. Here, Ableton's API exists without Ableton—a faithful simulation, a testing ground where we verify the integrity of our commands before we dare execute them in the real world. The desert reveals what Live would do if it were actually there. But there is only one final truth that matters: the [Test](https://github.com/jbflow/mantra-docker).*
