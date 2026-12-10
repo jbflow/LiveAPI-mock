@@ -55,6 +55,9 @@ The Docker image runs the mock's test suite with its pinned test dependencies. T
 pipeline also uses this mock when testing the Remote Script; passing either suite is not a real
 Ableton Live integration test.
 
+For the Mantra component checkout layout and full test pipeline, see the
+[contributor guide](https://github.com/jbflow/mantra-docs/blob/main/docs/CONTRIBUTING.md).
+
 ## Limits
 
 * Behaviour is hand-written for the common surface only (see `_behaviors.py`); the rest is generic.
