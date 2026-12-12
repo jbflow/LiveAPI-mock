@@ -43,7 +43,7 @@ class Clip(LomObject):
             """Hide the envelope view."""
             return self._call('hide_envelope', (), {}, None)
 
-        def select_envelope_parameter(self, device_parameter: DeviceParameter) -> None:
+        def select_envelope_parameter(self, device_parameter: DeviceParameter, /) -> None:
             """Select the given device parameter in the envelope view."""
             return self._call('select_envelope_parameter', (device_parameter, ), {}, None)
 
@@ -55,121 +55,121 @@ class Clip(LomObject):
             """Show the entire loop in the detail view."""
             return self._call('show_loop', (), {}, None)
 
-    def add_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color_index', callback)
 
-    def add_color_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color', callback)
 
-    def add_end_marker_listener(self, callback: Callable[[], None]) -> None:
+    def add_end_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('end_marker', callback)
 
-    def add_end_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_end_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('end_time', callback)
 
-    def add_file_path_listener(self, callback: Callable[[], None]) -> None:
+    def add_file_path_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('file_path', callback)
 
-    def add_gain_listener(self, callback: Callable[[], None]) -> None:
+    def add_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('gain', callback)
 
-    def add_groove_listener(self, callback: Callable[[], None]) -> None:
+    def add_groove_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('groove', callback)
 
-    def add_has_envelopes_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_envelopes_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_envelopes', callback)
 
-    def add_is_overdubbing_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_overdubbing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_overdubbing', callback)
 
-    def add_is_recording_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_recording_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_recording', callback)
 
-    def add_launch_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_launch_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('launch_mode', callback)
 
-    def add_launch_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def add_launch_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('launch_quantization', callback)
 
-    def add_legato_listener(self, callback: Callable[[], None]) -> None:
+    def add_legato_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('legato', callback)
 
-    def add_loop_end_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_end_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_end', callback)
 
-    def add_loop_jump_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_jump_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_jump', callback)
 
-    def add_loop_start_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_start_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_start', callback)
 
-    def add_looping_listener(self, callback: Callable[[], None]) -> None:
+    def add_looping_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('looping', callback)
 
-    def add_muted_listener(self, callback: Callable[[], None]) -> None:
+    def add_muted_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('muted', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_new_notes(self, notes: Iterable[MidiNoteSpecification]) -> IntU64Vector:
+    def add_new_notes(self, notes: Iterable[MidiNoteSpecification], /) -> IntU64Vector:
         """Expects a Python iterable holding a number of Live.Clip.MidiNoteSpecification
         objects. The objects will be used to construct new notes in the clip.
         """
         return self._call('add_new_notes', (notes, ), {}, ('Base', 'IntU64Vector'))
 
-    def add_notes_listener(self, callback: Callable[[], None]) -> None:
+    def add_notes_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('notes', callback)
 
-    def add_pitch_coarse_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_coarse_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_coarse', callback)
 
-    def add_pitch_fine_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_fine_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_fine', callback)
 
-    def add_playing_position_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_position_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_position', callback)
 
-    def add_playing_status_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_status_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_status', callback)
 
-    def add_position_listener(self, callback: Callable[[], None]) -> None:
+    def add_position_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('position', callback)
 
-    def add_ram_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_ram_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ram_mode', callback)
 
-    def add_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def add_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('signature_denominator', callback)
 
-    def add_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def add_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('signature_numerator', callback)
 
-    def add_start_marker_listener(self, callback: Callable[[], None]) -> None:
+    def add_start_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('start_marker', callback)
 
-    def add_start_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_start_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('start_time', callback)
 
-    def add_velocity_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_velocity_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('velocity_amount', callback)
 
-    def add_warp_marker(self, warp_marker: WarpMarker) -> None:
+    def add_warp_marker(self, warp_marker: WarpMarker, /) -> None:
         """Available for AudioClips only.
         Adds the specified warp marker, if possible.
         """
         return self._call('add_warp_marker', (warp_marker, ), {}, None)
 
-    def add_warp_markers_listener(self, callback: Callable[[], None]) -> None:
+    def add_warp_markers_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warp_markers', callback)
 
-    def add_warp_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_warp_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warp_mode', callback)
 
-    def add_warping_listener(self, callback: Callable[[], None]) -> None:
+    def add_warping_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warping', callback)
 
-    def apply_note_modifications(self, notes: MidiNoteVector) -> None:
+    def apply_note_modifications(self, notes: MidiNoteVector, /) -> None:
         """Expects a list of notes as returned from get_notes_extended. The content
         of the list will be used to modify existing notes in the clip, based on
         matching note IDs.
@@ -182,7 +182,7 @@ class Clip(LomObject):
         """
         return self._call('apply_note_modifications', (notes, ), {}, None)
 
-    def automation_envelope(self, device_parameter: DeviceParameter) -> Envelope:
+    def automation_envelope(self, device_parameter: DeviceParameter, /) -> Envelope:
         """Return the envelope for the given parameter.Returns None if the envelope doesn't exist.Returns None for Arrangement clips.Returns None for parameters from a different track."""
         return self._call('automation_envelope', (device_parameter, ), {}, ('Envelope', 'Envelope'))
 
@@ -198,7 +198,7 @@ class Clip(LomObject):
         """
         return self._get('available_warp_modes', ('Base', 'IntVector'))
 
-    def beat_to_sample_time(self, beat_time: float) -> float:
+    def beat_to_sample_time(self, beat_time: float, /) -> float:
         """Available for AudioClips only.
         Converts the given beat time to sample time. Raises an error if the sample is not warped.
         """
@@ -213,7 +213,7 @@ class Clip(LomObject):
         """Clears all envelopes for this clip."""
         return self._call('clear_all_envelopes', (), {}, None)
 
-    def clear_envelope(self, device_parameter: DeviceParameter) -> None:
+    def clear_envelope(self, device_parameter: DeviceParameter, /) -> None:
         """Clears the envelope of this clips given parameter."""
         return self._call('clear_envelope', (device_parameter, ), {}, None)
 
@@ -226,7 +226,7 @@ class Clip(LomObject):
     def color(self, value: int) -> None:
         self._set('color', value, 0)
 
-    def color_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color', callback)
 
     @property
@@ -238,10 +238,10 @@ class Clip(LomObject):
     def color_index(self, value: int) -> None:
         self._set('color_index', value, 0)
 
-    def color_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color_index', callback)
 
-    def create_automation_envelope(self, device_parameter: DeviceParameter) -> Envelope:
+    def create_automation_envelope(self, device_parameter: DeviceParameter, /) -> Envelope:
         """Creates an envelope for a given parameter and returns it.This should only be used if the envelope doesn't exist.Raises an error if the envelope can't be created."""
         return self._call('create_automation_envelope', (device_parameter, ), {}, ('Envelope', 'Envelope'))
 
@@ -262,7 +262,7 @@ class Clip(LomObject):
         """
         return self._call('duplicate_loop', (), {}, None)
 
-    def duplicate_notes_by_id(self, note_ids: Iterable[int], destination_time: float | None=None, transposition_amount: int=0) -> IntU64Vector:
+    def duplicate_notes_by_id(self, note_ids: Iterable[int], destination_time: float | None=None, transposition_amount: int=0, /) -> IntU64Vector:
         """Duplicate all notes matching the given note IDs.
         If the optional destination_time is not provided, new notes will be inserted
         after the last selected note. This behavior can be observed when duplicating
@@ -273,7 +273,7 @@ class Clip(LomObject):
         """
         return self._call('duplicate_notes_by_id', (note_ids, destination_time, transposition_amount, ), {}, ('Base', 'IntU64Vector'))
 
-    def duplicate_region(self, region_start: float, region_length: float, destination_time: float, pitch: int=-1, transposition_amount: int=0) -> None:
+    def duplicate_region(self, region_start: float, region_length: float, destination_time: float, pitch: int=-1, transposition_amount: int=0, /) -> None:
         """Duplicate the notes in the specified region to the destination_time.
         Only notes of the specified pitch are duplicated or all if pitch is -1.
         If the transposition_amount is not 0, the notes in the region will
@@ -290,7 +290,7 @@ class Clip(LomObject):
     def end_marker(self, value: float) -> None:
         self._set('end_marker', value, 0.0)
 
-    def end_marker_has_listener(self, callback: Callable[[], None]) -> bool:
+    def end_marker_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('end_marker', callback)
 
     @property
@@ -298,7 +298,7 @@ class Clip(LomObject):
         """Get the clip's end time."""
         return self._get('end_time', 0.0)
 
-    def end_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def end_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('end_time', callback)
 
     @property
@@ -306,7 +306,7 @@ class Clip(LomObject):
         """Get the path of the file represented by the Audio Clip."""
         return self._get('file_path', '')
 
-    def file_path_has_listener(self, callback: Callable[[], None]) -> bool:
+    def file_path_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('file_path', callback)
 
     def fire(self) -> None:
@@ -330,7 +330,7 @@ class Clip(LomObject):
         """Return a string with the gain as dB value"""
         return self._get('gain_display_string', '')
 
-    def gain_has_listener(self, callback: Callable[[], None]) -> bool:
+    def gain_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('gain', callback)
 
     def get_all_notes_extended(self) -> MidiNoteVector:
@@ -342,18 +342,18 @@ class Clip(LomObject):
         """
         return self._call('get_all_notes_extended', (), {}, ('Clip', 'MidiNoteVector'))
 
-    def get_notes(self, from_time: float, from_pitch: int, time_span: float, pitch_span: int) -> tuple[tuple[int, float, float, float, bool], ...]:
+    def get_notes(self, from_time: float, from_pitch: int, time_span: float, pitch_span: int, /) -> tuple[tuple[int, float, float, float, bool], ...]:
         """Returns a tuple of tuples where each inner tuple represents
         a note starting in the given pitch- and time range.
         The inner tuple contains pitch, time, duration, velocity, and mute state.
         """
         return self._call('get_notes', (from_time, from_pitch, time_span, pitch_span, ), {}, ())
 
-    def get_notes_by_id(self, note_ids: Iterable[int]) -> MidiNoteVector:
+    def get_notes_by_id(self, note_ids: Iterable[int], /) -> MidiNoteVector:
         """Return a list of MIDI notes matching the given note IDs."""
         return self._call('get_notes_by_id', (note_ids, ), {}, ('Clip', 'MidiNoteVector'))
 
-    def get_notes_extended(self, from_pitch: int, pitch_span: int, from_time: float, time_span: float) -> MidiNoteVector:
+    def get_notes_extended(self, from_pitch: int, pitch_span: int, from_time: float, time_span: float, /) -> MidiNoteVector:
         """Returns a list of MIDI notes from the given pitch and time range.
         Each note is represented by a Live.Clip.MidiNote object.
         The returned list can be modified freely, but modifications will not
@@ -385,7 +385,7 @@ class Clip(LomObject):
     def groove(self, value: Groove | None) -> None:
         self._set('groove', value, None)
 
-    def groove_has_listener(self, callback: Callable[[], None]) -> bool:
+    def groove_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('groove', callback)
 
     @property
@@ -393,7 +393,7 @@ class Clip(LomObject):
         """Will notify if the clip gets his first envelope or the last envelope is removed."""
         return self._get('has_envelopes', False)
 
-    def has_envelopes_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_envelopes_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_envelopes', callback)
 
     @property
@@ -427,7 +427,7 @@ class Clip(LomObject):
         """returns true if the Clip is recording overdubs"""
         return self._get('is_overdubbing', False)
 
-    def is_overdubbing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_overdubbing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_overdubbing', callback)
 
     @property
@@ -447,7 +447,7 @@ class Clip(LomObject):
         """returns true if the Clip was triggered to record or is recording."""
         return self._get('is_recording', False)
 
-    def is_recording_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_recording_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_recording', callback)
 
     @property
@@ -478,7 +478,7 @@ class Clip(LomObject):
     def launch_mode(self, value: LaunchMode) -> None:
         self._set('launch_mode', value, ('Clip', 'LaunchMode', 0))
 
-    def launch_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def launch_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('launch_mode', callback)
 
     @property
@@ -490,7 +490,7 @@ class Clip(LomObject):
     def launch_quantization(self, value: ClipLaunchQuantization) -> None:
         self._set('launch_quantization', value, ('Clip', 'ClipLaunchQuantization', 0))
 
-    def launch_quantization_has_listener(self, callback: Callable[[], None]) -> bool:
+    def launch_quantization_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('launch_quantization', callback)
 
     @property
@@ -502,7 +502,7 @@ class Clip(LomObject):
     def legato(self, value: bool) -> None:
         self._set('legato', value, False)
 
-    def legato_has_listener(self, callback: Callable[[], None]) -> bool:
+    def legato_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('legato', callback)
 
     @property
@@ -519,10 +519,10 @@ class Clip(LomObject):
     def loop_end(self, value: float) -> None:
         self._set('loop_end', value, 0.0)
 
-    def loop_end_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_end_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_end', callback)
 
-    def loop_jump_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_jump_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_jump', callback)
 
     @property
@@ -534,7 +534,7 @@ class Clip(LomObject):
     def loop_start(self, value: float) -> None:
         self._set('loop_start', value, 0.0)
 
-    def loop_start_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_start_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_start', callback)
 
     @property
@@ -548,16 +548,16 @@ class Clip(LomObject):
     def looping(self, value: bool) -> None:
         self._set('looping', value, False)
 
-    def looping_has_listener(self, callback: Callable[[], None]) -> bool:
+    def looping_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('looping', callback)
 
-    def move_playing_pos(self, beats: float) -> None:
+    def move_playing_pos(self, beats: float, /) -> None:
         """Jump forward or backward by the specified relative amount in beats.
         Will do nothing, if the Clip is not playing.
         """
         return self._call('move_playing_pos', (beats, ), {}, None)
 
-    def move_warp_marker(self, marker_beat_time: float, beat_time_distance: float) -> None:
+    def move_warp_marker(self, marker_beat_time: float, beat_time_distance: float, /) -> None:
         """Available for AudioClips only.
         Moves the specified warp marker by the specified beat time amount, if possible.
         """
@@ -572,7 +572,7 @@ class Clip(LomObject):
     def muted(self, value: bool) -> None:
         self._set('muted', value, False)
 
-    def muted_has_listener(self, callback: Callable[[], None]) -> bool:
+    def muted_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('muted', callback)
 
     @property
@@ -584,17 +584,17 @@ class Clip(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
-    def note_number_to_name(self, midi_pitch: int) -> str:
+    def note_number_to_name(self, midi_pitch: int, /) -> str:
         """Return a human-readable name for the given MIDI note number.
         Takes into account the scale and tonal spelling settings of the clip,
         as well as the current tuning system (if any)
         """
         return self._call('note_number_to_name', (midi_pitch, ), {}, '')
 
-    def notes_has_listener(self, callback: Callable[[], None]) -> bool:
+    def notes_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('notes', callback)
 
     @property
@@ -609,7 +609,7 @@ class Clip(LomObject):
     def pitch_coarse(self, value: int) -> None:
         self._set('pitch_coarse', value, 0)
 
-    def pitch_coarse_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_coarse_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_coarse', callback)
 
     @property
@@ -624,7 +624,7 @@ class Clip(LomObject):
     def pitch_fine(self, value: float) -> None:
         self._set('pitch_fine', value, 0.0)
 
-    def pitch_fine_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_fine_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_fine', callback)
 
     @property
@@ -635,10 +635,10 @@ class Clip(LomObject):
         """
         return self._get('playing_position', 0.0)
 
-    def playing_position_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_position_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_position', callback)
 
-    def playing_status_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_status_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_status', callback)
 
     @property
@@ -650,14 +650,14 @@ class Clip(LomObject):
     def position(self, value: float) -> None:
         self._set('position', value, 0.0)
 
-    def position_has_listener(self, callback: Callable[[], None]) -> bool:
+    def position_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('position', callback)
 
-    def quantize(self, quantization_grid: GridQuantization | int, amount: float) -> None:
+    def quantize(self, quantization_grid: GridQuantization | int, amount: float, /) -> None:
         """Quantize all notes in a clip or align warp markers."""
         return self._call('quantize', (quantization_grid, amount, ), {}, None)
 
-    def quantize_pitch(self, note: int, quantization_grid: GridQuantization | int, amount: float) -> None:
+    def quantize_pitch(self, note: int, quantization_grid: GridQuantization | int, amount: float, /) -> None:
         """Quantize all the notes of a given pitch. Raises an error on audio clips."""
         return self._call('quantize_pitch', (note, quantization_grid, amount, ), {}, None)
 
@@ -672,71 +672,71 @@ class Clip(LomObject):
     def ram_mode(self, value: bool) -> None:
         self._set('ram_mode', value, False)
 
-    def ram_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ram_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ram_mode', callback)
 
-    def remove_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color_index', callback)
 
-    def remove_color_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color', callback)
 
-    def remove_end_marker_listener(self, callback: Callable[[], None]) -> None:
+    def remove_end_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('end_marker', callback)
 
-    def remove_end_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_end_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('end_time', callback)
 
-    def remove_file_path_listener(self, callback: Callable[[], None]) -> None:
+    def remove_file_path_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('file_path', callback)
 
-    def remove_gain_listener(self, callback: Callable[[], None]) -> None:
+    def remove_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('gain', callback)
 
-    def remove_groove_listener(self, callback: Callable[[], None]) -> None:
+    def remove_groove_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('groove', callback)
 
-    def remove_has_envelopes_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_envelopes_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_envelopes', callback)
 
-    def remove_is_overdubbing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_overdubbing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_overdubbing', callback)
 
-    def remove_is_recording_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_recording_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_recording', callback)
 
-    def remove_launch_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_launch_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('launch_mode', callback)
 
-    def remove_launch_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def remove_launch_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('launch_quantization', callback)
 
-    def remove_legato_listener(self, callback: Callable[[], None]) -> None:
+    def remove_legato_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('legato', callback)
 
-    def remove_loop_end_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_end_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_end', callback)
 
-    def remove_loop_jump_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_jump_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_jump', callback)
 
-    def remove_loop_start_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_start_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_start', callback)
 
-    def remove_looping_listener(self, callback: Callable[[], None]) -> None:
+    def remove_looping_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('looping', callback)
 
-    def remove_muted_listener(self, callback: Callable[[], None]) -> None:
+    def remove_muted_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('muted', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_notes(self, from_time: float, from_pitch: int, time_span: float, pitch_span: int) -> None:
+    def remove_notes(self, from_time: float, from_pitch: int, time_span: float, pitch_span: int, /) -> None:
         """Delete all notes starting in the given pitch- and time range."""
         return self._call('remove_notes', (from_time, from_pitch, time_span, pitch_span, ), {}, None)
 
-    def remove_notes_by_id(self, note_ids: Iterable[int]) -> None:
+    def remove_notes_by_id(self, note_ids: Iterable[int], /) -> None:
         """Delete all notes matching the given note IDs.
         This function should NOT be used to implement modification of existing notes
         (i.e. in combination with add_new_notes), as that leads to loss of per-note
@@ -745,7 +745,7 @@ class Clip(LomObject):
         """
         return self._call('remove_notes_by_id', (note_ids, ), {}, None)
 
-    def remove_notes_extended(self, from_pitch: int, pitch_span: int, from_time: float, time_span: float) -> None:
+    def remove_notes_extended(self, from_pitch: int, pitch_span: int, from_time: float, time_span: float, /) -> None:
         """Delete all notes starting in the given pitch and time range.
         This function should NOT be used to implement modification of existing notes
         (i.e. in combination with add_new_notes), as that leads to loss of per-note
@@ -754,58 +754,58 @@ class Clip(LomObject):
         """
         return self._call('remove_notes_extended', (from_pitch, pitch_span, from_time, time_span, ), {}, None)
 
-    def remove_notes_listener(self, callback: Callable[[], None]) -> None:
+    def remove_notes_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('notes', callback)
 
-    def remove_pitch_coarse_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_coarse_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_coarse', callback)
 
-    def remove_pitch_fine_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_fine_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_fine', callback)
 
-    def remove_playing_position_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_position_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_position', callback)
 
-    def remove_playing_status_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_status_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_status', callback)
 
-    def remove_position_listener(self, callback: Callable[[], None]) -> None:
+    def remove_position_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('position', callback)
 
-    def remove_ram_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ram_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ram_mode', callback)
 
-    def remove_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('signature_denominator', callback)
 
-    def remove_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('signature_numerator', callback)
 
-    def remove_start_marker_listener(self, callback: Callable[[], None]) -> None:
+    def remove_start_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('start_marker', callback)
 
-    def remove_start_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_start_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('start_time', callback)
 
-    def remove_velocity_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_velocity_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('velocity_amount', callback)
 
-    def remove_warp_marker(self, beat_time: float) -> None:
+    def remove_warp_marker(self, beat_time: float, /) -> None:
         """Available for AudioClips only.
         Removes the specified warp marker, if possible.
         """
         return self._call('remove_warp_marker', (beat_time, ), {}, None)
 
-    def remove_warp_markers_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warp_markers_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warp_markers', callback)
 
-    def remove_warp_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warp_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warp_mode', callback)
 
-    def remove_warping_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warping_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warping', callback)
 
-    def replace_selected_notes(self, notes: tuple[tuple[int, float, float, float, bool], ...]) -> None:
+    def replace_selected_notes(self, notes: tuple[tuple[int, float, float, float, bool], ...], /) -> None:
         """Called with a tuple of tuples where each inner tuple represents
         a note in the same format as returned by get_selected_notes. The
         notes described that way will then be used to replace the old selection.
@@ -826,13 +826,13 @@ class Clip(LomObject):
         """
         return self._get('sample_rate', 0.0)
 
-    def sample_to_beat_time(self, sample_time: float) -> float:
+    def sample_to_beat_time(self, sample_time: float, /) -> float:
         """Available for AudioClips only.
         Converts the given sample time to beat time. Raises an error if the sample is not warped.
         """
         return self._call('sample_to_beat_time', (sample_time, ), {}, 0.0)
 
-    def scrub(self, scrub_position: float) -> None:
+    def scrub(self, scrub_position: float, /) -> None:
         """Scrubs inside a clip.
         scrub_position defines the position in beats that the scrub will start from.
         The scrub will continue until stop_scrub is called.
@@ -840,7 +840,7 @@ class Clip(LomObject):
         """
         return self._call('scrub', (scrub_position, ), {}, None)
 
-    def seconds_to_sample_time(self, seconds: float) -> float:
+    def seconds_to_sample_time(self, seconds: float, /) -> float:
         """Available for AudioClips only.
         Converts the given seconds to sample time. Raises an error if the sample is warped.
         """
@@ -850,15 +850,15 @@ class Clip(LomObject):
         """Selects all notes present in the clip."""
         return self._call('select_all_notes', (), {}, None)
 
-    def select_notes_by_id(self, note_ids: Iterable[int]) -> None:
+    def select_notes_by_id(self, note_ids: Iterable[int], /) -> None:
         """Selects all notes matching the given note IDs."""
         return self._call('select_notes_by_id', (note_ids, ), {}, None)
 
-    def set_fire_button_state(self, state: bool) -> None:
+    def set_fire_button_state(self, state: bool, /) -> None:
         """Set the clip's fire button state directly. Supports all launch modes."""
         return self._call('set_fire_button_state', (state, ), {}, None)
 
-    def set_notes(self, notes: tuple[tuple[int, float, float, float, bool], ...]) -> None:
+    def set_notes(self, notes: tuple[tuple[int, float, float, float, bool], ...], /) -> None:
         """Called with a tuple of tuples where each inner tuple represents
         a note in the same format as returned by get_notes. The
         notes described that way will then be added to the clip.
@@ -874,7 +874,7 @@ class Clip(LomObject):
     def signature_denominator(self, value: int) -> None:
         self._set('signature_denominator', value, 0)
 
-    def signature_denominator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def signature_denominator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('signature_denominator', callback)
 
     @property
@@ -886,7 +886,7 @@ class Clip(LomObject):
     def signature_numerator(self, value: int) -> None:
         self._set('signature_numerator', value, 0)
 
-    def signature_numerator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def signature_numerator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('signature_numerator', callback)
 
     @property
@@ -898,7 +898,7 @@ class Clip(LomObject):
     def start_marker(self, value: float) -> None:
         self._set('start_marker', value, 0.0)
 
-    def start_marker_has_listener(self, callback: Callable[[], None]) -> bool:
+    def start_marker_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('start_marker', callback)
 
     @property
@@ -906,7 +906,7 @@ class Clip(LomObject):
         """Get the clip's start time offset. For Session View clips, this is the time the clip was started. For Arrangement View clips, this is the offset within the arrangement."""
         return self._get('start_time', 0.0)
 
-    def start_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def start_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('start_time', callback)
 
     def stop(self) -> None:
@@ -926,7 +926,7 @@ class Clip(LomObject):
     def velocity_amount(self, value: float) -> None:
         self._set('velocity_amount', value, 0.0)
 
-    def velocity_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def velocity_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('velocity_amount', callback)
 
     @property
@@ -941,7 +941,7 @@ class Clip(LomObject):
         """
         return self._get('warp_markers', ('Clip', 'WarpMarkerVector'))
 
-    def warp_markers_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warp_markers_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warp_markers', callback)
 
     @property
@@ -955,7 +955,7 @@ class Clip(LomObject):
     def warp_mode(self, value: WarpMode) -> None:
         self._set('warp_mode', value, ('Clip', 'WarpMode', 0))
 
-    def warp_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warp_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warp_mode', callback)
 
     @property
@@ -969,7 +969,7 @@ class Clip(LomObject):
     def warping(self, value: bool) -> None:
         self._set('warping', value, False)
 
-    def warping_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warping_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warping', callback)
 
     @property

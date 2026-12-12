@@ -12,25 +12,25 @@ class Song(LomObject):
     """This class represents a Live set."""
     class View(LomObject):
         """Representing the view aspects of a Live document: The Session and Arrangerview."""
-        def add_detail_clip_listener(self, callback: Callable[[], None]) -> None:
+        def add_detail_clip_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('detail_clip', callback)
 
-        def add_draw_mode_listener(self, callback: Callable[[], None]) -> None:
+        def add_draw_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('draw_mode', callback)
 
-        def add_follow_song_listener(self, callback: Callable[[], None]) -> None:
+        def add_follow_song_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('follow_song', callback)
 
-        def add_selected_chain_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_chain_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_chain', callback)
 
-        def add_selected_parameter_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_parameter_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_parameter', callback)
 
-        def add_selected_scene_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_scene_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_scene', callback)
 
-        def add_selected_track_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_track_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_track', callback)
 
         @property
@@ -47,7 +47,7 @@ class Song(LomObject):
         def detail_clip(self, value: Clip | None) -> None:
             self._set('detail_clip', value, None)
 
-        def detail_clip_has_listener(self, callback: Callable[[], None]) -> bool:
+        def detail_clip_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('detail_clip', callback)
 
         @property
@@ -59,7 +59,7 @@ class Song(LomObject):
         def draw_mode(self, value: bool) -> None:
             self._set('draw_mode', value, False)
 
-        def draw_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+        def draw_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('draw_mode', callback)
 
         @property
@@ -71,7 +71,7 @@ class Song(LomObject):
         def follow_song(self, value: bool) -> None:
             self._set('follow_song', value, False)
 
-        def follow_song_has_listener(self, callback: Callable[[], None]) -> bool:
+        def follow_song_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('follow_song', callback)
 
         @property
@@ -83,28 +83,28 @@ class Song(LomObject):
         def highlighted_clip_slot(self, value: ClipSlot) -> None:
             self._set('highlighted_clip_slot', value, ('ClipSlot', 'ClipSlot'))
 
-        def remove_detail_clip_listener(self, callback: Callable[[], None]) -> None:
+        def remove_detail_clip_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('detail_clip', callback)
 
-        def remove_draw_mode_listener(self, callback: Callable[[], None]) -> None:
+        def remove_draw_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('draw_mode', callback)
 
-        def remove_follow_song_listener(self, callback: Callable[[], None]) -> None:
+        def remove_follow_song_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('follow_song', callback)
 
-        def remove_selected_chain_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_chain_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_chain', callback)
 
-        def remove_selected_parameter_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_parameter_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_parameter', callback)
 
-        def remove_selected_scene_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_scene_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_scene', callback)
 
-        def remove_selected_track_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_track_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_track', callback)
 
-        def select_device(self, device: Device, should_appoint_device: bool=True) -> None:
+        def select_device(self, device: Device, should_appoint_device: bool=True, /) -> None:
             """Select the given device."""
             return self._call('select_device', (device, should_appoint_device, ), {}, None)
 
@@ -117,7 +117,7 @@ class Song(LomObject):
         def selected_chain(self, value: Chain | None) -> None:
             self._set('selected_chain', value, None)
 
-        def selected_chain_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_chain_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_chain', callback)
 
         @property
@@ -125,7 +125,7 @@ class Song(LomObject):
             """Get the currently selected device parameter."""
             return self._get('selected_parameter', None)
 
-        def selected_parameter_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_parameter_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_parameter', callback)
 
         @property
@@ -137,7 +137,7 @@ class Song(LomObject):
         def selected_scene(self, value: Scene) -> None:
             self._set('selected_scene', value, ('Scene', 'Scene'))
 
-        def selected_scene_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_scene_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_scene', callback)
 
         @property
@@ -149,154 +149,154 @@ class Song(LomObject):
         def selected_track(self, value: Track) -> None:
             self._set('selected_track', value, ('Track', 'Track'))
 
-        def selected_track_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_track_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_track', callback)
 
-    def add_appointed_device_listener(self, callback: Callable[[], None]) -> None:
+    def add_appointed_device_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('appointed_device', callback)
 
-    def add_arrangement_overdub_listener(self, callback: Callable[[], None]) -> None:
+    def add_arrangement_overdub_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('arrangement_overdub', callback)
 
-    def add_back_to_arranger_listener(self, callback: Callable[[], None]) -> None:
+    def add_back_to_arranger_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('back_to_arranger', callback)
 
-    def add_can_capture_midi_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_capture_midi_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_capture_midi', callback)
 
-    def add_can_jump_to_next_cue_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_jump_to_next_cue_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_jump_to_next_cue', callback)
 
-    def add_can_jump_to_prev_cue_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_jump_to_prev_cue_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_jump_to_prev_cue', callback)
 
-    def add_clip_trigger_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def add_clip_trigger_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('clip_trigger_quantization', callback)
 
-    def add_count_in_duration_listener(self, callback: Callable[[], None]) -> None:
+    def add_count_in_duration_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('count_in_duration', callback)
 
-    def add_cue_points_listener(self, callback: Callable[[], None]) -> None:
+    def add_cue_points_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('cue_points', callback)
 
-    def add_current_song_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_song_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_song_time', callback)
 
-    def add_data_listener(self, callback: Callable[[], None]) -> None:
+    def add_data_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('data', callback)
 
-    def add_exclusive_arm_listener(self, callback: Callable[[], None]) -> None:
+    def add_exclusive_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('exclusive_arm', callback)
 
-    def add_groove_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_groove_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('groove_amount', callback)
 
-    def add_is_ableton_link_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_ableton_link_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_ableton_link_enabled', callback)
 
-    def add_is_ableton_link_start_stop_sync_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_ableton_link_start_stop_sync_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_ableton_link_start_stop_sync_enabled', callback)
 
-    def add_is_counting_in_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_counting_in_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_counting_in', callback)
 
-    def add_is_playing_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_playing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_playing', callback)
 
-    def add_loop_length_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_length_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_length', callback)
 
-    def add_loop_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop', callback)
 
-    def add_loop_start_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_start_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_start', callback)
 
-    def add_metronome_listener(self, callback: Callable[[], None]) -> None:
+    def add_metronome_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('metronome', callback)
 
-    def add_midi_recording_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_recording_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_recording_quantization', callback)
 
-    def add_nudge_down_listener(self, callback: Callable[[], None]) -> None:
+    def add_nudge_down_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('nudge_down', callback)
 
-    def add_nudge_up_listener(self, callback: Callable[[], None]) -> None:
+    def add_nudge_up_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('nudge_up', callback)
 
-    def add_overdub_listener(self, callback: Callable[[], None]) -> None:
+    def add_overdub_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('overdub', callback)
 
-    def add_punch_in_listener(self, callback: Callable[[], None]) -> None:
+    def add_punch_in_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('punch_in', callback)
 
-    def add_punch_out_listener(self, callback: Callable[[], None]) -> None:
+    def add_punch_out_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('punch_out', callback)
 
-    def add_re_enable_automation_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_re_enable_automation_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('re_enable_automation_enabled', callback)
 
-    def add_record_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_record_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('record_mode', callback)
 
-    def add_return_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def add_return_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('return_tracks', callback)
 
-    def add_root_note_listener(self, callback: Callable[[], None]) -> None:
+    def add_root_note_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('root_note', callback)
 
-    def add_scale_information_listener(self, callback: Callable[[], None]) -> None:
+    def add_scale_information_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('scale_information', callback)
 
-    def add_scale_intervals_listener(self, callback: Callable[[], None]) -> None:
+    def add_scale_intervals_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('scale_intervals', callback)
 
-    def add_scale_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_scale_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('scale_mode', callback)
 
-    def add_scale_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_scale_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('scale_name', callback)
 
-    def add_scenes_listener(self, callback: Callable[[], None]) -> None:
+    def add_scenes_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('scenes', callback)
 
-    def add_session_automation_record_listener(self, callback: Callable[[], None]) -> None:
+    def add_session_automation_record_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('session_automation_record', callback)
 
-    def add_session_record_listener(self, callback: Callable[[], None]) -> None:
+    def add_session_record_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('session_record', callback)
 
-    def add_session_record_status_listener(self, callback: Callable[[], None]) -> None:
+    def add_session_record_status_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('session_record_status', callback)
 
-    def add_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def add_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('signature_denominator', callback)
 
-    def add_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def add_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('signature_numerator', callback)
 
-    def add_song_length_listener(self, callback: Callable[[], None]) -> None:
+    def add_song_length_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('song_length', callback)
 
-    def add_start_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_start_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('start_time', callback)
 
-    def add_swing_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_swing_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('swing_amount', callback)
 
-    def add_tempo_follower_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_tempo_follower_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tempo_follower_enabled', callback)
 
-    def add_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def add_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tempo', callback)
 
-    def add_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def add_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tracks', callback)
 
-    def add_tuning_system_listener(self, callback: Callable[[], None]) -> None:
+    def add_tuning_system_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tuning_system', callback)
 
-    def add_visible_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def add_visible_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('visible_tracks', callback)
 
     @property
@@ -308,7 +308,7 @@ class Song(LomObject):
     def appointed_device(self, value: Device | None) -> None:
         self._set('appointed_device', value, None)
 
-    def appointed_device_has_listener(self, callback: Callable[[], None]) -> bool:
+    def appointed_device_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('appointed_device', callback)
 
     @property
@@ -320,7 +320,7 @@ class Song(LomObject):
     def arrangement_overdub(self, value: bool) -> None:
         self._set('arrangement_overdub', value, False)
 
-    def arrangement_overdub_has_listener(self, callback: Callable[[], None]) -> bool:
+    def arrangement_overdub_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('arrangement_overdub', callback)
 
     @property
@@ -334,7 +334,7 @@ class Song(LomObject):
     def back_to_arranger(self, value: bool) -> None:
         self._set('back_to_arranger', value, False)
 
-    def back_to_arranger_has_listener(self, callback: Callable[[], None]) -> bool:
+    def back_to_arranger_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('back_to_arranger', callback)
 
     def begin_undo_step(self) -> None:
@@ -345,7 +345,7 @@ class Song(LomObject):
         """Get whether there currently is material to be captured on any tracks."""
         return self._get('can_capture_midi', False)
 
-    def can_capture_midi_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_capture_midi_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_capture_midi', callback)
 
     @property
@@ -355,7 +355,7 @@ class Song(LomObject):
         """
         return self._get('can_jump_to_next_cue', False)
 
-    def can_jump_to_next_cue_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_jump_to_next_cue_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_jump_to_next_cue', callback)
 
     @property
@@ -365,7 +365,7 @@ class Song(LomObject):
         """
         return self._get('can_jump_to_prev_cue', False)
 
-    def can_jump_to_prev_cue_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_jump_to_prev_cue_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_jump_to_prev_cue', callback)
 
     @property
@@ -383,13 +383,13 @@ class Song(LomObject):
         """Get the canonical parent of the song."""
         return self._get('canonical_parent', None)
 
-    def capture_and_insert_scene(self, capture_mode: CaptureMode | int=0) -> None:
+    def capture_and_insert_scene(self, capture_mode: CaptureMode | int=0, /) -> None:
         """Capture currently playing clips and insert them as a new scene after
         the selected scene. Raises a runtime error if creating a new scene would exceed the limitations.
         """
         return self._call('capture_and_insert_scene', (capture_mode, ), {}, None)
 
-    def capture_midi(self, destination: CaptureDestination | int=0) -> None:
+    def capture_midi(self, destination: CaptureDestination | int=0, /) -> None:
         """Capture recently played MIDI material from audible tracks.
         If no Destination is given or Destination is set to CaptureDestination.auto, the captured material is inserted into the Session or Arrangement depending on which is visible.
         If Destination is set to CaptureDestination.session or CaptureDestination.arrangement, inserts the material into Session or Arrangement, respectively.
@@ -408,7 +408,7 @@ class Song(LomObject):
     def clip_trigger_quantization(self, value: Quantization) -> None:
         self._set('clip_trigger_quantization', value, ('Song', 'Quantization', 0))
 
-    def clip_trigger_quantization_has_listener(self, callback: Callable[[], None]) -> bool:
+    def clip_trigger_quantization_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('clip_trigger_quantization', callback)
 
     def continue_playing(self) -> None:
@@ -422,17 +422,17 @@ class Song(LomObject):
         """
         return self._get('count_in_duration', 0)
 
-    def count_in_duration_has_listener(self, callback: Callable[[], None]) -> bool:
+    def count_in_duration_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('count_in_duration', callback)
 
-    def create_audio_track(self, index: int | None=None) -> Track:
+    def create_audio_track(self, index: int | None=None, /) -> Track:
         """Create a new audio track at the optional given index and return it.If the index is -1,
         the new track is added at the end. It will create a default audio track if possible.
         If the index is invalid or the new track would exceed the limitations, a limitation error is raised.If the index is missing, the track is created after the last selected item
         """
         return self._call('create_audio_track', (index, ), {}, ('Track', 'Track'))
 
-    def create_midi_track(self, index: int | None=None) -> Track:
+    def create_midi_track(self, index: int | None=None, /) -> Track:
         """Create a new midi track at the optional given index and return it.If the index is -1,
         the new track is added at the end.It will create a default midi track if possible.
         If the index is invalid or the new track would exceed the limitations, a limitation error is raised.If the index is missing, the track is created after the last selected item
@@ -446,7 +446,7 @@ class Song(LomObject):
         """
         return self._call('create_return_track', (), {}, ('Track', 'Track'))
 
-    def create_scene(self, index: int) -> Scene:
+    def create_scene(self, index: int, /) -> Scene:
         """Create a new scene at the given index. If the index is -1,
         the new scene is added at the end. If the index is invalid or
         the new scene would exceed the limitations, a limitation error is raised.
@@ -458,7 +458,7 @@ class Song(LomObject):
         """Const access to a list of all cue points of the Live Song."""
         return self._get('cue_points', ('Base', 'Vector'))
 
-    def cue_points_has_listener(self, callback: Callable[[], None]) -> bool:
+    def cue_points_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('cue_points', callback)
 
     @property
@@ -470,37 +470,37 @@ class Song(LomObject):
     def current_song_time(self, value: float) -> None:
         self._set('current_song_time', value, 0.0)
 
-    def current_song_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_song_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_song_time', callback)
 
-    def data_has_listener(self, callback: Callable[[], None]) -> bool:
+    def data_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('data', callback)
 
-    def delete_return_track(self, index: int) -> None:
+    def delete_return_track(self, index: int, /) -> None:
         """Delete the return track with the given index. If no track with this index
         exists, an exception will be raised.
         """
         return self._call('delete_return_track', (index, ), {}, None)
 
-    def delete_scene(self, index: int) -> None:
+    def delete_scene(self, index: int, /) -> None:
         """Delete the scene with the given index. If no scene with this index
         exists, an exception will be raised.
         """
         return self._call('delete_scene', (index, ), {}, None)
 
-    def delete_track(self, index: int) -> None:
+    def delete_track(self, index: int, /) -> None:
         """Delete the track with the given index. If no track with this index
         exists, an exception will be raised.
         """
         return self._call('delete_track', (index, ), {}, None)
 
-    def duplicate_scene(self, index: int) -> None:
+    def duplicate_scene(self, index: int, /) -> None:
         """Duplicates a scene and selects the new one.
         Raises a limitation error if creating a new scene would exceed the limitations.
         """
         return self._call('duplicate_scene', (index, ), {}, None)
 
-    def duplicate_track(self, index: int) -> None:
+    def duplicate_track(self, index: int, /) -> None:
         """Duplicates a track and selects the new one.
         If the track is inside a folded group track, the group track is unfolded.
         Raises a limitation error if creating a new track would exceed the limitations.
@@ -515,7 +515,7 @@ class Song(LomObject):
         """Get if Tracks should be armed exclusively by default."""
         return self._get('exclusive_arm', False)
 
-    def exclusive_arm_has_listener(self, callback: Callable[[], None]) -> bool:
+    def exclusive_arm_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('exclusive_arm', callback)
 
     @property
@@ -528,7 +528,7 @@ class Song(LomObject):
         """Get the current Live Set's path on disk."""
         return self._get('file_path', '')
 
-    def find_device_position(self, device: Device, target: Track | Chain, target_position: int) -> int:
+    def find_device_position(self, device: Device, target: Track | Chain, target_position: int, /) -> int:
         """Returns the closest possible position to the given target, where the
         device can be inserted. If inserting is not possible at all (i.e. if
         the device type is wrong), -1 is returned.
@@ -559,13 +559,13 @@ class Song(LomObject):
         """
         return self._call('get_current_beats_song_time', (), {}, ('Song', 'BeatTime'))
 
-    def get_current_smpte_song_time(self, smpte_format: int) -> SmptTime:
+    def get_current_smpte_song_time(self, smpte_format: int, /) -> SmptTime:
         """Get const access to the songs current playing position, by specifying
         the SMPTE format in which you would like to receive the time.
         """
         return self._call('get_current_smpte_song_time', (smpte_format, ), {}, ('Song', 'SmptTime'))
 
-    def get_data(self, key: str, default_value: Any) -> Any:
+    def get_data(self, key: str, default_value: Any, /) -> Any:
         """Get data for the given key, that was previously stored using set_data."""
         return self._call('get_data', (key, default_value, ), {}, None)
 
@@ -580,7 +580,7 @@ class Song(LomObject):
     def groove_amount(self, value: float) -> None:
         self._set('groove_amount', value, 0.0)
 
-    def groove_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def groove_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('groove_amount', callback)
 
     @property
@@ -597,7 +597,7 @@ class Song(LomObject):
     def is_ableton_link_enabled(self, value: bool) -> None:
         self._set('is_ableton_link_enabled', value, False)
 
-    def is_ableton_link_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_ableton_link_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_ableton_link_enabled', callback)
 
     @property
@@ -609,7 +609,7 @@ class Song(LomObject):
     def is_ableton_link_start_stop_sync_enabled(self, value: bool) -> None:
         self._set('is_ableton_link_start_stop_sync_enabled', value, False)
 
-    def is_ableton_link_start_stop_sync_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_ableton_link_start_stop_sync_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_ableton_link_start_stop_sync_enabled', callback)
 
     @property
@@ -617,7 +617,7 @@ class Song(LomObject):
         """Get whether currently counting in."""
         return self._get('is_counting_in', False)
 
-    def is_counting_in_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_counting_in_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_counting_in', callback)
 
     def is_cue_point_selected(self) -> bool:
@@ -633,10 +633,10 @@ class Song(LomObject):
     def is_playing(self, value: bool) -> None:
         self._set('is_playing', value, False)
 
-    def is_playing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_playing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_playing', callback)
 
-    def jump_by(self, beats: float) -> None:
+    def jump_by(self, beats: float, /) -> None:
         """Set a new playing pos, relative to the current one."""
         return self._call('jump_by', (beats, ), {}, None)
 
@@ -667,7 +667,7 @@ class Song(LomObject):
     def loop(self, value: bool) -> None:
         self._set('loop', value, False)
 
-    def loop_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop', callback)
 
     @property
@@ -679,7 +679,7 @@ class Song(LomObject):
     def loop_length(self, value: float) -> None:
         self._set('loop_length', value, 0.0)
 
-    def loop_length_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_length_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_length', callback)
 
     @property
@@ -691,7 +691,7 @@ class Song(LomObject):
     def loop_start(self, value: float) -> None:
         self._set('loop_start', value, 0.0)
 
-    def loop_start_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_start_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_start', callback)
 
     @property
@@ -708,7 +708,7 @@ class Song(LomObject):
     def metronome(self, value: bool) -> None:
         self._set('metronome', value, False)
 
-    def metronome_has_listener(self, callback: Callable[[], None]) -> bool:
+    def metronome_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('metronome', callback)
 
     @property
@@ -722,10 +722,10 @@ class Song(LomObject):
     def midi_recording_quantization(self, value: RecordingQuantization) -> None:
         self._set('midi_recording_quantization', value, ('Song', 'RecordingQuantization', 0))
 
-    def midi_recording_quantization_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_recording_quantization_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_recording_quantization', callback)
 
-    def move_device(self, device: Device, target: Track | Chain, target_position: int) -> int:
+    def move_device(self, device: Device, target: Track | Chain, target_position: int, /) -> int:
         """Move a device into the target at the given position, where 0 moves it before the first device and len(devices) moves it to the end of the device chain.If the device cannot be moved to this position, the nearest possible position is chosen. If the device type is not valid, a runtime error is raised.Returns the index, where the device was moved to."""
         return self._call('move_device', (device, target, target_position, ), {}, 0)
 
@@ -743,7 +743,7 @@ class Song(LomObject):
     def nudge_down(self, value: bool) -> None:
         self._set('nudge_down', value, False)
 
-    def nudge_down_has_listener(self, callback: Callable[[], None]) -> bool:
+    def nudge_down_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('nudge_down', callback)
 
     @property
@@ -755,7 +755,7 @@ class Song(LomObject):
     def nudge_up(self, value: bool) -> None:
         self._set('nudge_up', value, False)
 
-    def nudge_up_has_listener(self, callback: Callable[[], None]) -> bool:
+    def nudge_up_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('nudge_up', callback)
 
     @property
@@ -769,7 +769,7 @@ class Song(LomObject):
     def overdub(self, value: bool) -> None:
         self._set('overdub', value, False)
 
-    def overdub_has_listener(self, callback: Callable[[], None]) -> bool:
+    def overdub_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('overdub', callback)
 
     def play_selection(self) -> None:
@@ -789,7 +789,7 @@ class Song(LomObject):
     def punch_in(self, value: bool) -> None:
         self._set('punch_in', value, False)
 
-    def punch_in_has_listener(self, callback: Callable[[], None]) -> bool:
+    def punch_in_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('punch_in', callback)
 
     @property
@@ -803,7 +803,7 @@ class Song(LomObject):
     def punch_out(self, value: bool) -> None:
         self._set('punch_out', value, False)
 
-    def punch_out_has_listener(self, callback: Callable[[], None]) -> bool:
+    def punch_out_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('punch_out', callback)
 
     def re_enable_automation(self) -> None:
@@ -815,7 +815,7 @@ class Song(LomObject):
         """Returns true if some automated parameter has been overriden"""
         return self._get('re_enable_automation_enabled', False)
 
-    def re_enable_automation_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def re_enable_automation_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('re_enable_automation_enabled', callback)
 
     @property
@@ -827,158 +827,158 @@ class Song(LomObject):
     def record_mode(self, value: bool) -> None:
         self._set('record_mode', value, False)
 
-    def record_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def record_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('record_mode', callback)
 
     def redo(self) -> str:
         """Redo the last action that was undone."""
         return self._call('redo', (), {}, '')
 
-    def remove_appointed_device_listener(self, callback: Callable[[], None]) -> None:
+    def remove_appointed_device_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('appointed_device', callback)
 
-    def remove_arrangement_overdub_listener(self, callback: Callable[[], None]) -> None:
+    def remove_arrangement_overdub_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('arrangement_overdub', callback)
 
-    def remove_back_to_arranger_listener(self, callback: Callable[[], None]) -> None:
+    def remove_back_to_arranger_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('back_to_arranger', callback)
 
-    def remove_can_capture_midi_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_capture_midi_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_capture_midi', callback)
 
-    def remove_can_jump_to_next_cue_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_jump_to_next_cue_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_jump_to_next_cue', callback)
 
-    def remove_can_jump_to_prev_cue_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_jump_to_prev_cue_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_jump_to_prev_cue', callback)
 
-    def remove_clip_trigger_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def remove_clip_trigger_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('clip_trigger_quantization', callback)
 
-    def remove_count_in_duration_listener(self, callback: Callable[[], None]) -> None:
+    def remove_count_in_duration_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('count_in_duration', callback)
 
-    def remove_cue_points_listener(self, callback: Callable[[], None]) -> None:
+    def remove_cue_points_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('cue_points', callback)
 
-    def remove_current_song_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_song_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_song_time', callback)
 
-    def remove_data_listener(self, callback: Callable[[], None]) -> None:
+    def remove_data_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('data', callback)
 
-    def remove_exclusive_arm_listener(self, callback: Callable[[], None]) -> None:
+    def remove_exclusive_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('exclusive_arm', callback)
 
-    def remove_groove_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_groove_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('groove_amount', callback)
 
-    def remove_is_ableton_link_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_ableton_link_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_ableton_link_enabled', callback)
 
-    def remove_is_ableton_link_start_stop_sync_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_ableton_link_start_stop_sync_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_ableton_link_start_stop_sync_enabled', callback)
 
-    def remove_is_counting_in_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_counting_in_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_counting_in', callback)
 
-    def remove_is_playing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_playing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_playing', callback)
 
-    def remove_loop_length_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_length_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_length', callback)
 
-    def remove_loop_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop', callback)
 
-    def remove_loop_start_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_start_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_start', callback)
 
-    def remove_metronome_listener(self, callback: Callable[[], None]) -> None:
+    def remove_metronome_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('metronome', callback)
 
-    def remove_midi_recording_quantization_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_recording_quantization_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_recording_quantization', callback)
 
-    def remove_nudge_down_listener(self, callback: Callable[[], None]) -> None:
+    def remove_nudge_down_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('nudge_down', callback)
 
-    def remove_nudge_up_listener(self, callback: Callable[[], None]) -> None:
+    def remove_nudge_up_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('nudge_up', callback)
 
-    def remove_overdub_listener(self, callback: Callable[[], None]) -> None:
+    def remove_overdub_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('overdub', callback)
 
-    def remove_punch_in_listener(self, callback: Callable[[], None]) -> None:
+    def remove_punch_in_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('punch_in', callback)
 
-    def remove_punch_out_listener(self, callback: Callable[[], None]) -> None:
+    def remove_punch_out_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('punch_out', callback)
 
-    def remove_re_enable_automation_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_re_enable_automation_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('re_enable_automation_enabled', callback)
 
-    def remove_record_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_record_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('record_mode', callback)
 
-    def remove_return_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def remove_return_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('return_tracks', callback)
 
-    def remove_root_note_listener(self, callback: Callable[[], None]) -> None:
+    def remove_root_note_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('root_note', callback)
 
-    def remove_scale_information_listener(self, callback: Callable[[], None]) -> None:
+    def remove_scale_information_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('scale_information', callback)
 
-    def remove_scale_intervals_listener(self, callback: Callable[[], None]) -> None:
+    def remove_scale_intervals_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('scale_intervals', callback)
 
-    def remove_scale_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_scale_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('scale_mode', callback)
 
-    def remove_scale_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_scale_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('scale_name', callback)
 
-    def remove_scenes_listener(self, callback: Callable[[], None]) -> None:
+    def remove_scenes_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('scenes', callback)
 
-    def remove_session_automation_record_listener(self, callback: Callable[[], None]) -> None:
+    def remove_session_automation_record_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('session_automation_record', callback)
 
-    def remove_session_record_listener(self, callback: Callable[[], None]) -> None:
+    def remove_session_record_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('session_record', callback)
 
-    def remove_session_record_status_listener(self, callback: Callable[[], None]) -> None:
+    def remove_session_record_status_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('session_record_status', callback)
 
-    def remove_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('signature_denominator', callback)
 
-    def remove_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('signature_numerator', callback)
 
-    def remove_song_length_listener(self, callback: Callable[[], None]) -> None:
+    def remove_song_length_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('song_length', callback)
 
-    def remove_start_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_start_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('start_time', callback)
 
-    def remove_swing_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_swing_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('swing_amount', callback)
 
-    def remove_tempo_follower_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tempo_follower_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tempo_follower_enabled', callback)
 
-    def remove_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tempo', callback)
 
-    def remove_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tracks', callback)
 
-    def remove_tuning_system_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tuning_system_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tuning_system', callback)
 
-    def remove_visible_tracks_listener(self, callback: Callable[[], None]) -> None:
+    def remove_visible_tracks_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('visible_tracks', callback)
 
     @property
@@ -986,7 +986,7 @@ class Song(LomObject):
         """Const access to the list of available Return Tracks."""
         return self._get('return_tracks', ('Base', 'Vector'))
 
-    def return_tracks_has_listener(self, callback: Callable[[], None]) -> bool:
+    def return_tracks_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('return_tracks', callback)
 
     @property
@@ -998,10 +998,10 @@ class Song(LomObject):
     def root_note(self, value: int) -> None:
         self._set('root_note', value, 0)
 
-    def root_note_has_listener(self, callback: Callable[[], None]) -> bool:
+    def root_note_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('root_note', callback)
 
-    def scale_information_has_listener(self, callback: Callable[[], None]) -> bool:
+    def scale_information_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('scale_information', callback)
 
     @property
@@ -1009,7 +1009,7 @@ class Song(LomObject):
         """Reports the current scale's intervals as a list of integers, starting with the root and representing the number of halfsteps (e.g. Major -> 0, 2, 4, 5, 7, 9, 11)"""
         return self._get('scale_intervals', ('Base', 'IntVector'))
 
-    def scale_intervals_has_listener(self, callback: Callable[[], None]) -> bool:
+    def scale_intervals_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('scale_intervals', callback)
 
     @property
@@ -1021,7 +1021,7 @@ class Song(LomObject):
     def scale_mode(self, value: bool) -> None:
         self._set('scale_mode', value, False)
 
-    def scale_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def scale_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('scale_mode', callback)
 
     @property
@@ -1042,7 +1042,7 @@ class Song(LomObject):
     def scale_name(self, value: str) -> None:
         self._set('scale_name', value, '')
 
-    def scale_name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def scale_name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('scale_name', callback)
 
     @property
@@ -1050,10 +1050,10 @@ class Song(LomObject):
         """Const access to a list of all Scenes in the Live Song."""
         return self._get('scenes', ('Base', 'Vector'))
 
-    def scenes_has_listener(self, callback: Callable[[], None]) -> bool:
+    def scenes_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('scenes', callback)
 
-    def scrub_by(self, beats: float) -> None:
+    def scrub_by(self, beats: float, /) -> None:
         """Same as jump_by, but does not stop playback."""
         return self._call('scrub_by', (beats, ), {}, None)
 
@@ -1071,7 +1071,7 @@ class Song(LomObject):
     def session_automation_record(self, value: bool) -> None:
         self._set('session_automation_record', value, False)
 
-    def session_automation_record_has_listener(self, callback: Callable[[], None]) -> bool:
+    def session_automation_record_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('session_automation_record', callback)
 
     @property
@@ -1083,7 +1083,7 @@ class Song(LomObject):
     def session_record(self, value: bool) -> None:
         self._set('session_record', value, False)
 
-    def session_record_has_listener(self, callback: Callable[[], None]) -> bool:
+    def session_record_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('session_record', callback)
 
     @property
@@ -1091,10 +1091,10 @@ class Song(LomObject):
         """Get the session slot-recording state."""
         return self._get('session_record_status', ('Song', 'SessionRecordStatus', 0))
 
-    def session_record_status_has_listener(self, callback: Callable[[], None]) -> bool:
+    def session_record_status_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('session_record_status', callback)
 
-    def set_data(self, key: str, value: Any) -> None:
+    def set_data(self, key: str, value: Any, /) -> None:
         """Store data for the given key in this object. The data is persistent and will be restored when loading the Live Set."""
         return self._call('set_data', (key, value, ), {}, None)
 
@@ -1113,7 +1113,7 @@ class Song(LomObject):
     def signature_denominator(self, value: int) -> None:
         self._set('signature_denominator', value, 0)
 
-    def signature_denominator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def signature_denominator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('signature_denominator', callback)
 
     @property
@@ -1125,7 +1125,7 @@ class Song(LomObject):
     def signature_numerator(self, value: int) -> None:
         self._set('signature_numerator', value, 0)
 
-    def signature_numerator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def signature_numerator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('signature_numerator', callback)
 
     @property
@@ -1135,7 +1135,7 @@ class Song(LomObject):
         """
         return self._get('song_length', 0.0)
 
-    def song_length_has_listener(self, callback: Callable[[], None]) -> bool:
+    def song_length_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('song_length', callback)
 
     def start_playing(self) -> None:
@@ -1153,10 +1153,10 @@ class Song(LomObject):
     def start_time(self, value: float) -> None:
         self._set('start_time', value, 0.0)
 
-    def start_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def start_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('start_time', callback)
 
-    def stop_all_clips(self, quantized: bool=True) -> None:
+    def stop_all_clips(self, quantized: bool=True, /) -> None:
         """Stop all playing Clips (if any) but continue playing the Song."""
         return self._call('stop_all_clips', (quantized, ), {}, None)
 
@@ -1173,7 +1173,7 @@ class Song(LomObject):
     def swing_amount(self, value: float) -> None:
         self._set('swing_amount', value, 0.0)
 
-    def swing_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def swing_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('swing_amount', callback)
 
     def tap_tempo(self) -> None:
@@ -1198,10 +1198,10 @@ class Song(LomObject):
     def tempo_follower_enabled(self, value: bool) -> None:
         self._set('tempo_follower_enabled', value, False)
 
-    def tempo_follower_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tempo_follower_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tempo_follower_enabled', callback)
 
-    def tempo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tempo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tempo', callback)
 
     @property
@@ -1212,10 +1212,10 @@ class Song(LomObject):
         """
         return self._get('tracks', ('Base', 'Vector'))
 
-    def tracks_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tracks_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tracks', callback)
 
-    def trigger_session_record(self, record_length: float=1.7976931348623157e+308) -> None:
+    def trigger_session_record(self, record_length: float=1.7976931348623157e+308, /) -> None:
         """Triggers a new session recording."""
         return self._call('trigger_session_record', (record_length, ), {}, None)
 
@@ -1224,7 +1224,7 @@ class Song(LomObject):
         """Access the currently active tuning system."""
         return self._get('tuning_system', ('TuningSystem', 'TuningSystem'))
 
-    def tuning_system_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tuning_system_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tuning_system', callback)
 
     def undo(self) -> str:
@@ -1246,7 +1246,7 @@ class Song(LomObject):
         """
         return self._get('visible_tracks', ('Base', 'Vector'))
 
-    def visible_tracks_has_listener(self, callback: Callable[[], None]) -> bool:
+    def visible_tracks_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('visible_tracks', callback)
 
 
@@ -1303,10 +1303,10 @@ class CaptureMode(IntEnum):
 
 class CuePoint(LomObject):
     """Represents a 'Marker' in the arrangement."""
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('time', callback)
 
     @property
@@ -1330,13 +1330,13 @@ class CuePoint(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('time', callback)
 
     @property
@@ -1344,7 +1344,7 @@ class CuePoint(LomObject):
         """Get/Listen to the CuePoint's time in beats."""
         return self._get('time', 0.0)
 
-    def time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('time', callback)
 
 

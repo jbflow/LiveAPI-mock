@@ -9,16 +9,16 @@ from .Base import Vector  # noqa: F401
 
 class DrumPad(LomObject):
     """This class represents a drum group device pad in Live."""
-    def add_chains_listener(self, callback: Callable[[], None]) -> None:
+    def add_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('chains', callback)
 
-    def add_mute_listener(self, callback: Callable[[], None]) -> None:
+    def add_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mute', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_solo_listener(self, callback: Callable[[], None]) -> None:
+    def add_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('solo', callback)
 
     @property
@@ -31,7 +31,7 @@ class DrumPad(LomObject):
         """Return const access to the list of chains in this drum pad."""
         return self._get('chains', ('Base', 'Vector'))
 
-    def chains_has_listener(self, callback: Callable[[], None]) -> bool:
+    def chains_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('chains', callback)
 
     def delete_all_chains(self) -> None:
@@ -47,7 +47,7 @@ class DrumPad(LomObject):
     def mute(self, value: bool) -> None:
         self._set('mute', value, False)
 
-    def mute_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mute_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mute', callback)
 
     @property
@@ -55,7 +55,7 @@ class DrumPad(LomObject):
         """Return const access to the drum pad's name. It depends on the contained chains."""
         return self._get('name', '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -63,16 +63,16 @@ class DrumPad(LomObject):
         """Get the MIDI note of the drum pad."""
         return self._get('note', 0)
 
-    def remove_chains_listener(self, callback: Callable[[], None]) -> None:
+    def remove_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('chains', callback)
 
-    def remove_mute_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mute', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_solo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('solo', callback)
 
     @property
@@ -84,7 +84,7 @@ class DrumPad(LomObject):
     def solo(self, value: bool) -> None:
         self._set('solo', value, False)
 
-    def solo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def solo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('solo', callback)
 
 __all__ = ['DrumPad']

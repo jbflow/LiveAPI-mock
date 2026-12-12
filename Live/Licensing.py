@@ -15,7 +15,7 @@ class ProgressDialog(MockObject):
     def run_in_modal_loop(self) -> None:
         return self._call('run_in_modal_loop', (), {}, None)
 
-    def set_status_message(self, msg: str) -> None:
+    def set_status_message(self, msg: str, /) -> None:
         return self._call('set_status_message', (msg, ), {}, None)
 
 
@@ -45,7 +45,7 @@ class PythonLicensingBridge(MockObject):
         """Retrieve stored session ID."""
         return self._call('get_session_id', (), {}, '')
 
-    def get_startup_dialog(self, authorize_callable: Callable, authorize_later_callable: Callable) -> StartupDialog:
+    def get_startup_dialog(self, authorize_callable: Callable, authorize_later_callable: Callable, /) -> StartupDialog:
         """Retrieves an instance of the startup dialog with the passed callables connected to its buttons."""
         return self._call('get_startup_dialog', (authorize_callable, authorize_later_callable, ), {}, ('Licensing', 'StartupDialog'))
 
@@ -70,11 +70,11 @@ class PythonLicensingBridge(MockObject):
         """Loads the Unlock.cfg file and returns either an empty dict or one that can be converted to an UnlockData object."""
         return self._call('load_and_convert_legacy_unlock_cfg', (), {}, {})
 
-    def process_license_response(self, license_response_lines: list[str]) -> UnlockStatus:
+    def process_license_response(self, license_response_lines: list[str], /) -> UnlockStatus:
         """Processes a list of strings, each representing a server response to a product authorization."""
         return self._call('process_license_response', (license_response_lines, ), {}, ('Licensing', 'UnlockStatus'))
 
-    def process_trial_response(self, trial_response_line: str) -> bool:
+    def process_trial_response(self, trial_response_line: str, /) -> bool:
         """Process the server's response to a Trial authorization."""
         return self._call('process_trial_response', (trial_response_line, ), {}, False)
 
@@ -83,7 +83,7 @@ class PythonLicensingBridge(MockObject):
         """Returns the integer to send along with the Trial authorization request. This same integer will be checked for in `process_trial_response` (and then changed)."""
         return self._get('random_number_for_trial_authorization', 0)
 
-    def request_exit(self, exit_code: int=0) -> None:
+    def request_exit(self, exit_code: int=0, /) -> None:
         return self._call('request_exit', (exit_code, ), {}, None)
 
     def save_current_set(self) -> None:
@@ -95,11 +95,11 @@ class PythonLicensingBridge(MockObject):
         """Returns true if the set has unsaved changes."""
         return self._get('set_has_unsaved_changes', False)
 
-    def set_network_timer(self, callback: Callable | None, interval_in_ms: int) -> None:
+    def set_network_timer(self, callback: Callable | None, interval_in_ms: int, /) -> None:
         """Starts or stops a timer meant for driving network operations. Pass None as callback to stop the timer. If any callback invocation raises an exception, the timer is stopped."""
         return self._call('set_network_timer', (callback, interval_in_ms, ), {}, None)
 
-    def store_session_id(self, session_id: str) -> None:
+    def store_session_id(self, session_id: str, /) -> None:
         """Securely stores the user's session ID (aka cookie, aka credentials)."""
         return self._call('store_session_id', (session_id, ), {}, None)
 
@@ -109,10 +109,10 @@ class StartupDialog(MockObject):
     def end_modal_loop(self) -> None:
         return self._call('end_modal_loop', (), {}, None)
 
-    def run_in_modal_loop(self, show_only_offline_auth_instructions: bool) -> None:
+    def run_in_modal_loop(self, show_only_offline_auth_instructions: bool, /) -> None:
         return self._call('run_in_modal_loop', (show_only_offline_auth_instructions, ), {}, None)
 
-    def set_notification_message(self, notification_text: str, show_progress_bar: bool) -> None:
+    def set_notification_message(self, notification_text: str, show_progress_bar: bool, /) -> None:
         return self._call('set_notification_message', (notification_text, show_progress_bar, ), {}, None)
 
 
@@ -161,7 +161,7 @@ def authorization_clock_days_ahead() -> int:
     return call_function('Licensing', 'authorization_clock_days_ahead', (), {}, 0)
 
 
-def get_authorization_page_url(reauthorize: bool, is_trial: bool) -> str:
+def get_authorization_page_url(reauthorize: bool, is_trial: bool, /) -> str:
     """Retrieves the appopriate URL on ableton.com where the unser can initiate the authorization."""
     return call_function('Licensing', 'get_authorization_page_url', (reauthorize, is_trial, ), {}, '')
 
@@ -181,7 +181,7 @@ def get_unlock_dir() -> tuple[str, bool]:
     return call_function('Licensing', 'get_unlock_dir', (), {}, ())
 
 
-def launch_web_browser(url: str) -> None:
+def launch_web_browser(url: str, /) -> None:
     """Opens a web browser at the specified URL on the user's computer."""
     return call_function('Licensing', 'launch_web_browser', (url, ), {}, None)
 

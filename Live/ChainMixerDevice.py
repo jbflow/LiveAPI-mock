@@ -11,7 +11,7 @@ class ChainMixerDevice(LomObject):
     """This class represents a Chain's Mixer Device in Live, which gives you
     access to the Volume, Panning, and Send properties of a Chain.
     """
-    def add_sends_listener(self, callback: Callable[[], None]) -> None:
+    def add_sends_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('sends', callback)
 
     @property
@@ -29,7 +29,7 @@ class ChainMixerDevice(LomObject):
         """Const access to the Chain's Panning Device Parameter."""
         return self._get('panning', ('DeviceParameter', 'DeviceParameter'))
 
-    def remove_sends_listener(self, callback: Callable[[], None]) -> None:
+    def remove_sends_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('sends', callback)
 
     @property
@@ -37,7 +37,7 @@ class ChainMixerDevice(LomObject):
         """Const access to the Chain's list of Send Amount Device Parameters."""
         return self._get('sends', ('Base', 'Vector'))
 
-    def sends_has_listener(self, callback: Callable[[], None]) -> bool:
+    def sends_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('sends', callback)
 
     @property

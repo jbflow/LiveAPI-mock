@@ -9,28 +9,28 @@ from .Base import Vector  # noqa: F401
 
 class Chain(DeviceContainer):
     """This class represents a group device chain in Live."""
-    def add_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color_index', callback)
 
-    def add_color_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color', callback)
 
-    def add_devices_listener(self, callback: Callable[[], None]) -> None:
+    def add_devices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('devices', callback)
 
-    def add_is_auto_colored_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_auto_colored_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_auto_colored', callback)
 
-    def add_mute_listener(self, callback: Callable[[], None]) -> None:
+    def add_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mute', callback)
 
-    def add_muted_via_solo_listener(self, callback: Callable[[], None]) -> None:
+    def add_muted_via_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('muted_via_solo', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_solo_listener(self, callback: Callable[[], None]) -> None:
+    def add_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('solo', callback)
 
     @property
@@ -47,7 +47,7 @@ class Chain(DeviceContainer):
     def color(self, value: int) -> None:
         self._set('color', value, 0)
 
-    def color_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color', callback)
 
     @property
@@ -59,10 +59,10 @@ class Chain(DeviceContainer):
     def color_index(self, value: int) -> None:
         self._set('color_index', value, 0)
 
-    def color_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color_index', callback)
 
-    def delete_device(self, index: int) -> None:
+    def delete_device(self, index: int, /) -> None:
         """Remove a device identified by its index from the chain. Throws runtime error if bad index."""
         return self._call('delete_device', (index, ), {}, None)
 
@@ -71,10 +71,10 @@ class Chain(DeviceContainer):
         """Return const access to all available Devices that are present in the chains"""
         return self._get('devices', ('Base', 'Vector'))
 
-    def devices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def devices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('devices', callback)
 
-    def duplicate_device(self, index: int) -> None:
+    def duplicate_device(self, index: int, /) -> None:
         """Duplicate the device at the given index in the chain."""
         return self._call('duplicate_device', (index, ), {}, None)
 
@@ -106,7 +106,7 @@ class Chain(DeviceContainer):
         """
         return self._get('has_midi_output', False)
 
-    def insert_device(self, device_name: str, device_index: int=-1) -> Device:
+    def insert_device(self, device_name: str, device_index: int=-1, /) -> Device:
         """Add a device at a given index in the chain. At end if -1."""
         return self._call('insert_device', (device_name, device_index, ), {}, ('Device', 'Device'))
 
@@ -122,7 +122,7 @@ class Chain(DeviceContainer):
     def is_auto_colored(self, value: bool) -> None:
         self._set('is_auto_colored', value, False)
 
-    def is_auto_colored_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_auto_colored_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_auto_colored', callback)
 
     @property
@@ -141,7 +141,7 @@ class Chain(DeviceContainer):
     def mute(self, value: bool) -> None:
         self._set('mute', value, False)
 
-    def mute_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mute_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mute', callback)
 
     @property
@@ -151,7 +151,7 @@ class Chain(DeviceContainer):
         """
         return self._get('muted_via_solo', False)
 
-    def muted_via_solo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def muted_via_solo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('muted_via_solo', callback)
 
     @property
@@ -163,31 +163,31 @@ class Chain(DeviceContainer):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
-    def remove_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color_index', callback)
 
-    def remove_color_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color', callback)
 
-    def remove_devices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_devices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('devices', callback)
 
-    def remove_is_auto_colored_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_auto_colored_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_auto_colored', callback)
 
-    def remove_mute_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mute', callback)
 
-    def remove_muted_via_solo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_muted_via_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('muted_via_solo', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_solo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('solo', callback)
 
     @property
@@ -202,7 +202,7 @@ class Chain(DeviceContainer):
     def solo(self, value: bool) -> None:
         self._set('solo', value, False)
 
-    def solo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def solo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('solo', callback)
 
 __all__ = ['Chain']

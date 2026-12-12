@@ -9,16 +9,16 @@ from .Base import Vector  # noqa: F401
 
 class LooperDevice(Device):
     """This class represents a Looper device."""
-    def add_loop_length_listener(self, callback: Callable[[], None]) -> None:
+    def add_loop_length_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('loop_length', callback)
 
-    def add_overdub_after_record_listener(self, callback: Callable[[], None]) -> None:
+    def add_overdub_after_record_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('overdub_after_record', callback)
 
-    def add_record_length_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_record_length_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('record_length_index', callback)
 
-    def add_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def add_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tempo', callback)
 
     def clear(self) -> None:
@@ -33,7 +33,7 @@ class LooperDevice(Device):
         """Double the speed of Looper's playback."""
         return self._call('double_speed', (), {}, None)
 
-    def export_to_clip_slot(self, clip_slot: ClipSlot) -> None:
+    def export_to_clip_slot(self, clip_slot: ClipSlot, /) -> None:
         """Export Looper's content to a Session Clip Slot."""
         return self._call('export_to_clip_slot', (clip_slot, ), {}, None)
 
@@ -74,7 +74,7 @@ class LooperDevice(Device):
         """The length of Looper's buffer."""
         return self._get('loop_length', 0.0)
 
-    def loop_length_has_listener(self, callback: Callable[[], None]) -> bool:
+    def loop_length_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('loop_length', callback)
 
     @property
@@ -99,7 +99,7 @@ class LooperDevice(Device):
     def overdub_after_record(self, value: bool) -> None:
         self._set('overdub_after_record', value, False)
 
-    def overdub_after_record_has_listener(self, callback: Callable[[], None]) -> bool:
+    def overdub_after_record_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('overdub_after_record', callback)
 
     @property
@@ -124,7 +124,7 @@ class LooperDevice(Device):
     def record_length_index(self, value: int) -> None:
         self._set('record_length_index', value, 0)
 
-    def record_length_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def record_length_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('record_length_index', callback)
 
     @property
@@ -132,16 +132,16 @@ class LooperDevice(Device):
         """Read-only access to the list of Record Length chooser entry strings."""
         return self._get('record_length_list', ('Base', 'StringVector'))
 
-    def remove_loop_length_listener(self, callback: Callable[[], None]) -> None:
+    def remove_loop_length_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('loop_length', callback)
 
-    def remove_overdub_after_record_listener(self, callback: Callable[[], None]) -> None:
+    def remove_overdub_after_record_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('overdub_after_record', callback)
 
-    def remove_record_length_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_record_length_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('record_length_index', callback)
 
-    def remove_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tempo', callback)
 
     def stop(self) -> None:
@@ -153,7 +153,7 @@ class LooperDevice(Device):
         """The tempo of Looper's buffer."""
         return self._get('tempo', 0.0)
 
-    def tempo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tempo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tempo', callback)
 
     def undo(self) -> None:

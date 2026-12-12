@@ -9,49 +9,49 @@ from .Base import Vector  # noqa: F401
 
 class DriftDevice(Device):
     """This class represents a Drift device."""
-    def add_mod_matrix_filter_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_filter_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_filter_source_1_index', callback)
 
-    def add_mod_matrix_filter_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_filter_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_filter_source_2_index', callback)
 
-    def add_mod_matrix_lfo_source_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_lfo_source_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_lfo_source_index', callback)
 
-    def add_mod_matrix_pitch_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_pitch_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_pitch_source_1_index', callback)
 
-    def add_mod_matrix_pitch_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_pitch_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_pitch_source_2_index', callback)
 
-    def add_mod_matrix_shape_source_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_shape_source_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_shape_source_index', callback)
 
-    def add_mod_matrix_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_source_1_index', callback)
 
-    def add_mod_matrix_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_source_2_index', callback)
 
-    def add_mod_matrix_source_3_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_source_3_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_source_3_index', callback)
 
-    def add_mod_matrix_target_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_target_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_target_1_index', callback)
 
-    def add_mod_matrix_target_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_target_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_target_2_index', callback)
 
-    def add_mod_matrix_target_3_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_matrix_target_3_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_matrix_target_3_index', callback)
 
-    def add_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_bend_range', callback)
 
-    def add_voice_count_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_voice_count_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('voice_count_index', callback)
 
-    def add_voice_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_voice_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('voice_mode_index', callback)
 
     @property
@@ -87,7 +87,7 @@ class DriftDevice(Device):
     def mod_matrix_filter_source_1_index(self, value: int) -> None:
         self._set('mod_matrix_filter_source_1_index', value, 0)
 
-    def mod_matrix_filter_source_1_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_filter_source_1_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_filter_source_1_index', callback)
 
     @property
@@ -104,7 +104,7 @@ class DriftDevice(Device):
     def mod_matrix_filter_source_2_index(self, value: int) -> None:
         self._set('mod_matrix_filter_source_2_index', value, 0)
 
-    def mod_matrix_filter_source_2_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_filter_source_2_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_filter_source_2_index', callback)
 
     @property
@@ -121,7 +121,7 @@ class DriftDevice(Device):
     def mod_matrix_lfo_source_index(self, value: int) -> None:
         self._set('mod_matrix_lfo_source_index', value, 0)
 
-    def mod_matrix_lfo_source_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_lfo_source_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_lfo_source_index', callback)
 
     @property
@@ -138,7 +138,7 @@ class DriftDevice(Device):
     def mod_matrix_pitch_source_1_index(self, value: int) -> None:
         self._set('mod_matrix_pitch_source_1_index', value, 0)
 
-    def mod_matrix_pitch_source_1_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_pitch_source_1_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_pitch_source_1_index', callback)
 
     @property
@@ -155,7 +155,7 @@ class DriftDevice(Device):
     def mod_matrix_pitch_source_2_index(self, value: int) -> None:
         self._set('mod_matrix_pitch_source_2_index', value, 0)
 
-    def mod_matrix_pitch_source_2_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_pitch_source_2_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_pitch_source_2_index', callback)
 
     @property
@@ -172,7 +172,7 @@ class DriftDevice(Device):
     def mod_matrix_shape_source_index(self, value: int) -> None:
         self._set('mod_matrix_shape_source_index', value, 0)
 
-    def mod_matrix_shape_source_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_shape_source_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_shape_source_index', callback)
 
     @property
@@ -189,7 +189,7 @@ class DriftDevice(Device):
     def mod_matrix_source_1_index(self, value: int) -> None:
         self._set('mod_matrix_source_1_index', value, 0)
 
-    def mod_matrix_source_1_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_source_1_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_source_1_index', callback)
 
     @property
@@ -206,7 +206,7 @@ class DriftDevice(Device):
     def mod_matrix_source_2_index(self, value: int) -> None:
         self._set('mod_matrix_source_2_index', value, 0)
 
-    def mod_matrix_source_2_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_source_2_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_source_2_index', callback)
 
     @property
@@ -223,7 +223,7 @@ class DriftDevice(Device):
     def mod_matrix_source_3_index(self, value: int) -> None:
         self._set('mod_matrix_source_3_index', value, 0)
 
-    def mod_matrix_source_3_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_source_3_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_source_3_index', callback)
 
     @property
@@ -240,7 +240,7 @@ class DriftDevice(Device):
     def mod_matrix_target_1_index(self, value: int) -> None:
         self._set('mod_matrix_target_1_index', value, 0)
 
-    def mod_matrix_target_1_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_target_1_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_target_1_index', callback)
 
     @property
@@ -257,7 +257,7 @@ class DriftDevice(Device):
     def mod_matrix_target_2_index(self, value: int) -> None:
         self._set('mod_matrix_target_2_index', value, 0)
 
-    def mod_matrix_target_2_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_target_2_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_target_2_index', callback)
 
     @property
@@ -274,7 +274,7 @@ class DriftDevice(Device):
     def mod_matrix_target_3_index(self, value: int) -> None:
         self._set('mod_matrix_target_3_index', value, 0)
 
-    def mod_matrix_target_3_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_matrix_target_3_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_matrix_target_3_index', callback)
 
     @property
@@ -305,52 +305,52 @@ class DriftDevice(Device):
     def pitch_bend_range(self, value: int) -> None:
         self._set('pitch_bend_range', value, 0)
 
-    def pitch_bend_range_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_bend_range_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_bend_range', callback)
 
-    def remove_mod_matrix_filter_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_filter_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_filter_source_1_index', callback)
 
-    def remove_mod_matrix_filter_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_filter_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_filter_source_2_index', callback)
 
-    def remove_mod_matrix_lfo_source_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_lfo_source_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_lfo_source_index', callback)
 
-    def remove_mod_matrix_pitch_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_pitch_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_pitch_source_1_index', callback)
 
-    def remove_mod_matrix_pitch_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_pitch_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_pitch_source_2_index', callback)
 
-    def remove_mod_matrix_shape_source_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_shape_source_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_shape_source_index', callback)
 
-    def remove_mod_matrix_source_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_source_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_source_1_index', callback)
 
-    def remove_mod_matrix_source_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_source_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_source_2_index', callback)
 
-    def remove_mod_matrix_source_3_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_source_3_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_source_3_index', callback)
 
-    def remove_mod_matrix_target_1_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_target_1_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_target_1_index', callback)
 
-    def remove_mod_matrix_target_2_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_target_2_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_target_2_index', callback)
 
-    def remove_mod_matrix_target_3_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_matrix_target_3_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_matrix_target_3_index', callback)
 
-    def remove_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_bend_range', callback)
 
-    def remove_voice_count_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_voice_count_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('voice_count_index', callback)
 
-    def remove_voice_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_voice_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('voice_mode_index', callback)
 
     @property
@@ -362,7 +362,7 @@ class DriftDevice(Device):
     def voice_count_index(self, value: int) -> None:
         self._set('voice_count_index', value, 0)
 
-    def voice_count_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def voice_count_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('voice_count_index', callback)
 
     @property
@@ -379,7 +379,7 @@ class DriftDevice(Device):
     def voice_mode_index(self, value: int) -> None:
         self._set('voice_mode_index', value, 0)
 
-    def voice_mode_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def voice_mode_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('voice_mode_index', callback)
 
     @property

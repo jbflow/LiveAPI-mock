@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import importlib
+from collections.abc import Callable
 from collections import namedtuple
-from typing import Any, Callable, Dict, List
+from typing import Any
 
 _PKG = __name__.rpartition(".")[0]
 _MISSING = object()
@@ -12,18 +13,18 @@ CallRecord = namedtuple("CallRecord", "kind target name args kwargs")
 
 # Every method call ("call"), module-level function call ("function") and
 # property assignment ("set") made through the mock, in order.
-call_log: List[CallRecord] = []
+call_log: list[CallRecord] = []
 # Exceptions raised by listener callbacks (real Live logs and swallows them).
-listener_errors: List[BaseException] = []
+listener_errors: list[BaseException] = []
 
 # Hand-written behaviour, keyed "<Module>.<Class>[.<Nested>].<member>".
-BEHAVIORS: Dict[str, Callable[..., Any]] = {}
-GETTERS: Dict[str, Callable[[Any], Any]] = {}
-DEFAULTS: Dict[str, Any] = {}
+BEHAVIORS: dict[str, Callable[..., Any]] = {}
+GETTERS: dict[str, Callable[[Any], Any]] = {}
+DEFAULTS: dict[str, Any] = {}
 
-_undo_stack: List[tuple] = []
-_redo_stack: List[tuple] = []
-_reset_hooks: List[Callable[[], None]] = []
+_undo_stack: list[tuple] = []
+_redo_stack: list[tuple] = []
+_reset_hooks: list[Callable[[], None]] = []
 
 
 def behavior(key):
@@ -88,7 +89,7 @@ class MockObject:
 
     def __init__(self, **state):
         self._state = dict(state)
-        self._listeners: Dict[str, list] = {}
+        self._listeners: dict[str, list] = {}
         self._parent = None
 
     @classmethod

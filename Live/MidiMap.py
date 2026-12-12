@@ -150,43 +150,43 @@ class PitchBendFeedbackRule(MockObject):
         self._set('value_pair_map', value, ())
 
 
-def forward_midi_cc(script_handle: int, midi_map_handle: int, midi_channel: int, controller_number: int, should_consume_event: bool=True) -> bool:
+def forward_midi_cc(script_handle: int, midi_map_handle: int, midi_channel: int, controller_number: int, should_consume_event: bool=True, /) -> bool:
     return call_function('MidiMap', 'forward_midi_cc', (script_handle, midi_map_handle, midi_channel, controller_number, should_consume_event, ), {}, False)
 
 
-def forward_midi_note(script_handle: int, midi_map_handle: int, midi_channel: int, note: int, should_consume_event: bool=True) -> bool:
+def forward_midi_note(script_handle: int, midi_map_handle: int, midi_channel: int, note: int, should_consume_event: bool=True, /) -> bool:
     return call_function('MidiMap', 'forward_midi_note', (script_handle, midi_map_handle, midi_channel, note, should_consume_event, ), {}, False)
 
 
-def forward_midi_pitchbend(script_handle: int, midi_map_handle: int, midi_channel: int) -> bool:
+def forward_midi_pitchbend(script_handle: int, midi_map_handle: int, midi_channel: int, /) -> bool:
     return call_function('MidiMap', 'forward_midi_pitchbend', (script_handle, midi_map_handle, midi_channel, ), {}, False)
 
 
-def map_midi_cc(midi_map_handle: int, parameter: DeviceParameter, midi_channel: int, controller_number: int, map_mode: MapMode | int, avoid_takeover: bool, sensitivity: float=1.0) -> bool:
+def map_midi_cc(midi_map_handle: int, parameter: DeviceParameter, midi_channel: int, controller_number: int, map_mode: MapMode | int, avoid_takeover: bool, sensitivity: float=1.0, /) -> bool:
     return call_function('MidiMap', 'map_midi_cc', (midi_map_handle, parameter, midi_channel, controller_number, map_mode, avoid_takeover, sensitivity, ), {}, False)
 
 
-def map_midi_cc_with_feedback_map(midi_map_handle: int, parameter: DeviceParameter, midi_channel: int, controller_number: int, map_mode: MapMode | int, feedback_rule: CCFeedbackRule, avoid_takeover: bool, sensitivity: float=1.0) -> bool:
+def map_midi_cc_with_feedback_map(midi_map_handle: int, parameter: DeviceParameter, midi_channel: int, controller_number: int, map_mode: MapMode | int, feedback_rule: CCFeedbackRule, avoid_takeover: bool, sensitivity: float=1.0, /) -> bool:
     return call_function('MidiMap', 'map_midi_cc_with_feedback_map', (midi_map_handle, parameter, midi_channel, controller_number, map_mode, feedback_rule, avoid_takeover, sensitivity, ), {}, False)
 
 
-def map_midi_note(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, note: int) -> bool:
+def map_midi_note(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, note: int, /) -> bool:
     return call_function('MidiMap', 'map_midi_note', (midi_map_handle, device_parameter, midi_channel, note, ), {}, False)
 
 
-def map_midi_note_with_feedback_map(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, note: int, feedback_rule: NoteFeedbackRule) -> bool:
+def map_midi_note_with_feedback_map(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, note: int, feedback_rule: NoteFeedbackRule, /) -> bool:
     return call_function('MidiMap', 'map_midi_note_with_feedback_map', (midi_map_handle, device_parameter, midi_channel, note, feedback_rule, ), {}, False)
 
 
-def map_midi_pitchbend(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, needs_takeover: bool) -> bool:
+def map_midi_pitchbend(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, needs_takeover: bool, /) -> bool:
     return call_function('MidiMap', 'map_midi_pitchbend', (midi_map_handle, device_parameter, midi_channel, needs_takeover, ), {}, False)
 
 
-def map_midi_pitchbend_with_feedback_map(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, feedback_rule: PitchBendFeedbackRule, needs_takeover: bool) -> bool:
+def map_midi_pitchbend_with_feedback_map(midi_map_handle: int, device_parameter: DeviceParameter, midi_channel: int, feedback_rule: PitchBendFeedbackRule, needs_takeover: bool, /) -> bool:
     return call_function('MidiMap', 'map_midi_pitchbend_with_feedback_map', (midi_map_handle, device_parameter, midi_channel, feedback_rule, needs_takeover, ), {}, False)
 
 
-def send_feedback_for_parameter(midi_map_handle: int, device_parameter: DeviceParameter) -> None:
+def send_feedback_for_parameter(midi_map_handle: int, device_parameter: DeviceParameter, /) -> None:
     return call_function('MidiMap', 'send_feedback_for_parameter', (midi_map_handle, device_parameter, ), {}, None)
 
 __all__ = ['CCFeedbackRule', 'MapMode', 'NoteFeedbackRule', 'PitchBendFeedbackRule', 'forward_midi_cc', 'forward_midi_note', 'forward_midi_pitchbend', 'map_midi_cc', 'map_midi_cc_with_feedback_map', 'map_midi_note', 'map_midi_note_with_feedback_map', 'map_midi_pitchbend', 'map_midi_pitchbend_with_feedback_map', 'send_feedback_for_parameter']

@@ -12,19 +12,19 @@ class DeviceParameter(LomObject):
     """This class represents a (automatable) parameter within a MIDI or
     Audio DSP-Device.
     """
-    def add_automation_state_listener(self, callback: Callable[[], None]) -> None:
+    def add_automation_state_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('automation_state', callback)
 
-    def add_display_value_listener(self, callback: Callable[[], None]) -> None:
+    def add_display_value_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('display_value', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_state_listener(self, callback: Callable[[], None]) -> None:
+    def add_state_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('state', callback)
 
-    def add_value_listener(self, callback: Callable[[], None]) -> None:
+    def add_value_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('value', callback)
 
     @property
@@ -32,7 +32,7 @@ class DeviceParameter(LomObject):
         """Returns state of type AutomationState."""
         return self._get('automation_state', ('DeviceParameter', 'AutomationState', 0))
 
-    def automation_state_has_listener(self, callback: Callable[[], None]) -> bool:
+    def automation_state_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('automation_state', callback)
 
     def begin_gesture(self) -> None:
@@ -62,7 +62,7 @@ class DeviceParameter(LomObject):
     def display_value(self, value: float) -> None:
         self._set('display_value', value, 0.0)
 
-    def display_value_has_listener(self, callback: Callable[[], None]) -> bool:
+    def display_value_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('display_value', callback)
 
     def end_gesture(self) -> None:
@@ -102,7 +102,7 @@ class DeviceParameter(LomObject):
         """
         return self._get('name', '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -116,19 +116,19 @@ class DeviceParameter(LomObject):
         """Reenable automation for this parameter."""
         return self._call('re_enable_automation', (), {}, None)
 
-    def remove_automation_state_listener(self, callback: Callable[[], None]) -> None:
+    def remove_automation_state_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('automation_state', callback)
 
-    def remove_display_value_listener(self, callback: Callable[[], None]) -> None:
+    def remove_display_value_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('display_value', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_state_listener(self, callback: Callable[[], None]) -> None:
+    def remove_state_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('state', callback)
 
-    def remove_value_listener(self, callback: Callable[[], None]) -> None:
+    def remove_value_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('value', callback)
 
     @property
@@ -145,10 +145,10 @@ class DeviceParameter(LomObject):
         """
         return self._get('state', ('DeviceParameter', 'ParameterState', 0))
 
-    def state_has_listener(self, callback: Callable[[], None]) -> bool:
+    def state_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('state', callback)
 
-    def str_for_value(self, value: float) -> str:
+    def str_for_value(self, value: float, /) -> str:
         """Return a string representation of the given value. To be used
         for display purposes only. This value can include characters like 'db' or
         'hz', depending on the type of the parameter.
@@ -166,7 +166,7 @@ class DeviceParameter(LomObject):
     def value(self, value: float) -> None:
         self._set('value', value, 0.0)
 
-    def value_has_listener(self, callback: Callable[[], None]) -> bool:
+    def value_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('value', callback)
 
     @property

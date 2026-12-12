@@ -9,7 +9,7 @@ from .Base import Vector  # noqa: F401
 
 class GroovePool(LomObject):
     """This class represents the groove pool in Live."""
-    def add_grooves_listener(self, callback: Callable[[], None]) -> None:
+    def add_grooves_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('grooves', callback)
 
     @property
@@ -22,10 +22,10 @@ class GroovePool(LomObject):
         """Access to the list of grooves"""
         return self._get('grooves', ('Base', 'Vector'))
 
-    def grooves_has_listener(self, callback: Callable[[], None]) -> bool:
+    def grooves_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('grooves', callback)
 
-    def remove_grooves_listener(self, callback: Callable[[], None]) -> None:
+    def remove_grooves_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('grooves', callback)
 
 __all__ = ['GroovePool']

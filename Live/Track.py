@@ -22,13 +22,13 @@ class Track(DeviceContainer):
     """
     class View(LomObject):
         """Representing the view aspects of a Track."""
-        def add_device_insert_mode_listener(self, callback: Callable[[], None]) -> None:
+        def add_device_insert_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('device_insert_mode', callback)
 
-        def add_is_collapsed_listener(self, callback: Callable[[], None]) -> None:
+        def add_is_collapsed_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('is_collapsed', callback)
 
-        def add_selected_device_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_device_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_device', callback)
 
         @property
@@ -45,7 +45,7 @@ class Track(DeviceContainer):
         def device_insert_mode(self, value: bool) -> None:
             self._set('device_insert_mode', value, False)
 
-        def device_insert_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+        def device_insert_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('device_insert_mode', callback)
 
         @property
@@ -57,16 +57,16 @@ class Track(DeviceContainer):
         def is_collapsed(self, value: bool) -> None:
             self._set('is_collapsed', value, False)
 
-        def is_collapsed_has_listener(self, callback: Callable[[], None]) -> bool:
+        def is_collapsed_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('is_collapsed', callback)
 
-        def remove_device_insert_mode_listener(self, callback: Callable[[], None]) -> None:
+        def remove_device_insert_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('device_insert_mode', callback)
 
-        def remove_is_collapsed_listener(self, callback: Callable[[], None]) -> None:
+        def remove_is_collapsed_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('is_collapsed', callback)
 
-        def remove_selected_device_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_device_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_device', callback)
 
         def select_instrument(self) -> bool:
@@ -78,7 +78,7 @@ class Track(DeviceContainer):
             """Get/Set/Listen the insertion mode of the device.  While in insertion mode, loading new devices from the browser will place devices at the selected position."""
             return self._get('selected_device', ('Device', 'Device'))
 
-        def selected_device_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_device_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_device', callback)
 
     class monitoring_states(IntEnum):
@@ -86,142 +86,142 @@ class Track(DeviceContainer):
         AUTO = 1
         OFF = 2
 
-    def add_arm_listener(self, callback: Callable[[], None]) -> None:
+    def add_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('arm', callback)
 
-    def add_arrangement_clips_listener(self, callback: Callable[[], None]) -> None:
+    def add_arrangement_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('arrangement_clips', callback)
 
-    def add_available_input_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_input_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_input_routing_channels', callback)
 
-    def add_available_input_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_input_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_input_routing_types', callback)
 
-    def add_available_output_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_output_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_output_routing_channels', callback)
 
-    def add_available_output_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_output_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_output_routing_types', callback)
 
-    def add_back_to_arranger_listener(self, callback: Callable[[], None]) -> None:
+    def add_back_to_arranger_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('back_to_arranger', callback)
 
-    def add_clip_slots_listener(self, callback: Callable[[], None]) -> None:
+    def add_clip_slots_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('clip_slots', callback)
 
-    def add_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color_index', callback)
 
-    def add_color_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color', callback)
 
-    def add_current_input_routing_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_input_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_input_routing', callback)
 
-    def add_current_input_sub_routing_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_input_sub_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_input_sub_routing', callback)
 
-    def add_current_monitoring_state_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_monitoring_state_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_monitoring_state', callback)
 
-    def add_current_output_routing_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_output_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_output_routing', callback)
 
-    def add_current_output_sub_routing_listener(self, callback: Callable[[], None]) -> None:
+    def add_current_output_sub_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('current_output_sub_routing', callback)
 
-    def add_data_listener(self, callback: Callable[[], None]) -> None:
+    def add_data_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('data', callback)
 
-    def add_devices_listener(self, callback: Callable[[], None]) -> None:
+    def add_devices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('devices', callback)
 
-    def add_fired_slot_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_fired_slot_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('fired_slot_index', callback)
 
-    def add_has_audio_input_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_audio_input_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_audio_input', callback)
 
-    def add_has_audio_output_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_audio_output_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_audio_output', callback)
 
-    def add_has_midi_input_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_midi_input_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_midi_input', callback)
 
-    def add_has_midi_output_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_midi_output_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_midi_output', callback)
 
-    def add_implicit_arm_listener(self, callback: Callable[[], None]) -> None:
+    def add_implicit_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('implicit_arm', callback)
 
-    def add_input_meter_left_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_meter_left_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_meter_left', callback)
 
-    def add_input_meter_level_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_meter_level_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_meter_level', callback)
 
-    def add_input_meter_right_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_meter_right_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_meter_right', callback)
 
-    def add_input_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_routing_channel', callback)
 
-    def add_input_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_routing_type', callback)
 
-    def add_input_routings_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_routings', callback)
 
-    def add_input_sub_routings_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_sub_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_sub_routings', callback)
 
-    def add_is_frozen_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_frozen_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_frozen', callback)
 
-    def add_is_showing_chains_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_showing_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_showing_chains', callback)
 
-    def add_mute_listener(self, callback: Callable[[], None]) -> None:
+    def add_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mute', callback)
 
-    def add_muted_via_solo_listener(self, callback: Callable[[], None]) -> None:
+    def add_muted_via_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('muted_via_solo', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_output_meter_left_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_meter_left_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_meter_left', callback)
 
-    def add_output_meter_level_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_meter_level_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_meter_level', callback)
 
-    def add_output_meter_right_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_meter_right_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_meter_right', callback)
 
-    def add_output_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_routing_channel', callback)
 
-    def add_output_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_routing_type', callback)
 
-    def add_output_routings_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_routings', callback)
 
-    def add_output_sub_routings_listener(self, callback: Callable[[], None]) -> None:
+    def add_output_sub_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('output_sub_routings', callback)
 
-    def add_performance_impact_listener(self, callback: Callable[[], None]) -> None:
+    def add_performance_impact_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('performance_impact', callback)
 
-    def add_playing_slot_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_slot_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_slot_index', callback)
 
-    def add_solo_listener(self, callback: Callable[[], None]) -> None:
+    def add_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('solo', callback)
 
-    def add_take_lanes_listener(self, callback: Callable[[], None]) -> None:
+    def add_take_lanes_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('take_lanes', callback)
 
     @property
@@ -233,7 +233,7 @@ class Track(DeviceContainer):
     def arm(self, value: bool) -> None:
         self._set('arm', value, False)
 
-    def arm_has_listener(self, callback: Callable[[], None]) -> bool:
+    def arm_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('arm', callback)
 
     @property
@@ -241,7 +241,7 @@ class Track(DeviceContainer):
         """const access to the list of clips in arrangement viewThe list will be empty for the main, send and group tracks."""
         return self._get('arrangement_clips', ('Base', 'Vector'))
 
-    def arrangement_clips_has_listener(self, callback: Callable[[], None]) -> bool:
+    def arrangement_clips_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('arrangement_clips', callback)
 
     @property
@@ -249,7 +249,7 @@ class Track(DeviceContainer):
         """Return a list of source channels for input routing."""
         return self._get('available_input_routing_channels', ('Track', 'RoutingChannelVector'))
 
-    def available_input_routing_channels_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_input_routing_channels_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_input_routing_channels', callback)
 
     @property
@@ -257,7 +257,7 @@ class Track(DeviceContainer):
         """Return a list of source types for input routing."""
         return self._get('available_input_routing_types', ('Track', 'RoutingTypeVector'))
 
-    def available_input_routing_types_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_input_routing_types_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_input_routing_types', callback)
 
     @property
@@ -265,7 +265,7 @@ class Track(DeviceContainer):
         """Return a list of destination channels for output routing."""
         return self._get('available_output_routing_channels', ('Track', 'RoutingChannelVector'))
 
-    def available_output_routing_channels_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_output_routing_channels_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_output_routing_channels', callback)
 
     @property
@@ -273,7 +273,7 @@ class Track(DeviceContainer):
         """Return a list of destination types for output routing."""
         return self._get('available_output_routing_types', ('Track', 'RoutingTypeVector'))
 
-    def available_output_routing_types_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_output_routing_types_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_output_routing_types', callback)
 
     @property
@@ -285,7 +285,7 @@ class Track(DeviceContainer):
     def back_to_arranger(self, value: bool) -> None:
         self._set('back_to_arranger', value, False)
 
-    def back_to_arranger_has_listener(self, callback: Callable[[], None]) -> bool:
+    def back_to_arranger_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('back_to_arranger', callback)
 
     @property
@@ -317,7 +317,7 @@ class Track(DeviceContainer):
         """
         return self._get('clip_slots', ('Base', 'Vector'))
 
-    def clip_slots_has_listener(self, callback: Callable[[], None]) -> bool:
+    def clip_slots_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('clip_slots', callback)
 
     @property
@@ -329,7 +329,7 @@ class Track(DeviceContainer):
     def color(self, value: int) -> None:
         self._set('color', value, 0)
 
-    def color_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color', callback)
 
     @property
@@ -341,16 +341,16 @@ class Track(DeviceContainer):
     def color_index(self, value: int) -> None:
         self._set('color_index', value, 0)
 
-    def color_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color_index', callback)
 
-    def create_audio_clip(self, file_path: str, position: float) -> Clip:
+    def create_audio_clip(self, file_path: str, position: float, /) -> Clip:
         """Creates an audio clip referencing the file at the given path and inserts it into the arrangement at the specified time.
         Throws an error when called on a non-audio or a frozen track, when the specified time is outside the [0., 1576800.] range, when the track is currently being recorded into, or when the path doesn't point to a valid audio file.
         """
         return self._call('create_audio_clip', (file_path, position, ), {}, ('Clip', 'Clip'))
 
-    def create_midi_clip(self, start_time: float, length: float) -> Clip:
+    def create_midi_clip(self, start_time: float, length: float, /) -> Clip:
         """Creates an empty MIDI clip and inserts it into the arrangement at the specified time.
         Throws an error when called on a non-MIDI track or a frozen track, when the specified time is outside the [0., 1576800.] range, or when the track is currently being recorded into.
         """
@@ -371,7 +371,7 @@ class Track(DeviceContainer):
     def current_input_routing(self, value: str) -> None:
         self._set('current_input_routing', value, '')
 
-    def current_input_routing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_input_routing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_input_routing', callback)
 
     @property
@@ -385,7 +385,7 @@ class Track(DeviceContainer):
     def current_input_sub_routing(self, value: str) -> None:
         self._set('current_input_sub_routing', value, '')
 
-    def current_input_sub_routing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_input_sub_routing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_input_sub_routing', callback)
 
     @property
@@ -397,7 +397,7 @@ class Track(DeviceContainer):
     def current_monitoring_state(self, value: int) -> None:
         self._set('current_monitoring_state', value, 0)
 
-    def current_monitoring_state_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_monitoring_state_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_monitoring_state', callback)
 
     @property
@@ -411,7 +411,7 @@ class Track(DeviceContainer):
     def current_output_routing(self, value: str) -> None:
         self._set('current_output_routing', value, '')
 
-    def current_output_routing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_output_routing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_output_routing', callback)
 
     @property
@@ -425,17 +425,17 @@ class Track(DeviceContainer):
     def current_output_sub_routing(self, value: str) -> None:
         self._set('current_output_sub_routing', value, '')
 
-    def current_output_sub_routing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def current_output_sub_routing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('current_output_sub_routing', callback)
 
-    def data_has_listener(self, callback: Callable[[], None]) -> bool:
+    def data_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('data', callback)
 
-    def delete_clip(self, clip: Clip) -> None:
+    def delete_clip(self, clip: Clip, /) -> None:
         """Delete the given clip. Raises a runtime error when the clip belongs to another track."""
         return self._call('delete_clip', (clip, ), {}, None)
 
-    def delete_device(self, index: int) -> None:
+    def delete_device(self, index: int, /) -> None:
         """Delete a device identified by the index in the 'devices' list."""
         return self._call('delete_device', (index, ), {}, None)
 
@@ -447,10 +447,10 @@ class Track(DeviceContainer):
         """
         return self._get('devices', ('Base', 'Vector'))
 
-    def devices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def devices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('devices', callback)
 
-    def duplicate_clip_slot(self, index: int) -> int:
+    def duplicate_clip_slot(self, index: int, /) -> int:
         """Duplicate a clip and put it into the next free slot and return the index
         of the destination slot. A new scene is created if no free slot is
         available. If creating the new scene would exceed the limitations,
@@ -458,14 +458,14 @@ class Track(DeviceContainer):
         """
         return self._call('duplicate_clip_slot', (index, ), {}, 0)
 
-    def duplicate_clip_to_arrangement(self, clip: Clip, destination_time: float) -> Clip:
+    def duplicate_clip_to_arrangement(self, clip: Clip, destination_time: float, /) -> Clip:
         """Duplicate the given clip into the arrangement of this track at the provided
         destination time and return it. When the type of the clip and the type of the
         track are incompatible, a runtime error is raised.
         """
         return self._call('duplicate_clip_to_arrangement', (clip, destination_time, ), {}, ('Clip', 'Clip'))
 
-    def duplicate_device(self, index: int) -> None:
+    def duplicate_device(self, index: int, /) -> None:
         """Duplicate a device at a given index in the 'devices' list."""
         return self._call('duplicate_device', (index, ), {}, None)
 
@@ -476,7 +476,7 @@ class Track(DeviceContainer):
         """
         return self._get('fired_slot_index', 0)
 
-    def fired_slot_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def fired_slot_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('fired_slot_index', callback)
 
     @property
@@ -488,7 +488,7 @@ class Track(DeviceContainer):
     def fold_state(self, value: bool) -> None:
         self._set('fold_state', value, False)
 
-    def get_data(self, key: str, default_value: Any) -> Any:
+    def get_data(self, key: str, default_value: Any, /) -> Any:
         """Get data for the given key, that was previously stored using set_data."""
         return self._call('get_data', (key, default_value, ), {}, None)
 
@@ -504,7 +504,7 @@ class Track(DeviceContainer):
         """
         return self._get('has_audio_input', False)
 
-    def has_audio_input_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_audio_input_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_audio_input', callback)
 
     @property
@@ -514,7 +514,7 @@ class Track(DeviceContainer):
         """
         return self._get('has_audio_output', False)
 
-    def has_audio_output_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_audio_output_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_audio_output', callback)
 
     @property
@@ -524,7 +524,7 @@ class Track(DeviceContainer):
         """
         return self._get('has_midi_input', False)
 
-    def has_midi_input_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_midi_input_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_midi_input', callback)
 
     @property
@@ -534,7 +534,7 @@ class Track(DeviceContainer):
         """
         return self._get('has_midi_output', False)
 
-    def has_midi_output_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_midi_output_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_midi_output', callback)
 
     @property
@@ -546,7 +546,7 @@ class Track(DeviceContainer):
     def implicit_arm(self, value: bool) -> None:
         self._set('implicit_arm', value, False)
 
-    def implicit_arm_has_listener(self, callback: Callable[[], None]) -> bool:
+    def implicit_arm_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('implicit_arm', callback)
 
     @property
@@ -554,7 +554,7 @@ class Track(DeviceContainer):
         """Momentary value of left input channel meter, 0.0 to 1.0. For Audio Tracks only."""
         return self._get('input_meter_left', 0.0)
 
-    def input_meter_left_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_meter_left_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_meter_left', callback)
 
     @property
@@ -565,7 +565,7 @@ class Track(DeviceContainer):
         """
         return self._get('input_meter_level', 0.0)
 
-    def input_meter_level_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_meter_level_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_meter_level', callback)
 
     @property
@@ -573,7 +573,7 @@ class Track(DeviceContainer):
         """Momentary value of right input channel meter, 0.0 to 1.0. For Audio Tracks only."""
         return self._get('input_meter_right', 0.0)
 
-    def input_meter_right_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_meter_right_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_meter_right', callback)
 
     @property
@@ -588,7 +588,7 @@ class Track(DeviceContainer):
     def input_routing_channel(self, value: RoutingChannel) -> None:
         self._set('input_routing_channel', value, ('Track', 'RoutingChannel'))
 
-    def input_routing_channel_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_routing_channel_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_routing_channel', callback)
 
     @property
@@ -603,7 +603,7 @@ class Track(DeviceContainer):
     def input_routing_type(self, value: RoutingType) -> None:
         self._set('input_routing_type', value, ('Track', 'RoutingType'))
 
-    def input_routing_type_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_routing_type_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_routing_type', callback)
 
     @property
@@ -611,7 +611,7 @@ class Track(DeviceContainer):
         """Const access to the list of available input routings."""
         return self._get('input_routings', ('Base', 'StringVector'))
 
-    def input_routings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_routings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_routings', callback)
 
     @property
@@ -619,10 +619,10 @@ class Track(DeviceContainer):
         """Return a list of all available input sub routings."""
         return self._get('input_sub_routings', ('Base', 'StringVector'))
 
-    def input_sub_routings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_sub_routings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_sub_routings', callback)
 
-    def insert_device(self, device_name: str, device_index: int=-1) -> Device:
+    def insert_device(self, device_name: str, device_index: int=-1, /) -> Device:
         """Add a device at a given index in the 'devices' list. At end if -1."""
         return self._call('insert_device', (device_name, device_index, ), {}, ('Device', 'Device'))
 
@@ -636,7 +636,7 @@ class Track(DeviceContainer):
         """return True if this Track is currently frozen. No changes should be applied to the track's devices or clips while it is frozen."""
         return self._get('is_frozen', False)
 
-    def is_frozen_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_frozen_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_frozen', callback)
 
     @property
@@ -658,7 +658,7 @@ class Track(DeviceContainer):
     def is_showing_chains(self, value: bool) -> None:
         self._set('is_showing_chains', value, False)
 
-    def is_showing_chains_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_showing_chains_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_showing_chains', callback)
 
     @property
@@ -666,7 +666,7 @@ class Track(DeviceContainer):
         """return False if the track is hidden within a folded group track."""
         return self._get('is_visible', False)
 
-    def jump_in_running_session_clip(self, beats: float) -> None:
+    def jump_in_running_session_clip(self, beats: float, /) -> None:
         """Jump forward or backward in the currently running Sessionclip (if any)
         by the specified relative amount in beats. Does nothing if no Session Clip
         is currently running.
@@ -689,7 +689,7 @@ class Track(DeviceContainer):
     def mute(self, value: bool) -> None:
         self._set('mute', value, False)
 
-    def mute_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mute_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mute', callback)
 
     @property
@@ -697,7 +697,7 @@ class Track(DeviceContainer):
         """Returns true if the track is muted because another track is soloed."""
         return self._get('muted_via_solo', False)
 
-    def muted_via_solo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def muted_via_solo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('muted_via_solo', callback)
 
     @property
@@ -709,7 +709,7 @@ class Track(DeviceContainer):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -719,7 +719,7 @@ class Track(DeviceContainer):
         """
         return self._get('output_meter_left', 0.0)
 
-    def output_meter_left_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_meter_left_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_meter_left', callback)
 
     @property
@@ -730,7 +730,7 @@ class Track(DeviceContainer):
         """
         return self._get('output_meter_level', 0.0)
 
-    def output_meter_level_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_meter_level_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_meter_level', callback)
 
     @property
@@ -740,7 +740,7 @@ class Track(DeviceContainer):
         """
         return self._get('output_meter_right', 0.0)
 
-    def output_meter_right_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_meter_right_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_meter_right', callback)
 
     @property
@@ -755,7 +755,7 @@ class Track(DeviceContainer):
     def output_routing_channel(self, value: RoutingChannel) -> None:
         self._set('output_routing_channel', value, ('Track', 'RoutingChannel'))
 
-    def output_routing_channel_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_routing_channel_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_routing_channel', callback)
 
     @property
@@ -770,7 +770,7 @@ class Track(DeviceContainer):
     def output_routing_type(self, value: RoutingType) -> None:
         self._set('output_routing_type', value, ('Track', 'RoutingType'))
 
-    def output_routing_type_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_routing_type_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_routing_type', callback)
 
     @property
@@ -778,7 +778,7 @@ class Track(DeviceContainer):
         """Const access to the list of all available output routings."""
         return self._get('output_routings', ('Base', 'StringVector'))
 
-    def output_routings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_routings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_routings', callback)
 
     @property
@@ -786,7 +786,7 @@ class Track(DeviceContainer):
         """Return a list of all available output sub routings."""
         return self._get('output_sub_routings', ('Base', 'StringVector'))
 
-    def output_sub_routings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def output_sub_routings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('output_sub_routings', callback)
 
     @property
@@ -794,7 +794,7 @@ class Track(DeviceContainer):
         """Reports the performance impact of this track."""
         return self._get('performance_impact', 0.0)
 
-    def performance_impact_has_listener(self, callback: Callable[[], None]) -> bool:
+    def performance_impact_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('performance_impact', callback)
 
     @property
@@ -804,148 +804,148 @@ class Track(DeviceContainer):
         """
         return self._get('playing_slot_index', 0)
 
-    def playing_slot_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_slot_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_slot_index', callback)
 
-    def remove_arm_listener(self, callback: Callable[[], None]) -> None:
+    def remove_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('arm', callback)
 
-    def remove_arrangement_clips_listener(self, callback: Callable[[], None]) -> None:
+    def remove_arrangement_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('arrangement_clips', callback)
 
-    def remove_available_input_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_input_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_input_routing_channels', callback)
 
-    def remove_available_input_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_input_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_input_routing_types', callback)
 
-    def remove_available_output_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_output_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_output_routing_channels', callback)
 
-    def remove_available_output_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_output_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_output_routing_types', callback)
 
-    def remove_back_to_arranger_listener(self, callback: Callable[[], None]) -> None:
+    def remove_back_to_arranger_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('back_to_arranger', callback)
 
-    def remove_clip_slots_listener(self, callback: Callable[[], None]) -> None:
+    def remove_clip_slots_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('clip_slots', callback)
 
-    def remove_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color_index', callback)
 
-    def remove_color_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color', callback)
 
-    def remove_current_input_routing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_input_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_input_routing', callback)
 
-    def remove_current_input_sub_routing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_input_sub_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_input_sub_routing', callback)
 
-    def remove_current_monitoring_state_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_monitoring_state_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_monitoring_state', callback)
 
-    def remove_current_output_routing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_output_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_output_routing', callback)
 
-    def remove_current_output_sub_routing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_current_output_sub_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('current_output_sub_routing', callback)
 
-    def remove_data_listener(self, callback: Callable[[], None]) -> None:
+    def remove_data_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('data', callback)
 
-    def remove_devices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_devices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('devices', callback)
 
-    def remove_fired_slot_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_fired_slot_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('fired_slot_index', callback)
 
-    def remove_has_audio_input_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_audio_input_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_audio_input', callback)
 
-    def remove_has_audio_output_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_audio_output_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_audio_output', callback)
 
-    def remove_has_midi_input_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_midi_input_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_midi_input', callback)
 
-    def remove_has_midi_output_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_midi_output_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_midi_output', callback)
 
-    def remove_implicit_arm_listener(self, callback: Callable[[], None]) -> None:
+    def remove_implicit_arm_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('implicit_arm', callback)
 
-    def remove_input_meter_left_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_meter_left_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_meter_left', callback)
 
-    def remove_input_meter_level_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_meter_level_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_meter_level', callback)
 
-    def remove_input_meter_right_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_meter_right_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_meter_right', callback)
 
-    def remove_input_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_routing_channel', callback)
 
-    def remove_input_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_routing_type', callback)
 
-    def remove_input_routings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_routings', callback)
 
-    def remove_input_sub_routings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_sub_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_sub_routings', callback)
 
-    def remove_is_frozen_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_frozen_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_frozen', callback)
 
-    def remove_is_showing_chains_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_showing_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_showing_chains', callback)
 
-    def remove_mute_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mute_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mute', callback)
 
-    def remove_muted_via_solo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_muted_via_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('muted_via_solo', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_output_meter_left_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_meter_left_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_meter_left', callback)
 
-    def remove_output_meter_level_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_meter_level_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_meter_level', callback)
 
-    def remove_output_meter_right_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_meter_right_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_meter_right', callback)
 
-    def remove_output_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_routing_channel', callback)
 
-    def remove_output_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_routing_type', callback)
 
-    def remove_output_routings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_routings', callback)
 
-    def remove_output_sub_routings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_output_sub_routings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('output_sub_routings', callback)
 
-    def remove_performance_impact_listener(self, callback: Callable[[], None]) -> None:
+    def remove_performance_impact_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('performance_impact', callback)
 
-    def remove_playing_slot_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_slot_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_slot_index', callback)
 
-    def remove_solo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_solo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('solo', callback)
 
-    def remove_take_lanes_listener(self, callback: Callable[[], None]) -> None:
+    def remove_take_lanes_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('take_lanes', callback)
 
-    def set_data(self, key: str, value: Any) -> None:
+    def set_data(self, key: str, value: Any, /) -> None:
         """Store data for the given key in this object. The data is persistent and will be restored when loading the Live Set."""
         return self._call('set_data', (key, value, ), {}, None)
 
@@ -961,10 +961,10 @@ class Track(DeviceContainer):
     def solo(self, value: bool) -> None:
         self._set('solo', value, False)
 
-    def solo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def solo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('solo', callback)
 
-    def stop_all_clips(self, quantized: bool=True) -> None:
+    def stop_all_clips(self, quantized: bool=True, /) -> None:
         """Stop running and triggered clip and slots on this track."""
         return self._call('stop_all_clips', (quantized, ), {}, None)
 
@@ -973,7 +973,7 @@ class Track(DeviceContainer):
         """returns the take lanes."""
         return self._get('take_lanes', ('Base', 'Vector'))
 
-    def take_lanes_has_listener(self, callback: Callable[[], None]) -> bool:
+    def take_lanes_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('take_lanes', callback)
 
     @property

@@ -15,19 +15,19 @@ class Envelope(LomObject):
         """Get the canonical parent of the envelope."""
         return self._get('canonical_parent', ('Clip', 'Clip'))
 
-    def delete_events_in_range(self, start_time: float, end_time: float) -> None:
+    def delete_events_in_range(self, start_time: float, end_time: float, /) -> None:
         """Deletes the events in the specified time range."""
         return self._call('delete_events_in_range', (start_time, end_time, ), {}, None)
 
-    def events_in_range(self, start_time: float, end_time: float) -> EnvelopeEventVector:
+    def events_in_range(self, start_time: float, end_time: float, /) -> EnvelopeEventVector:
         """Returns the events in the specified time range."""
         return self._call('events_in_range', (start_time, end_time, ), {}, ('Envelope', 'EnvelopeEventVector'))
 
-    def insert_step(self, start_time: float, length: float, value: float) -> None:
+    def insert_step(self, start_time: float, length: float, value: float, /) -> None:
         """Given a start time, a step length and a value, creates a step in the envelope."""
         return self._call('insert_step', (start_time, length, value, ), {}, None)
 
-    def value_at_time(self, time: float) -> float:
+    def value_at_time(self, time: float, /) -> float:
         """Returns the parameter value at the specified time."""
         return self._call('value_at_time', (time, ), {}, 0.0)
 

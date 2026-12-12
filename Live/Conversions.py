@@ -13,7 +13,7 @@ class AudioToMidiType(IntEnum):
     drums_to_midi = 2
 
 
-def audio_to_midi_clip(song: Song, audio_clip: Clip, audio_to_midi_type: AudioToMidiType | int) -> None:
+def audio_to_midi_clip(song: Song, audio_clip: Clip, audio_to_midi_type: AudioToMidiType | int, /) -> None:
     """Creates a MIDI clip in a new MIDI track with the notes extracted from the given
     audio_clip. The `audio_to_midi_type` decides which algorithm is used in
     the process. Raises error when called with an inconvertible clip or invalid
@@ -22,31 +22,31 @@ def audio_to_midi_clip(song: Song, audio_clip: Clip, audio_to_midi_type: AudioTo
     return call_function('Conversions', 'audio_to_midi_clip', (song, audio_clip, audio_to_midi_type, ), {}, None)
 
 
-def create_drum_rack_from_audio_clip(song: Song, audio_clip: Clip) -> None:
+def create_drum_rack_from_audio_clip(song: Song, audio_clip: Clip, /) -> None:
     """Creates a new track with a drum rack with a simpler on the first pad with
     the specified audio clip.
     """
     return call_function('Conversions', 'create_drum_rack_from_audio_clip', (song, audio_clip, ), {}, None)
 
 
-def create_midi_track_from_drum_pad(song: Song, drum_pad: DrumPad) -> None:
+def create_midi_track_from_drum_pad(song: Song, drum_pad: DrumPad, /) -> None:
     """Creates a new Midi track containing the specified Drum Pad's device chain."""
     return call_function('Conversions', 'create_midi_track_from_drum_pad', (song, drum_pad, ), {}, None)
 
 
-def create_midi_track_with_simpler(song: Song, audio_clip: Clip) -> None:
+def create_midi_track_with_simpler(song: Song, audio_clip: Clip, /) -> None:
     """Creates a new Midi track with a simpler including the specified audio clip."""
     return call_function('Conversions', 'create_midi_track_with_simpler', (song, audio_clip, ), {}, None)
 
 
-def is_convertible_to_midi(song: Song, audio_clip: Clip) -> bool:
+def is_convertible_to_midi(song: Song, audio_clip: Clip, /) -> bool:
     """Returns whether `audio_clip` can be converted to MIDI.
     Raises error when called with a MIDI clip
     """
     return call_function('Conversions', 'is_convertible_to_midi', (song, audio_clip, ), {}, False)
 
 
-def move_devices_on_track_to_new_drum_rack_pad(song: Song, track_index: int) -> DrumPad | None:
+def move_devices_on_track_to_new_drum_rack_pad(song: Song, track_index: int, /) -> DrumPad | None:
     """Moves the entire device chain of the track according to the track index
     onto the C1 (note 36) drum pad of a new drum rack in a new track.If the track associated with the track index does not contain any devices
     nothing changes (i.e. a new track and new drum rack are not created).
@@ -54,7 +54,7 @@ def move_devices_on_track_to_new_drum_rack_pad(song: Song, track_index: int) -> 
     return call_function('Conversions', 'move_devices_on_track_to_new_drum_rack_pad', (song, track_index, ), {}, None)
 
 
-def sliced_simpler_to_drum_rack(song: Song, simpler: SimplerDevice) -> None:
+def sliced_simpler_to_drum_rack(song: Song, simpler: SimplerDevice, /) -> None:
     """Converts the Simpler into a Drum Rack, assigning each slice to a drum pad.
     Calling it on a non-sliced simpler raises an error.
     """

@@ -9,10 +9,10 @@ from .Base import Vector  # noqa: F401
 
 class ShifterDevice(Device):
     """This class represents a Shifter device."""
-    def add_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_bend_range', callback)
 
-    def add_pitch_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_mode_index', callback)
 
     @property
@@ -62,7 +62,7 @@ class ShifterDevice(Device):
     def pitch_bend_range(self, value: int) -> None:
         self._set('pitch_bend_range', value, 0)
 
-    def pitch_bend_range_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_bend_range_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_bend_range', callback)
 
     @property
@@ -74,7 +74,7 @@ class ShifterDevice(Device):
     def pitch_mode_index(self, value: int) -> None:
         self._set('pitch_mode_index', value, 0)
 
-    def pitch_mode_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_mode_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_mode_index', callback)
 
     @property
@@ -82,10 +82,10 @@ class ShifterDevice(Device):
         """Return the current pitch mode list"""
         return self._get('pitch_mode_list', ('Base', 'StringVector'))
 
-    def remove_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_bend_range', callback)
 
-    def remove_pitch_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_mode_index', callback)
 
 __all__ = ['ShifterDevice']
