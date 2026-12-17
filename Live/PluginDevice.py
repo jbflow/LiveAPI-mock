@@ -9,13 +9,13 @@ from .Base import Vector  # noqa: F401
 
 class PluginDevice(Device):
     """This class represents a plugin device."""
-    def add_presets_listener(self, callback: Callable[[], None]) -> None:
+    def add_presets_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('presets', callback)
 
-    def add_selected_preset_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_selected_preset_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('selected_preset_index', callback)
 
-    def get_parameter_names(self, begin: int=0, end: int=-1) -> StringVector:
+    def get_parameter_names(self, begin: int=0, end: int=-1, /) -> StringVector:
         """Get the range of plugin parameter names, bound by begin and end.
         If end is smaller than 0 it is interpreted as the parameter count.
         """
@@ -55,13 +55,13 @@ class PluginDevice(Device):
         """Get the list of presets the plugin offers."""
         return self._get('presets', ('Base', 'StringVector'))
 
-    def presets_has_listener(self, callback: Callable[[], None]) -> bool:
+    def presets_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('presets', callback)
 
-    def remove_presets_listener(self, callback: Callable[[], None]) -> None:
+    def remove_presets_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('presets', callback)
 
-    def remove_selected_preset_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_selected_preset_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('selected_preset_index', callback)
 
     @property
@@ -73,7 +73,7 @@ class PluginDevice(Device):
     def selected_preset_index(self, value: int) -> None:
         self._set('selected_preset_index', value, 0)
 
-    def selected_preset_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def selected_preset_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('selected_preset_index', callback)
 
 __all__ = ['PluginDevice']

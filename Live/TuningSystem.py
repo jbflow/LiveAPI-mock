@@ -9,19 +9,19 @@ from .Base import Vector  # noqa: F401
 
 class TuningSystem(LomObject):
     """Represents a Tuning System and its properties."""
-    def add_highest_note_listener(self, callback: Callable[[], None]) -> None:
+    def add_highest_note_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('highest_note', callback)
 
-    def add_lowest_note_listener(self, callback: Callable[[], None]) -> None:
+    def add_lowest_note_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('lowest_note', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_note_tunings_listener(self, callback: Callable[[], None]) -> None:
+    def add_note_tunings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('note_tunings', callback)
 
-    def add_reference_pitch_listener(self, callback: Callable[[], None]) -> None:
+    def add_reference_pitch_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('reference_pitch', callback)
 
     @property
@@ -40,7 +40,7 @@ class TuningSystem(LomObject):
     def highest_note(self, value: PitchClassAndOctave) -> None:
         self._set('highest_note', value, ('TuningSystem', 'PitchClassAndOctave'))
 
-    def highest_note_has_listener(self, callback: Callable[[], None]) -> bool:
+    def highest_note_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('highest_note', callback)
 
     @property
@@ -54,7 +54,7 @@ class TuningSystem(LomObject):
     def lowest_note(self, value: PitchClassAndOctave) -> None:
         self._set('lowest_note', value, ('TuningSystem', 'PitchClassAndOctave'))
 
-    def lowest_note_has_listener(self, callback: Callable[[], None]) -> bool:
+    def lowest_note_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('lowest_note', callback)
 
     @property
@@ -66,7 +66,7 @@ class TuningSystem(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -78,7 +78,7 @@ class TuningSystem(LomObject):
     def note_tunings(self, value: list[float]) -> None:
         self._set('note_tunings', value, [])
 
-    def note_tunings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def note_tunings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('note_tunings', callback)
 
     @property
@@ -100,22 +100,22 @@ class TuningSystem(LomObject):
     def reference_pitch(self, value: ReferencePitch) -> None:
         self._set('reference_pitch', value, ('TuningSystem', 'ReferencePitch'))
 
-    def reference_pitch_has_listener(self, callback: Callable[[], None]) -> bool:
+    def reference_pitch_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('reference_pitch', callback)
 
-    def remove_highest_note_listener(self, callback: Callable[[], None]) -> None:
+    def remove_highest_note_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('highest_note', callback)
 
-    def remove_lowest_note_listener(self, callback: Callable[[], None]) -> None:
+    def remove_lowest_note_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('lowest_note', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_note_tunings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_note_tunings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('note_tunings', callback)
 
-    def remove_reference_pitch_listener(self, callback: Callable[[], None]) -> None:
+    def remove_reference_pitch_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('reference_pitch', callback)
 
 

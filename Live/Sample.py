@@ -10,67 +10,67 @@ from .Base import Vector  # noqa: F401
 
 class Sample(LomObject):
     """This class represents a sample file loaded into a Simpler instance."""
-    def add_beats_granulation_resolution_listener(self, callback: Callable[[], None]) -> None:
+    def add_beats_granulation_resolution_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('beats_granulation_resolution', callback)
 
-    def add_beats_transient_envelope_listener(self, callback: Callable[[], None]) -> None:
+    def add_beats_transient_envelope_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('beats_transient_envelope', callback)
 
-    def add_beats_transient_loop_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_beats_transient_loop_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('beats_transient_loop_mode', callback)
 
-    def add_complex_pro_envelope_listener(self, callback: Callable[[], None]) -> None:
+    def add_complex_pro_envelope_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('complex_pro_envelope', callback)
 
-    def add_complex_pro_formants_listener(self, callback: Callable[[], None]) -> None:
+    def add_complex_pro_formants_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('complex_pro_formants', callback)
 
-    def add_end_marker_listener(self, callback: Callable[[], None]) -> None:
+    def add_end_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('end_marker', callback)
 
-    def add_file_path_listener(self, callback: Callable[[], None]) -> None:
+    def add_file_path_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('file_path', callback)
 
-    def add_gain_listener(self, callback: Callable[[], None]) -> None:
+    def add_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('gain', callback)
 
-    def add_slices_listener(self, callback: Callable[[], None]) -> None:
+    def add_slices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slices', callback)
 
-    def add_slicing_beat_division_listener(self, callback: Callable[[], None]) -> None:
+    def add_slicing_beat_division_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slicing_beat_division', callback)
 
-    def add_slicing_region_count_listener(self, callback: Callable[[], None]) -> None:
+    def add_slicing_region_count_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slicing_region_count', callback)
 
-    def add_slicing_sensitivity_listener(self, callback: Callable[[], None]) -> None:
+    def add_slicing_sensitivity_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slicing_sensitivity', callback)
 
-    def add_slicing_style_listener(self, callback: Callable[[], None]) -> None:
+    def add_slicing_style_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slicing_style', callback)
 
-    def add_start_marker_listener(self, callback: Callable[[], None]) -> None:
+    def add_start_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('start_marker', callback)
 
-    def add_texture_flux_listener(self, callback: Callable[[], None]) -> None:
+    def add_texture_flux_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('texture_flux', callback)
 
-    def add_texture_grain_size_listener(self, callback: Callable[[], None]) -> None:
+    def add_texture_grain_size_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('texture_grain_size', callback)
 
-    def add_tones_grain_size_listener(self, callback: Callable[[], None]) -> None:
+    def add_tones_grain_size_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tones_grain_size', callback)
 
-    def add_warp_markers_listener(self, callback: Callable[[], None]) -> None:
+    def add_warp_markers_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warp_markers', callback)
 
-    def add_warp_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_warp_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warp_mode', callback)
 
-    def add_warping_listener(self, callback: Callable[[], None]) -> None:
+    def add_warping_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('warping', callback)
 
-    def beat_to_sample_time(self, beat_time: float) -> float:
+    def beat_to_sample_time(self, beat_time: float, /) -> float:
         """Converts the given beat time to sample time. Raises an error if the sample is not warped."""
         return self._call('beat_to_sample_time', (beat_time, ), {}, 0.0)
 
@@ -83,7 +83,7 @@ class Sample(LomObject):
     def beats_granulation_resolution(self, value: int) -> None:
         self._set('beats_granulation_resolution', value, 0)
 
-    def beats_granulation_resolution_has_listener(self, callback: Callable[[], None]) -> bool:
+    def beats_granulation_resolution_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('beats_granulation_resolution', callback)
 
     @property
@@ -95,7 +95,7 @@ class Sample(LomObject):
     def beats_transient_envelope(self, value: float) -> None:
         self._set('beats_transient_envelope', value, 0.0)
 
-    def beats_transient_envelope_has_listener(self, callback: Callable[[], None]) -> bool:
+    def beats_transient_envelope_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('beats_transient_envelope', callback)
 
     @property
@@ -107,7 +107,7 @@ class Sample(LomObject):
     def beats_transient_loop_mode(self, value: TransientLoopMode) -> None:
         self._set('beats_transient_loop_mode', value, ('Sample', 'TransientLoopMode', 0))
 
-    def beats_transient_loop_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def beats_transient_loop_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('beats_transient_loop_mode', callback)
 
     @property
@@ -128,7 +128,7 @@ class Sample(LomObject):
     def complex_pro_envelope(self, value: float) -> None:
         self._set('complex_pro_envelope', value, 0.0)
 
-    def complex_pro_envelope_has_listener(self, callback: Callable[[], None]) -> bool:
+    def complex_pro_envelope_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('complex_pro_envelope', callback)
 
     @property
@@ -140,7 +140,7 @@ class Sample(LomObject):
     def complex_pro_formants(self, value: float) -> None:
         self._set('complex_pro_formants', value, 0.0)
 
-    def complex_pro_formants_has_listener(self, callback: Callable[[], None]) -> bool:
+    def complex_pro_formants_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('complex_pro_formants', callback)
 
     @property
@@ -152,7 +152,7 @@ class Sample(LomObject):
     def end_marker(self, value: int) -> None:
         self._set('end_marker', value, 0)
 
-    def end_marker_has_listener(self, callback: Callable[[], None]) -> bool:
+    def end_marker_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('end_marker', callback)
 
     @property
@@ -160,7 +160,7 @@ class Sample(LomObject):
         """Get the path of the sample file."""
         return self._get('file_path', '')
 
-    def file_path_has_listener(self, callback: Callable[[], None]) -> bool:
+    def file_path_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('file_path', callback)
 
     @property
@@ -176,10 +176,10 @@ class Sample(LomObject):
         """Get the gain's display value as a string."""
         return self._call('gain_display_string', (), {}, '')
 
-    def gain_has_listener(self, callback: Callable[[], None]) -> bool:
+    def gain_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('gain', callback)
 
-    def insert_slice(self, slice_time: int) -> None:
+    def insert_slice(self, slice_time: int, /) -> None:
         """Add a slice point at the provided time if there is none."""
         return self._call('insert_slice', (slice_time, ), {}, None)
 
@@ -188,72 +188,72 @@ class Sample(LomObject):
         """Get the length of the sample file in sample frames."""
         return self._get('length', 0)
 
-    def move_slice(self, old_time: int, new_time: int) -> int:
+    def move_slice(self, old_time: int, new_time: int, /) -> int:
         """Move the slice point at the provided time."""
         return self._call('move_slice', (old_time, new_time, ), {}, 0)
 
-    def remove_beats_granulation_resolution_listener(self, callback: Callable[[], None]) -> None:
+    def remove_beats_granulation_resolution_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('beats_granulation_resolution', callback)
 
-    def remove_beats_transient_envelope_listener(self, callback: Callable[[], None]) -> None:
+    def remove_beats_transient_envelope_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('beats_transient_envelope', callback)
 
-    def remove_beats_transient_loop_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_beats_transient_loop_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('beats_transient_loop_mode', callback)
 
-    def remove_complex_pro_envelope_listener(self, callback: Callable[[], None]) -> None:
+    def remove_complex_pro_envelope_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('complex_pro_envelope', callback)
 
-    def remove_complex_pro_formants_listener(self, callback: Callable[[], None]) -> None:
+    def remove_complex_pro_formants_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('complex_pro_formants', callback)
 
-    def remove_end_marker_listener(self, callback: Callable[[], None]) -> None:
+    def remove_end_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('end_marker', callback)
 
-    def remove_file_path_listener(self, callback: Callable[[], None]) -> None:
+    def remove_file_path_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('file_path', callback)
 
-    def remove_gain_listener(self, callback: Callable[[], None]) -> None:
+    def remove_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('gain', callback)
 
-    def remove_slice(self, slice_time: int) -> None:
+    def remove_slice(self, slice_time: int, /) -> None:
         """Remove the slice point at the provided time if there is one."""
         return self._call('remove_slice', (slice_time, ), {}, None)
 
-    def remove_slices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slices', callback)
 
-    def remove_slicing_beat_division_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slicing_beat_division_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slicing_beat_division', callback)
 
-    def remove_slicing_region_count_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slicing_region_count_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slicing_region_count', callback)
 
-    def remove_slicing_sensitivity_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slicing_sensitivity_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slicing_sensitivity', callback)
 
-    def remove_slicing_style_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slicing_style_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slicing_style', callback)
 
-    def remove_start_marker_listener(self, callback: Callable[[], None]) -> None:
+    def remove_start_marker_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('start_marker', callback)
 
-    def remove_texture_flux_listener(self, callback: Callable[[], None]) -> None:
+    def remove_texture_flux_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('texture_flux', callback)
 
-    def remove_texture_grain_size_listener(self, callback: Callable[[], None]) -> None:
+    def remove_texture_grain_size_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('texture_grain_size', callback)
 
-    def remove_tones_grain_size_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tones_grain_size_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tones_grain_size', callback)
 
-    def remove_warp_markers_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warp_markers_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warp_markers', callback)
 
-    def remove_warp_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warp_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warp_mode', callback)
 
-    def remove_warping_listener(self, callback: Callable[[], None]) -> None:
+    def remove_warping_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('warping', callback)
 
     def reset_slices(self) -> None:
@@ -265,7 +265,7 @@ class Sample(LomObject):
         """Access to the audio sample rate of the sample."""
         return self._get('sample_rate', 0.0)
 
-    def sample_to_beat_time(self, sample_time: float) -> float:
+    def sample_to_beat_time(self, sample_time: float, /) -> float:
         """Converts the given sample time to beat time. Raises an error if the sample is not warped."""
         return self._call('sample_to_beat_time', (sample_time, ), {}, 0.0)
 
@@ -274,7 +274,7 @@ class Sample(LomObject):
         """Access to the list of slice points in sample time in the sample."""
         return self._get('slices', ())
 
-    def slices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slices', callback)
 
     @property
@@ -286,7 +286,7 @@ class Sample(LomObject):
     def slicing_beat_division(self, value: SlicingBeatDivision) -> None:
         self._set('slicing_beat_division', value, ('Sample', 'SlicingBeatDivision', 0))
 
-    def slicing_beat_division_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slicing_beat_division_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slicing_beat_division', callback)
 
     @property
@@ -298,7 +298,7 @@ class Sample(LomObject):
     def slicing_region_count(self, value: int) -> None:
         self._set('slicing_region_count', value, 0)
 
-    def slicing_region_count_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slicing_region_count_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slicing_region_count', callback)
 
     @property
@@ -312,7 +312,7 @@ class Sample(LomObject):
     def slicing_sensitivity(self, value: float) -> None:
         self._set('slicing_sensitivity', value, 0.0)
 
-    def slicing_sensitivity_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slicing_sensitivity_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slicing_sensitivity', callback)
 
     @property
@@ -324,7 +324,7 @@ class Sample(LomObject):
     def slicing_style(self, value: SlicingStyle) -> None:
         self._set('slicing_style', value, ('Sample', 'SlicingStyle', 0))
 
-    def slicing_style_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slicing_style_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slicing_style', callback)
 
     @property
@@ -336,7 +336,7 @@ class Sample(LomObject):
     def start_marker(self, value: int) -> None:
         self._set('start_marker', value, 0)
 
-    def start_marker_has_listener(self, callback: Callable[[], None]) -> bool:
+    def start_marker_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('start_marker', callback)
 
     @property
@@ -348,7 +348,7 @@ class Sample(LomObject):
     def texture_flux(self, value: float) -> None:
         self._set('texture_flux', value, 0.0)
 
-    def texture_flux_has_listener(self, callback: Callable[[], None]) -> bool:
+    def texture_flux_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('texture_flux', callback)
 
     @property
@@ -360,7 +360,7 @@ class Sample(LomObject):
     def texture_grain_size(self, value: float) -> None:
         self._set('texture_grain_size', value, 0.0)
 
-    def texture_grain_size_has_listener(self, callback: Callable[[], None]) -> bool:
+    def texture_grain_size_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('texture_grain_size', callback)
 
     @property
@@ -372,7 +372,7 @@ class Sample(LomObject):
     def tones_grain_size(self, value: float) -> None:
         self._set('tones_grain_size', value, 0.0)
 
-    def tones_grain_size_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tones_grain_size_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tones_grain_size', callback)
 
     @property
@@ -380,7 +380,7 @@ class Sample(LomObject):
         """Get the warp markers for this sample."""
         return self._get('warp_markers', ('Clip', 'WarpMarkerVector'))
 
-    def warp_markers_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warp_markers_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warp_markers', callback)
 
     @property
@@ -392,7 +392,7 @@ class Sample(LomObject):
     def warp_mode(self, value: WarpMode) -> None:
         self._set('warp_mode', value, ('Clip', 'WarpMode', 0))
 
-    def warp_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warp_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warp_mode', callback)
 
     @property
@@ -404,7 +404,7 @@ class Sample(LomObject):
     def warping(self, value: bool) -> None:
         self._set('warping', value, False)
 
-    def warping_has_listener(self, callback: Callable[[], None]) -> bool:
+    def warping_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('warping', callback)
 
 

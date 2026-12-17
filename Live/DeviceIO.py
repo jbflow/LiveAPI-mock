@@ -9,16 +9,16 @@ from .Base import Vector  # noqa: F401
 
 class DeviceIO(LomObject):
     """This class represents a specific input or output bus of a device."""
-    def add_available_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_routing_channels', callback)
 
-    def add_available_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_routing_types', callback)
 
-    def add_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def add_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('routing_channel', callback)
 
-    def add_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def add_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('routing_type', callback)
 
     @property
@@ -26,7 +26,7 @@ class DeviceIO(LomObject):
         """Return a list of channels for this IO endpoint."""
         return self._get('available_routing_channels', ('Track', 'RoutingChannelVector'))
 
-    def available_routing_channels_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_routing_channels_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_routing_channels', callback)
 
     @property
@@ -34,7 +34,7 @@ class DeviceIO(LomObject):
         """Return a list of available routing types for this IO endpoint."""
         return self._get('available_routing_types', ('Track', 'RoutingTypeVector'))
 
-    def available_routing_types_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_routing_types_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_routing_types', callback)
 
     @property
@@ -51,16 +51,16 @@ class DeviceIO(LomObject):
     def default_external_routing_channel_is_none(self, value: bool) -> None:
         self._set('default_external_routing_channel_is_none', value, False)
 
-    def remove_available_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_routing_channels', callback)
 
-    def remove_available_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_routing_types', callback)
 
-    def remove_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def remove_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('routing_channel', callback)
 
-    def remove_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def remove_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('routing_type', callback)
 
     @property
@@ -75,7 +75,7 @@ class DeviceIO(LomObject):
     def routing_channel(self, value: RoutingChannel) -> None:
         self._set('routing_channel', value, ('Track', 'RoutingChannel'))
 
-    def routing_channel_has_listener(self, callback: Callable[[], None]) -> bool:
+    def routing_channel_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('routing_channel', callback)
 
     @property
@@ -90,7 +90,7 @@ class DeviceIO(LomObject):
     def routing_type(self, value: RoutingType) -> None:
         self._set('routing_type', value, ('Track', 'RoutingType'))
 
-    def routing_type_has_listener(self, callback: Callable[[], None]) -> bool:
+    def routing_type_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('routing_type', callback)
 
 __all__ = ['DeviceIO']

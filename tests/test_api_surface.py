@@ -1,6 +1,7 @@
 """Guards that the generated package and the hand-written behaviour layer stay consistent."""
 import ast
 import importlib
+import inspect
 import os
 from pathlib import Path
 
@@ -52,6 +53,13 @@ def test_listener_triple_exists_for_every_listenable_property():
                 prop = name[4:-9]
                 assert hasattr(cls, "remove_%s_listener" % prop), (cls, prop)
                 assert hasattr(cls, "%s_has_listener" % prop), (cls, prop)
+
+
+def test_generated_signatures_preserve_positional_only_parameters():
+    parameter = inspect.signature(
+        Live.Track.Track.View.add_is_collapsed_listener
+    ).parameters["callback"]
+    assert parameter.kind is inspect.Parameter.POSITIONAL_ONLY
 
 
 STUBS = os.environ.get("LIVEAPI_STUBS")

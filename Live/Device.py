@@ -13,7 +13,7 @@ class Device(LomObject):
     """This class represents a MIDI or Audio DSP-Device in Live."""
     class View(LomObject):
         """Representing the view aspects of a device."""
-        def add_is_collapsed_listener(self, callback: Callable[[], None]) -> None:
+        def add_is_collapsed_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('is_collapsed', callback)
 
         @property
@@ -30,28 +30,28 @@ class Device(LomObject):
         def is_collapsed(self, value: bool) -> None:
             self._set('is_collapsed', value, False)
 
-        def is_collapsed_has_listener(self, callback: Callable[[], None]) -> bool:
+        def is_collapsed_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('is_collapsed', callback)
 
-        def remove_is_collapsed_listener(self, callback: Callable[[], None]) -> None:
+        def remove_is_collapsed_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('is_collapsed', callback)
 
-    def add_is_active_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_active_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_active', callback)
 
-    def add_is_using_compare_preset_b_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_using_compare_preset_b_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_using_compare_preset_b', callback)
 
-    def add_latency_in_ms_listener(self, callback: Callable[[], None]) -> None:
+    def add_latency_in_ms_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('latency_in_ms', callback)
 
-    def add_latency_in_samples_listener(self, callback: Callable[[], None]) -> None:
+    def add_latency_in_samples_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('latency_in_samples', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_parameters_listener(self, callback: Callable[[], None]) -> None:
+    def add_parameters_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('parameters', callback)
 
     @property
@@ -89,7 +89,7 @@ class Device(LomObject):
         """Return const access to whether this device is active. This will be false bothwhen the device is off and when it's inside a rack device which is off."""
         return self._get('is_active', False)
 
-    def is_active_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_active_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_active', callback)
 
     @property
@@ -101,7 +101,7 @@ class Device(LomObject):
     def is_using_compare_preset_b(self, value: bool) -> None:
         self._set('is_using_compare_preset_b', value, False)
 
-    def is_using_compare_preset_b_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_using_compare_preset_b_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_using_compare_preset_b', callback)
 
     @property
@@ -109,7 +109,7 @@ class Device(LomObject):
         """Returns the latency of the device in ms."""
         return self._get('latency_in_ms', 0.0)
 
-    def latency_in_ms_has_listener(self, callback: Callable[[], None]) -> bool:
+    def latency_in_ms_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('latency_in_ms', callback)
 
     @property
@@ -117,7 +117,7 @@ class Device(LomObject):
         """Returns the latency of the device in samples."""
         return self._get('latency_in_samples', 0)
 
-    def latency_in_samples_has_listener(self, callback: Callable[[], None]) -> bool:
+    def latency_in_samples_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('latency_in_samples', callback)
 
     @property
@@ -129,7 +129,7 @@ class Device(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -137,32 +137,32 @@ class Device(LomObject):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def parameters_has_listener(self, callback: Callable[[], None]) -> bool:
+    def parameters_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('parameters', callback)
 
-    def remove_is_active_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_active_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_active', callback)
 
-    def remove_is_using_compare_preset_b_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_using_compare_preset_b_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_using_compare_preset_b', callback)
 
-    def remove_latency_in_ms_listener(self, callback: Callable[[], None]) -> None:
+    def remove_latency_in_ms_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('latency_in_ms', callback)
 
-    def remove_latency_in_samples_listener(self, callback: Callable[[], None]) -> None:
+    def remove_latency_in_samples_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('latency_in_samples', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_parameters_listener(self, callback: Callable[[], None]) -> None:
+    def remove_parameters_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('parameters', callback)
 
     def save_preset_to_compare_ab_slot(self) -> None:
         """Saves the current state of the device to the compare AB slot. Only relevant if can_compare_ab, otherwise throws."""
         return self._call('save_preset_to_compare_ab_slot', (), {}, None)
 
-    def store_chosen_bank(self, script_index: int, bank_index: int) -> None:
+    def store_chosen_bank(self, script_index: int, bank_index: int, /) -> None:
         """Set the selected bank in the device for persistency."""
         return self._call('store_chosen_bank', (script_index, bank_index, ), {}, None)
 

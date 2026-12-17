@@ -21,13 +21,13 @@ class MixerDevice(LomObject):
         stereo = 0
         stereo_split = 1
 
-    def add_crossfade_assign_listener(self, callback: Callable[[], None]) -> None:
+    def add_crossfade_assign_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('crossfade_assign', callback)
 
-    def add_panning_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_panning_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('panning_mode', callback)
 
-    def add_sends_listener(self, callback: Callable[[], None]) -> None:
+    def add_sends_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('sends', callback)
 
     @property
@@ -44,7 +44,7 @@ class MixerDevice(LomObject):
     def crossfade_assign(self, value: int) -> None:
         self._set('crossfade_assign', value, 0)
 
-    def crossfade_assign_has_listener(self, callback: Callable[[], None]) -> bool:
+    def crossfade_assign_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('crossfade_assign', callback)
 
     @property
@@ -76,16 +76,16 @@ class MixerDevice(LomObject):
     def panning_mode(self, value: panning_modes | int) -> None:
         self._set('panning_mode', value, ('MixerDevice', 'MixerDevice.panning_modes', 0))
 
-    def panning_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def panning_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('panning_mode', callback)
 
-    def remove_crossfade_assign_listener(self, callback: Callable[[], None]) -> None:
+    def remove_crossfade_assign_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('crossfade_assign', callback)
 
-    def remove_panning_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_panning_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('panning_mode', callback)
 
-    def remove_sends_listener(self, callback: Callable[[], None]) -> None:
+    def remove_sends_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('sends', callback)
 
     @property
@@ -98,7 +98,7 @@ class MixerDevice(LomObject):
         """Const access to the Tracks list of Send Amount Device Parameters."""
         return self._get('sends', ('Base', 'Vector'))
 
-    def sends_has_listener(self, callback: Callable[[], None]) -> bool:
+    def sends_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('sends', callback)
 
     @property

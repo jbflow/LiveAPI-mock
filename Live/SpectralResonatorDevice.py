@@ -9,40 +9,40 @@ from .Base import Vector  # noqa: F401
 
 class SpectralResonatorDevice(Device):
     """This class represents a Spectral Resonator device."""
-    def add_frequency_dial_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_frequency_dial_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('frequency_dial_mode_list', callback)
 
-    def add_frequency_dial_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_frequency_dial_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('frequency_dial_mode', callback)
 
-    def add_midi_gate_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_gate_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_gate_list', callback)
 
-    def add_midi_gate_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_gate_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_gate', callback)
 
-    def add_mod_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_mode_list', callback)
 
-    def add_mod_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_mod_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mod_mode', callback)
 
-    def add_mono_poly_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_mono_poly_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mono_poly_list', callback)
 
-    def add_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def add_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mono_poly', callback)
 
-    def add_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_bend_range', callback)
 
-    def add_pitch_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_mode_list', callback)
 
-    def add_pitch_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_mode', callback)
 
-    def add_polyphony_listener(self, callback: Callable[[], None]) -> None:
+    def add_polyphony_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('polyphony', callback)
 
     @property
@@ -54,7 +54,7 @@ class SpectralResonatorDevice(Device):
     def frequency_dial_mode(self, value: int) -> None:
         self._set('frequency_dial_mode', value, 0)
 
-    def frequency_dial_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def frequency_dial_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('frequency_dial_mode', callback)
 
     @property
@@ -62,7 +62,7 @@ class SpectralResonatorDevice(Device):
         """Return the current frequency dial mode list"""
         return self._get('frequency_dial_mode_list', ('Base', 'StringVector'))
 
-    def frequency_dial_mode_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def frequency_dial_mode_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('frequency_dial_mode_list', callback)
 
     @property
@@ -98,7 +98,7 @@ class SpectralResonatorDevice(Device):
     def midi_gate(self, value: int) -> None:
         self._set('midi_gate', value, 0)
 
-    def midi_gate_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_gate_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_gate', callback)
 
     @property
@@ -106,7 +106,7 @@ class SpectralResonatorDevice(Device):
         """Return the current midi gate list"""
         return self._get('midi_gate_list', ('Base', 'StringVector'))
 
-    def midi_gate_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_gate_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_gate_list', callback)
 
     @property
@@ -118,7 +118,7 @@ class SpectralResonatorDevice(Device):
     def mod_mode(self, value: int) -> None:
         self._set('mod_mode', value, 0)
 
-    def mod_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_mode', callback)
 
     @property
@@ -126,7 +126,7 @@ class SpectralResonatorDevice(Device):
         """Return the current mod mode list"""
         return self._get('mod_mode_list', ('Base', 'StringVector'))
 
-    def mod_mode_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mod_mode_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mod_mode_list', callback)
 
     @property
@@ -138,7 +138,7 @@ class SpectralResonatorDevice(Device):
     def mono_poly(self, value: int) -> None:
         self._set('mono_poly', value, 0)
 
-    def mono_poly_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mono_poly_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mono_poly', callback)
 
     @property
@@ -146,7 +146,7 @@ class SpectralResonatorDevice(Device):
         """Return the current mono poly mode list"""
         return self._get('mono_poly_list', ('Base', 'StringVector'))
 
-    def mono_poly_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mono_poly_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mono_poly_list', callback)
 
     @property
@@ -172,7 +172,7 @@ class SpectralResonatorDevice(Device):
     def pitch_bend_range(self, value: int) -> None:
         self._set('pitch_bend_range', value, 0)
 
-    def pitch_bend_range_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_bend_range_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_bend_range', callback)
 
     @property
@@ -184,7 +184,7 @@ class SpectralResonatorDevice(Device):
     def pitch_mode(self, value: int) -> None:
         self._set('pitch_mode', value, 0)
 
-    def pitch_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_mode', callback)
 
     @property
@@ -192,7 +192,7 @@ class SpectralResonatorDevice(Device):
         """Return the current pitch mode list"""
         return self._get('pitch_mode_list', ('Base', 'StringVector'))
 
-    def pitch_mode_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_mode_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_mode_list', callback)
 
     @property
@@ -204,43 +204,43 @@ class SpectralResonatorDevice(Device):
     def polyphony(self, value: int) -> None:
         self._set('polyphony', value, 0)
 
-    def polyphony_has_listener(self, callback: Callable[[], None]) -> bool:
+    def polyphony_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('polyphony', callback)
 
-    def remove_frequency_dial_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_frequency_dial_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('frequency_dial_mode_list', callback)
 
-    def remove_frequency_dial_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_frequency_dial_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('frequency_dial_mode', callback)
 
-    def remove_midi_gate_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_gate_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_gate_list', callback)
 
-    def remove_midi_gate_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_gate_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_gate', callback)
 
-    def remove_mod_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_mode_list', callback)
 
-    def remove_mod_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mod_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mod_mode', callback)
 
-    def remove_mono_poly_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mono_poly_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mono_poly_list', callback)
 
-    def remove_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mono_poly', callback)
 
-    def remove_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_bend_range', callback)
 
-    def remove_pitch_mode_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_mode_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_mode_list', callback)
 
-    def remove_pitch_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_mode', callback)
 
-    def remove_polyphony_listener(self, callback: Callable[[], None]) -> None:
+    def remove_polyphony_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('polyphony', callback)
 
 __all__ = ['SpectralResonatorDevice']

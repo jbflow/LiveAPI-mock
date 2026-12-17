@@ -9,10 +9,10 @@ from .Base import Vector  # noqa: F401
 
 class TakeLane(LomObject):
     """This class represents a take lane in Live."""
-    def add_arrangement_clips_listener(self, callback: Callable[[], None]) -> None:
+    def add_arrangement_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('arrangement_clips', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
     @property
@@ -20,7 +20,7 @@ class TakeLane(LomObject):
         """Read-only access to the arrangement clips in the take lane."""
         return self._get('arrangement_clips', ('Base', 'Vector'))
 
-    def arrangement_clips_has_listener(self, callback: Callable[[], None]) -> bool:
+    def arrangement_clips_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('arrangement_clips', callback)
 
     @property
@@ -28,13 +28,13 @@ class TakeLane(LomObject):
         """Get the canonical parent of the take lane."""
         return self._get('canonical_parent', ('Track', 'Track'))
 
-    def create_audio_clip(self, file_path: str, start_time: float) -> Clip:
+    def create_audio_clip(self, file_path: str, start_time: float, /) -> Clip:
         """Creates an audio clip referencing the file at the given path and inserts it into the arrangement at the specified time.
         Throws an error when called on a non-audio or a frozen track, when the specified time is outside the [0., 1576800.] range, when the track is currently being recorded into, or when the path doesn't point to a valid audio file.
         """
         return self._call('create_audio_clip', (file_path, start_time, ), {}, ('Clip', 'Clip'))
 
-    def create_midi_clip(self, start_time: float, length: float) -> Clip:
+    def create_midi_clip(self, start_time: float, length: float, /) -> Clip:
         """Creates an empty MIDI clip and inserts it into the arrangement at the specified time.
         Throws an error when called on a non-MIDI track or a frozen track, when the specified time is outside the [0., 1576800.] range, or when the track is currently being recorded into.
         """
@@ -49,13 +49,13 @@ class TakeLane(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
-    def remove_arrangement_clips_listener(self, callback: Callable[[], None]) -> None:
+    def remove_arrangement_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('arrangement_clips', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
 __all__ = ['TakeLane']

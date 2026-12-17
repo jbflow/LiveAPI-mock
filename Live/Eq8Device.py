@@ -12,7 +12,7 @@ class Eq8Device(Device):
     """This class represents an Eq8 device."""
     class View(Device.View):
         """Representing the view aspects of an Eq8 device."""
-        def add_selected_band_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_band_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_band', callback)
 
         @property
@@ -29,7 +29,7 @@ class Eq8Device(Device):
         def is_collapsed(self, value: bool) -> None:
             self._set('is_collapsed', value, False)
 
-        def remove_selected_band_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_band_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_band', callback)
 
         @property
@@ -41,16 +41,16 @@ class Eq8Device(Device):
         def selected_band(self, value: int) -> None:
             self._set('selected_band', value, 0)
 
-        def selected_band_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_band_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_band', callback)
 
-    def add_edit_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_edit_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('edit_mode', callback)
 
-    def add_global_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_global_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('global_mode', callback)
 
-    def add_oversample_listener(self, callback: Callable[[], None]) -> None:
+    def add_oversample_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oversample', callback)
 
     @property
@@ -62,7 +62,7 @@ class Eq8Device(Device):
     def edit_mode(self, value: bool) -> None:
         self._set('edit_mode', value, False)
 
-    def edit_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def edit_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('edit_mode', callback)
 
     @property
@@ -74,7 +74,7 @@ class Eq8Device(Device):
     def global_mode(self, value: GlobalMode) -> None:
         self._set('global_mode', value, ('Eq8Device', 'GlobalMode', 0))
 
-    def global_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def global_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('global_mode', callback)
 
     @property
@@ -119,7 +119,7 @@ class Eq8Device(Device):
     def oversample(self, value: bool) -> None:
         self._set('oversample', value, False)
 
-    def oversample_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oversample_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oversample', callback)
 
     @property
@@ -127,13 +127,13 @@ class Eq8Device(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_edit_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_edit_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('edit_mode', callback)
 
-    def remove_global_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_global_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('global_mode', callback)
 
-    def remove_oversample_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oversample_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oversample', callback)
 
     @property

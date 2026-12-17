@@ -9,7 +9,7 @@ from .Base import Vector  # noqa: F401
 
 class DrumCellDevice(Device):
     """This class represents a DrumCell device."""
-    def add_gain_listener(self, callback: Callable[[], None]) -> None:
+    def add_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('gain', callback)
 
     @property
@@ -21,7 +21,7 @@ class DrumCellDevice(Device):
     def gain(self, value: float) -> None:
         self._set('gain', value, 0.0)
 
-    def gain_has_listener(self, callback: Callable[[], None]) -> bool:
+    def gain_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('gain', callback)
 
     @property
@@ -62,7 +62,7 @@ class DrumCellDevice(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_gain_listener(self, callback: Callable[[], None]) -> None:
+    def remove_gain_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('gain', callback)
 
 __all__ = ['DrumCellDevice']

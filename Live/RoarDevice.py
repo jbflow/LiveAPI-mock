@@ -9,10 +9,10 @@ from .Base import Vector  # noqa: F401
 
 class RoarDevice(Device):
     """This class represents a Roar device."""
-    def add_env_listen_listener(self, callback: Callable[[], None]) -> None:
+    def add_env_listen_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('env_listen', callback)
 
-    def add_routing_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_routing_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('routing_mode_index', callback)
 
     @property
@@ -24,7 +24,7 @@ class RoarDevice(Device):
     def env_listen(self, value: bool) -> None:
         self._set('env_listen', value, False)
 
-    def env_listen_has_listener(self, callback: Callable[[], None]) -> bool:
+    def env_listen_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('env_listen', callback)
 
     @property
@@ -65,10 +65,10 @@ class RoarDevice(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_env_listen_listener(self, callback: Callable[[], None]) -> None:
+    def remove_env_listen_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('env_listen', callback)
 
-    def remove_routing_mode_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_routing_mode_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('routing_mode_index', callback)
 
     @property
@@ -80,7 +80,7 @@ class RoarDevice(Device):
     def routing_mode_index(self, value: int) -> None:
         self._set('routing_mode_index', value, 0)
 
-    def routing_mode_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def routing_mode_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('routing_mode_index', callback)
 
     @property

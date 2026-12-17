@@ -10,25 +10,25 @@ from .Base import Vector  # noqa: F401
 
 class ClipSlot(LomObject):
     """This class represents an entry in Lives Session view matrix."""
-    def add_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color_index', callback)
 
-    def add_color_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color', callback)
 
-    def add_controls_other_clips_listener(self, callback: Callable[[], None]) -> None:
+    def add_controls_other_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('controls_other_clips', callback)
 
-    def add_has_clip_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_clip_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_clip', callback)
 
-    def add_has_stop_button_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_stop_button_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_stop_button', callback)
 
-    def add_is_triggered_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_triggered_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_triggered', callback)
 
-    def add_playing_status_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_status_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_status', callback)
 
     @property
@@ -46,7 +46,7 @@ class ClipSlot(LomObject):
         """Returns the canonical color for the clip slot or None if it does not exist."""
         return self._get('color', 0)
 
-    def color_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color', callback)
 
     @property
@@ -54,7 +54,7 @@ class ClipSlot(LomObject):
         """Returns the canonical color index for the clip slot or None if it does not exist."""
         return self._get('color_index', 0)
 
-    def color_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color_index', callback)
 
     @property
@@ -64,16 +64,16 @@ class ClipSlot(LomObject):
         """
         return self._get('controls_other_clips', False)
 
-    def controls_other_clips_has_listener(self, callback: Callable[[], None]) -> bool:
+    def controls_other_clips_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('controls_other_clips', callback)
 
-    def create_audio_clip(self, file_path: str) -> Clip:
+    def create_audio_clip(self, file_path: str, /) -> Clip:
         """Creates an audio clip referencing the file at the given absolute path in the slot.
         Throws an error when called on non-empty slots or slots in non-audio or frozen tracks, or when the path doesn't point at a valid audio file.
         """
         return self._call('create_audio_clip', (file_path, ), {}, ('Clip', 'Clip'))
 
-    def create_clip(self, length: float) -> Clip:
+    def create_clip(self, length: float, /) -> Clip:
         """Creates an empty clip with the given length in the slot.
         Throws an error when called on non-empty slots or slots in non-MIDI tracks.
         """
@@ -85,7 +85,7 @@ class ClipSlot(LomObject):
         """
         return self._call('delete_clip', (), {}, None)
 
-    def duplicate_clip_to(self, target_clip_slot: ClipSlot) -> None:
+    def duplicate_clip_to(self, target_clip_slot: ClipSlot, /) -> None:
         """Duplicates the slot's clip to the passed in target slot.
         Overrides the target's clip if it's not empty.
         Raises an exception if the (source) slot itself is empty, or if source and
@@ -105,7 +105,7 @@ class ClipSlot(LomObject):
         """Returns true if this Clipslot owns a Clip."""
         return self._get('has_clip', False)
 
-    def has_clip_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_clip_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_clip', callback)
 
     @property
@@ -119,7 +119,7 @@ class ClipSlot(LomObject):
     def has_stop_button(self, value: bool) -> None:
         self._set('has_stop_button', value, False)
 
-    def has_stop_button_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_stop_button_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_stop_button', callback)
 
     @property
@@ -142,7 +142,7 @@ class ClipSlot(LomObject):
         """Const access to the triggering state of the clip slot."""
         return self._get('is_triggered', False)
 
-    def is_triggered_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_triggered_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_triggered', callback)
 
     @property
@@ -152,31 +152,31 @@ class ClipSlot(LomObject):
         """
         return self._get('playing_status', ('ClipSlot', 'ClipSlotPlayingState', 0))
 
-    def playing_status_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_status_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_status', callback)
 
-    def remove_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color_index', callback)
 
-    def remove_color_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color', callback)
 
-    def remove_controls_other_clips_listener(self, callback: Callable[[], None]) -> None:
+    def remove_controls_other_clips_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('controls_other_clips', callback)
 
-    def remove_has_clip_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_clip_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_clip', callback)
 
-    def remove_has_stop_button_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_stop_button_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_stop_button', callback)
 
-    def remove_is_triggered_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_triggered_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_triggered', callback)
 
-    def remove_playing_status_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_status_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_status', callback)
 
-    def set_fire_button_state(self, state: bool) -> None:
+    def set_fire_button_state(self, state: bool, /) -> None:
         """Set the clipslot's fire button state directly. Supports all launch modes."""
         return self._call('set_fire_button_state', (state, ), {}, None)
 

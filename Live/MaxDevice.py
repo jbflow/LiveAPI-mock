@@ -9,19 +9,19 @@ from .Base import Vector  # noqa: F401
 
 class MaxDevice(Device):
     """This class represents a Max for Live device."""
-    def add_audio_inputs_listener(self, callback: Callable[[], None]) -> None:
+    def add_audio_inputs_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('audio_inputs', callback)
 
-    def add_audio_outputs_listener(self, callback: Callable[[], None]) -> None:
+    def add_audio_outputs_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('audio_outputs', callback)
 
-    def add_bank_parameters_changed_listener(self, callback: Callable[[], None]) -> None:
+    def add_bank_parameters_changed_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('bank_parameters_changed', callback)
 
-    def add_midi_inputs_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_inputs_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_inputs', callback)
 
-    def add_midi_outputs_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_outputs_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_outputs', callback)
 
     @property
@@ -29,7 +29,7 @@ class MaxDevice(Device):
         """Const access to a list of all audio inputs of the device."""
         return self._get('audio_inputs', ('Base', 'Vector'))
 
-    def audio_inputs_has_listener(self, callback: Callable[[], None]) -> bool:
+    def audio_inputs_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('audio_inputs', callback)
 
     @property
@@ -37,25 +37,25 @@ class MaxDevice(Device):
         """Const access to a list of all audio outputs of the device."""
         return self._get('audio_outputs', ('Base', 'Vector'))
 
-    def audio_outputs_has_listener(self, callback: Callable[[], None]) -> bool:
+    def audio_outputs_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('audio_outputs', callback)
 
-    def bank_parameters_changed_has_listener(self, callback: Callable[[], None]) -> bool:
+    def bank_parameters_changed_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('bank_parameters_changed', callback)
 
     def get_bank_count(self) -> int:
         """Get the number of parameter banks. This is related to hardware control surfaces."""
         return self._call('get_bank_count', (), {}, 0)
 
-    def get_bank_name(self, bank_index: int) -> str:
+    def get_bank_name(self, bank_index: int, /) -> str:
         """Get the name of a parameter bank given by index. This is related to hardware control surfaces."""
         return self._call('get_bank_name', (bank_index, ), {}, '')
 
-    def get_bank_parameters(self, bank_index: int) -> list[int]:
+    def get_bank_parameters(self, bank_index: int, /) -> list[int]:
         """Get the indices of parameters of the given bank index. Empty slots are marked as -1. Bank index -1 refers to the best-of bank. This function is related to hardware control surfaces."""
         return self._call('get_bank_parameters', (bank_index, ), {}, [])
 
-    def get_value_item_icons(self, device_parameter: DeviceParameter) -> list[str]:
+    def get_value_item_icons(self, device_parameter: DeviceParameter, /) -> list[str]:
         """Get a list of icon identifier strings for a list parameter's values.An empty string is given where no icon should be displayed.An empty list is given when no icons should be displayed.This is related to hardware control surfaces."""
         return self._call('get_value_item_icons', (device_parameter, ), {}, [])
 
@@ -79,7 +79,7 @@ class MaxDevice(Device):
         """Const access to a list of all midi outputs of the device."""
         return self._get('midi_inputs', ('Base', 'Vector'))
 
-    def midi_inputs_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_inputs_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_inputs', callback)
 
     @property
@@ -87,7 +87,7 @@ class MaxDevice(Device):
         """Const access to a list of all midi outputs of the device."""
         return self._get('midi_outputs', ('Base', 'Vector'))
 
-    def midi_outputs_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_outputs_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_outputs', callback)
 
     @property
@@ -104,19 +104,19 @@ class MaxDevice(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_audio_inputs_listener(self, callback: Callable[[], None]) -> None:
+    def remove_audio_inputs_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('audio_inputs', callback)
 
-    def remove_audio_outputs_listener(self, callback: Callable[[], None]) -> None:
+    def remove_audio_outputs_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('audio_outputs', callback)
 
-    def remove_bank_parameters_changed_listener(self, callback: Callable[[], None]) -> None:
+    def remove_bank_parameters_changed_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('bank_parameters_changed', callback)
 
-    def remove_midi_inputs_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_inputs_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_inputs', callback)
 
-    def remove_midi_outputs_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_outputs_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_outputs', callback)
 
 __all__ = ['MaxDevice']

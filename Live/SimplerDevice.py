@@ -12,28 +12,28 @@ class SimplerDevice(Device):
     """This class represents a Simpler device."""
     class View(Device.View):
         """Representing the view aspects of a simpler device."""
-        def add_sample_end_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_end_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_end', callback)
 
-        def add_sample_env_fade_in_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_env_fade_in_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_env_fade_in', callback)
 
-        def add_sample_env_fade_out_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_env_fade_out_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_env_fade_out', callback)
 
-        def add_sample_loop_end_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_loop_end_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_loop_end', callback)
 
-        def add_sample_loop_fade_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_loop_fade_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_loop_fade', callback)
 
-        def add_sample_loop_start_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_loop_start_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_loop_start', callback)
 
-        def add_sample_start_listener(self, callback: Callable[[], None]) -> None:
+        def add_sample_start_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('sample_start', callback)
 
-        def add_selected_slice_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_slice_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_slice', callback)
 
         @property
@@ -50,28 +50,28 @@ class SimplerDevice(Device):
         def is_collapsed(self, value: bool) -> None:
             self._set('is_collapsed', value, False)
 
-        def remove_sample_end_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_end_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_end', callback)
 
-        def remove_sample_env_fade_in_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_env_fade_in_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_env_fade_in', callback)
 
-        def remove_sample_env_fade_out_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_env_fade_out_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_env_fade_out', callback)
 
-        def remove_sample_loop_end_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_loop_end_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_loop_end', callback)
 
-        def remove_sample_loop_fade_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_loop_fade_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_loop_fade', callback)
 
-        def remove_sample_loop_start_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_loop_start_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_loop_start', callback)
 
-        def remove_sample_start_listener(self, callback: Callable[[], None]) -> None:
+        def remove_sample_start_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('sample_start', callback)
 
-        def remove_selected_slice_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_slice_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_slice', callback)
 
         @property
@@ -79,7 +79,7 @@ class SimplerDevice(Device):
             """Access to the modulated samples end position in samples. Returns -1 in case there is no sample loaded."""
             return self._get('sample_end', 0)
 
-        def sample_end_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_end_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_end', callback)
 
         @property
@@ -87,7 +87,7 @@ class SimplerDevice(Device):
             """Access to the envelope fade-in time in samples. Returned value is only in use when Simpler is in one-shot mode. Returns -1 in case there is no sample loaded."""
             return self._get('sample_env_fade_in', 0)
 
-        def sample_env_fade_in_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_env_fade_in_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_env_fade_in', callback)
 
         @property
@@ -95,7 +95,7 @@ class SimplerDevice(Device):
             """Access to the envelope fade-out time in samples. Returned value is only in use when Simpler is in one-shot mode. Returns -1 in case there is no sample loaded."""
             return self._get('sample_env_fade_out', 0)
 
-        def sample_env_fade_out_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_env_fade_out_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_env_fade_out', callback)
 
         @property
@@ -103,7 +103,7 @@ class SimplerDevice(Device):
             """Access to the modulated samples loop end position in samples. Returns -1 in case there is no sample loaded."""
             return self._get('sample_loop_end', 0)
 
-        def sample_loop_end_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_loop_end_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_loop_end', callback)
 
         @property
@@ -111,7 +111,7 @@ class SimplerDevice(Device):
             """Access to the modulated samples loop fade position in samples. Returns -1 in case there is no sample loaded."""
             return self._get('sample_loop_fade', 0)
 
-        def sample_loop_fade_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_loop_fade_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_loop_fade', callback)
 
         @property
@@ -119,7 +119,7 @@ class SimplerDevice(Device):
             """Access to the modulated samples loop start position in samples. Returns -1 in case there is no sample loaded."""
             return self._get('sample_loop_start', 0)
 
-        def sample_loop_start_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_loop_start_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_loop_start', callback)
 
         @property
@@ -127,7 +127,7 @@ class SimplerDevice(Device):
             """Access to the modulated samples start position in samples. Returns -1 in case there is no sample loaded."""
             return self._get('sample_start', 0)
 
-        def sample_start_has_listener(self, callback: Callable[[], None]) -> bool:
+        def sample_start_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('sample_start', callback)
 
         @property
@@ -139,49 +139,49 @@ class SimplerDevice(Device):
         def selected_slice(self, value: int) -> None:
             self._set('selected_slice', value, 0)
 
-        def selected_slice_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_slice_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_slice', callback)
 
-    def add_can_warp_as_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_warp_as_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_warp_as', callback)
 
-    def add_can_warp_double_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_warp_double_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_warp_double', callback)
 
-    def add_can_warp_half_listener(self, callback: Callable[[], None]) -> None:
+    def add_can_warp_half_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('can_warp_half', callback)
 
-    def add_multi_sample_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_multi_sample_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('multi_sample_mode', callback)
 
-    def add_note_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def add_note_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('note_pitch_bend_range', callback)
 
-    def add_pad_slicing_listener(self, callback: Callable[[], None]) -> None:
+    def add_pad_slicing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pad_slicing', callback)
 
-    def add_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def add_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pitch_bend_range', callback)
 
-    def add_playback_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_playback_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playback_mode', callback)
 
-    def add_playing_position_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_position_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_position_enabled', callback)
 
-    def add_playing_position_listener(self, callback: Callable[[], None]) -> None:
+    def add_playing_position_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('playing_position', callback)
 
-    def add_retrigger_listener(self, callback: Callable[[], None]) -> None:
+    def add_retrigger_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('retrigger', callback)
 
-    def add_sample_listener(self, callback: Callable[[], None]) -> None:
+    def add_sample_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('sample', callback)
 
-    def add_slicing_playback_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_slicing_playback_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('slicing_playback_mode', callback)
 
-    def add_voices_listener(self, callback: Callable[[], None]) -> None:
+    def add_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('voices', callback)
 
     @property
@@ -189,7 +189,7 @@ class SimplerDevice(Device):
         """Returns true if warp_as is available."""
         return self._get('can_warp_as', False)
 
-    def can_warp_as_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_warp_as_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_warp_as', callback)
 
     @property
@@ -197,7 +197,7 @@ class SimplerDevice(Device):
         """Returns true if warp_double is available."""
         return self._get('can_warp_double', False)
 
-    def can_warp_double_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_warp_double_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_warp_double', callback)
 
     @property
@@ -205,7 +205,7 @@ class SimplerDevice(Device):
         """Returns true if warp_half is available."""
         return self._get('can_warp_half', False)
 
-    def can_warp_half_has_listener(self, callback: Callable[[], None]) -> bool:
+    def can_warp_half_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('can_warp_half', callback)
 
     def crop(self) -> None:
@@ -249,7 +249,7 @@ class SimplerDevice(Device):
         """Returns whether Simpler is in mulit-sample mode."""
         return self._get('multi_sample_mode', False)
 
-    def multi_sample_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def multi_sample_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('multi_sample_mode', callback)
 
     @property
@@ -270,7 +270,7 @@ class SimplerDevice(Device):
     def note_pitch_bend_range(self, value: int) -> None:
         self._set('note_pitch_bend_range', value, 0)
 
-    def note_pitch_bend_range_has_listener(self, callback: Callable[[], None]) -> bool:
+    def note_pitch_bend_range_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('note_pitch_bend_range', callback)
 
     @property
@@ -284,7 +284,7 @@ class SimplerDevice(Device):
     def pad_slicing(self, value: bool) -> None:
         self._set('pad_slicing', value, False)
 
-    def pad_slicing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pad_slicing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pad_slicing', callback)
 
     @property
@@ -301,7 +301,7 @@ class SimplerDevice(Device):
     def pitch_bend_range(self, value: int) -> None:
         self._set('pitch_bend_range', value, 0)
 
-    def pitch_bend_range_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pitch_bend_range_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pitch_bend_range', callback)
 
     @property
@@ -313,7 +313,7 @@ class SimplerDevice(Device):
     def playback_mode(self, value: PlaybackMode) -> None:
         self._set('playback_mode', value, ('SimplerDevice', 'PlaybackMode', 0))
 
-    def playback_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playback_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playback_mode', callback)
 
     @property
@@ -330,52 +330,52 @@ class SimplerDevice(Device):
         """
         return self._get('playing_position_enabled', False)
 
-    def playing_position_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_position_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_position_enabled', callback)
 
-    def playing_position_has_listener(self, callback: Callable[[], None]) -> bool:
+    def playing_position_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('playing_position', callback)
 
-    def remove_can_warp_as_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_warp_as_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_warp_as', callback)
 
-    def remove_can_warp_double_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_warp_double_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_warp_double', callback)
 
-    def remove_can_warp_half_listener(self, callback: Callable[[], None]) -> None:
+    def remove_can_warp_half_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('can_warp_half', callback)
 
-    def remove_multi_sample_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_multi_sample_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('multi_sample_mode', callback)
 
-    def remove_note_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def remove_note_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('note_pitch_bend_range', callback)
 
-    def remove_pad_slicing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pad_slicing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pad_slicing', callback)
 
-    def remove_pitch_bend_range_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pitch_bend_range_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pitch_bend_range', callback)
 
-    def remove_playback_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playback_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playback_mode', callback)
 
-    def remove_playing_position_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_position_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_position_enabled', callback)
 
-    def remove_playing_position_listener(self, callback: Callable[[], None]) -> None:
+    def remove_playing_position_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('playing_position', callback)
 
-    def remove_retrigger_listener(self, callback: Callable[[], None]) -> None:
+    def remove_retrigger_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('retrigger', callback)
 
-    def remove_sample_listener(self, callback: Callable[[], None]) -> None:
+    def remove_sample_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('sample', callback)
 
-    def remove_slicing_playback_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_slicing_playback_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('slicing_playback_mode', callback)
 
-    def remove_voices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('voices', callback)
 
     @property
@@ -387,7 +387,7 @@ class SimplerDevice(Device):
     def retrigger(self, value: bool) -> None:
         self._set('retrigger', value, False)
 
-    def retrigger_has_listener(self, callback: Callable[[], None]) -> bool:
+    def retrigger_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('retrigger', callback)
 
     def reverse(self) -> None:
@@ -401,7 +401,7 @@ class SimplerDevice(Device):
         """Get the loaded Sample."""
         return self._get('sample', ('Sample', 'Sample'))
 
-    def sample_has_listener(self, callback: Callable[[], None]) -> bool:
+    def sample_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('sample', callback)
 
     @property
@@ -413,7 +413,7 @@ class SimplerDevice(Device):
     def slicing_playback_mode(self, value: SlicingPlaybackMode) -> None:
         self._set('slicing_playback_mode', value, ('SimplerDevice', 'SlicingPlaybackMode', 0))
 
-    def slicing_playback_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def slicing_playback_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('slicing_playback_mode', callback)
 
     @property
@@ -430,10 +430,10 @@ class SimplerDevice(Device):
     def voices(self, value: int) -> None:
         self._set('voices', value, 0)
 
-    def voices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def voices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('voices', callback)
 
-    def warp_as(self, beat_time: float) -> None:
+    def warp_as(self, beat_time: float, /) -> None:
         """Warp the playback region between start- and end-marker as the given length.
         Calling this method on an empty simpler raises an error.
         """

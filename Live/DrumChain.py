@@ -9,13 +9,13 @@ from .Base import Vector  # noqa: F401
 
 class DrumChain(Chain):
     """This class represents a drum group device chain in Live."""
-    def add_choke_group_listener(self, callback: Callable[[], None]) -> None:
+    def add_choke_group_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('choke_group', callback)
 
-    def add_in_note_listener(self, callback: Callable[[], None]) -> None:
+    def add_in_note_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('in_note', callback)
 
-    def add_out_note_listener(self, callback: Callable[[], None]) -> None:
+    def add_out_note_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('out_note', callback)
 
     @property
@@ -27,7 +27,7 @@ class DrumChain(Chain):
     def choke_group(self, value: int) -> None:
         self._set('choke_group', value, 0)
 
-    def choke_group_has_listener(self, callback: Callable[[], None]) -> bool:
+    def choke_group_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('choke_group', callback)
 
     @property
@@ -62,7 +62,7 @@ class DrumChain(Chain):
     def in_note(self, value: int) -> None:
         self._set('in_note', value, 0)
 
-    def in_note_has_listener(self, callback: Callable[[], None]) -> bool:
+    def in_note_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('in_note', callback)
 
     @property
@@ -111,16 +111,16 @@ class DrumChain(Chain):
     def out_note(self, value: int) -> None:
         self._set('out_note', value, 0)
 
-    def out_note_has_listener(self, callback: Callable[[], None]) -> bool:
+    def out_note_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('out_note', callback)
 
-    def remove_choke_group_listener(self, callback: Callable[[], None]) -> None:
+    def remove_choke_group_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('choke_group', callback)
 
-    def remove_in_note_listener(self, callback: Callable[[], None]) -> None:
+    def remove_in_note_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('in_note', callback)
 
-    def remove_out_note_listener(self, callback: Callable[[], None]) -> None:
+    def remove_out_note_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('out_note', callback)
 
     @property

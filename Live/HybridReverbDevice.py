@@ -9,25 +9,25 @@ from .Base import Vector  # noqa: F401
 
 class HybridReverbDevice(Device):
     """This class represents a Hybrid Reverb device."""
-    def add_ir_attack_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_attack_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_attack_time', callback)
 
-    def add_ir_category_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_category_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_category_index', callback)
 
-    def add_ir_decay_time_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_decay_time_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_decay_time', callback)
 
-    def add_ir_file_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_file_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_file_index', callback)
 
-    def add_ir_file_list_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_file_list_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_file_list', callback)
 
-    def add_ir_size_factor_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_size_factor_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_size_factor', callback)
 
-    def add_ir_time_shaping_on_listener(self, callback: Callable[[], None]) -> None:
+    def add_ir_time_shaping_on_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('ir_time_shaping_on', callback)
 
     @property
@@ -39,7 +39,7 @@ class HybridReverbDevice(Device):
     def ir_attack_time(self, value: float) -> None:
         self._set('ir_attack_time', value, 0.0)
 
-    def ir_attack_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_attack_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_attack_time', callback)
 
     @property
@@ -51,7 +51,7 @@ class HybridReverbDevice(Device):
     def ir_category_index(self, value: int) -> None:
         self._set('ir_category_index', value, 0)
 
-    def ir_category_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_category_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_category_index', callback)
 
     @property
@@ -68,7 +68,7 @@ class HybridReverbDevice(Device):
     def ir_decay_time(self, value: float) -> None:
         self._set('ir_decay_time', value, 0.0)
 
-    def ir_decay_time_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_decay_time_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_decay_time', callback)
 
     @property
@@ -80,7 +80,7 @@ class HybridReverbDevice(Device):
     def ir_file_index(self, value: int) -> None:
         self._set('ir_file_index', value, 0)
 
-    def ir_file_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_file_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_file_index', callback)
 
     @property
@@ -88,7 +88,7 @@ class HybridReverbDevice(Device):
         """Return the current IR file list"""
         return self._get('ir_file_list', ('Base', 'StringVector'))
 
-    def ir_file_list_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_file_list_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_file_list', callback)
 
     @property
@@ -100,7 +100,7 @@ class HybridReverbDevice(Device):
     def ir_size_factor(self, value: float) -> None:
         self._set('ir_size_factor', value, 0.0)
 
-    def ir_size_factor_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_size_factor_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_size_factor', callback)
 
     @property
@@ -112,7 +112,7 @@ class HybridReverbDevice(Device):
     def ir_time_shaping_on(self, value: bool) -> None:
         self._set('ir_time_shaping_on', value, False)
 
-    def ir_time_shaping_on_has_listener(self, callback: Callable[[], None]) -> bool:
+    def ir_time_shaping_on_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('ir_time_shaping_on', callback)
 
     @property
@@ -153,25 +153,25 @@ class HybridReverbDevice(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_ir_attack_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_attack_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_attack_time', callback)
 
-    def remove_ir_category_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_category_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_category_index', callback)
 
-    def remove_ir_decay_time_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_decay_time_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_decay_time', callback)
 
-    def remove_ir_file_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_file_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_file_index', callback)
 
-    def remove_ir_file_list_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_file_list_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_file_list', callback)
 
-    def remove_ir_size_factor_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_size_factor_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_size_factor', callback)
 
-    def remove_ir_time_shaping_on_listener(self, callback: Callable[[], None]) -> None:
+    def remove_ir_time_shaping_on_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('ir_time_shaping_on', callback)
 
 __all__ = ['HybridReverbDevice']

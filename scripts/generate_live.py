@@ -4,7 +4,7 @@
 Usage:  python3 -I scripts/generate_live.py <stubs/<version>/Live dir> <output package dir>
 
 The stubs are only parsed with ``ast``; nothing from them is imported or executed.
-Needs Python 3.9+ (``ast.unparse``). The generated code itself runs on Python 3.7+.
+Requires Python 3.11 or newer. Positional-only parameters are retained in generated signatures.
 """
 import ast
 import collections
@@ -116,11 +116,8 @@ class Index:
 
 
 def flat_args(args, index, mod, chain):
-    """Merge positional-only args (``/`` is not valid on 3.7) and inline enum defaults."""
+    """Inline enum defaults without weakening the stub's positional-only contract."""
     args = copy.deepcopy(args)
-    args.args = args.posonlyargs + args.args
-    args.posonlyargs = []
-
     class Inline(ast.NodeTransformer):
         def visit_Attribute(self, node):
             if isinstance(node.value, ast.Name):

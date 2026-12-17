@@ -11,16 +11,16 @@ class RackDevice(Device):
     """This class represents a Rack device."""
     class View(Device.View):
         """Representing the view aspects of a rack device."""
-        def add_drum_pads_scroll_position_listener(self, callback: Callable[[], None]) -> None:
+        def add_drum_pads_scroll_position_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('drum_pads_scroll_position', callback)
 
-        def add_is_showing_chain_devices_listener(self, callback: Callable[[], None]) -> None:
+        def add_is_showing_chain_devices_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('is_showing_chain_devices', callback)
 
-        def add_selected_chain_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_chain_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_chain', callback)
 
-        def add_selected_drum_pad_listener(self, callback: Callable[[], None]) -> None:
+        def add_selected_drum_pad_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('selected_drum_pad', callback)
 
         @property
@@ -37,7 +37,7 @@ class RackDevice(Device):
         def drum_pads_scroll_position(self, value: int) -> None:
             self._set('drum_pads_scroll_position', value, 0)
 
-        def drum_pads_scroll_position_has_listener(self, callback: Callable[[], None]) -> bool:
+        def drum_pads_scroll_position_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('drum_pads_scroll_position', callback)
 
         @property
@@ -58,19 +58,19 @@ class RackDevice(Device):
         def is_showing_chain_devices(self, value: bool) -> None:
             self._set('is_showing_chain_devices', value, False)
 
-        def is_showing_chain_devices_has_listener(self, callback: Callable[[], None]) -> bool:
+        def is_showing_chain_devices_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('is_showing_chain_devices', callback)
 
-        def remove_drum_pads_scroll_position_listener(self, callback: Callable[[], None]) -> None:
+        def remove_drum_pads_scroll_position_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('drum_pads_scroll_position', callback)
 
-        def remove_is_showing_chain_devices_listener(self, callback: Callable[[], None]) -> None:
+        def remove_is_showing_chain_devices_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('is_showing_chain_devices', callback)
 
-        def remove_selected_chain_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_chain_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_chain', callback)
 
-        def remove_selected_drum_pad_listener(self, callback: Callable[[], None]) -> None:
+        def remove_selected_drum_pad_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('selected_drum_pad', callback)
 
         @property
@@ -82,7 +82,7 @@ class RackDevice(Device):
         def selected_chain(self, value: Chain | None) -> None:
             self._set('selected_chain', value, None)
 
-        def selected_chain_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_chain_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_chain', callback)
 
         @property
@@ -94,41 +94,41 @@ class RackDevice(Device):
         def selected_drum_pad(self, value: DrumPad) -> None:
             self._set('selected_drum_pad', value, ('DrumPad', 'DrumPad'))
 
-        def selected_drum_pad_has_listener(self, callback: Callable[[], None]) -> bool:
+        def selected_drum_pad_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('selected_drum_pad', callback)
 
-    def add_chains_listener(self, callback: Callable[[], None]) -> None:
+    def add_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('chains', callback)
 
-    def add_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def add_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('drum_pads', callback)
 
-    def add_has_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_drum_pads', callback)
 
-    def add_has_macro_mappings_listener(self, callback: Callable[[], None]) -> None:
+    def add_has_macro_mappings_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('has_macro_mappings', callback)
 
-    def add_is_showing_chains_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_showing_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_showing_chains', callback)
 
     def add_macro(self) -> None:
         """Increases the number of visible macro controls in the rack. Throws an exception if the maximum number of macro controls is reached."""
         return self._call('add_macro', (), {}, None)
 
-    def add_macros_mapped_listener(self, callback: Callable[[], None]) -> None:
+    def add_macros_mapped_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('macros_mapped', callback)
 
-    def add_return_chains_listener(self, callback: Callable[[], None]) -> None:
+    def add_return_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('return_chains', callback)
 
-    def add_variation_count_listener(self, callback: Callable[[], None]) -> None:
+    def add_variation_count_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('variation_count', callback)
 
-    def add_visible_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def add_visible_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('visible_drum_pads', callback)
 
-    def add_visible_macro_count_listener(self, callback: Callable[[], None]) -> None:
+    def add_visible_macro_count_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('visible_macro_count', callback)
 
     @property
@@ -146,10 +146,10 @@ class RackDevice(Device):
         """Return const access to the list of chains in this device. Throws an exception if can_have_chains is false."""
         return self._get('chains', ('Base', 'Vector'))
 
-    def chains_has_listener(self, callback: Callable[[], None]) -> bool:
+    def chains_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('chains', callback)
 
-    def copy_pad(self, source_index: int, destination_index: int) -> None:
+    def copy_pad(self, source_index: int, destination_index: int, /) -> None:
         """Copies all contents of a drum pad from a source pad into a destination pad. copy_pad(source_index, destination_index) where source_index and destination_index correspond to the note number/index of the drum pad in a drum rack. Throws an exception when the source pad is empty, or when the source or destination indices are not between 0 - 127."""
         return self._call('copy_pad', (source_index, destination_index, ), {}, None)
 
@@ -162,7 +162,7 @@ class RackDevice(Device):
         """Return const access to the list of drum pads in this device. Throws an exception if can_have_drum_pads is false."""
         return self._get('drum_pads', ('Base', 'Vector'))
 
-    def drum_pads_has_listener(self, callback: Callable[[], None]) -> bool:
+    def drum_pads_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('drum_pads', callback)
 
     @property
@@ -170,7 +170,7 @@ class RackDevice(Device):
         """Returns true if the device is a drum rack which has drum pads. Throws an exception if can_have_drum_pads is false."""
         return self._get('has_drum_pads', False)
 
-    def has_drum_pads_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_drum_pads_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_drum_pads', callback)
 
     @property
@@ -178,10 +178,10 @@ class RackDevice(Device):
         """Returns true if any of the rack's macros are mapped to a parameter."""
         return self._get('has_macro_mappings', False)
 
-    def has_macro_mappings_has_listener(self, callback: Callable[[], None]) -> bool:
+    def has_macro_mappings_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('has_macro_mappings', callback)
 
-    def insert_chain(self, index: int=-1) -> Chain:
+    def insert_chain(self, index: int=-1, /) -> Chain:
         """Inserts a new chain, either at the specified index or, if not index was specified, at the end of the chain sequence."""
         return self._call('insert_chain', (index, ), {}, ('Chain', 'Chain'))
 
@@ -199,7 +199,7 @@ class RackDevice(Device):
     def is_showing_chains(self, value: bool) -> None:
         self._set('is_showing_chains', value, False)
 
-    def is_showing_chains_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_showing_chains_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_showing_chains', callback)
 
     @property
@@ -217,7 +217,7 @@ class RackDevice(Device):
         """A list of booleans, one for each macro parameter, which is True iffthat macro is mapped to something"""
         return self._get('macros_mapped', ())
 
-    def macros_mapped_has_listener(self, callback: Callable[[], None]) -> bool:
+    def macros_mapped_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('macros_mapped', callback)
 
     @property
@@ -246,38 +246,38 @@ class RackDevice(Device):
         """Recalls the currently selected macro variation.Does nothing if there are no variations."""
         return self._call('recall_selected_variation', (), {}, None)
 
-    def remove_chains_listener(self, callback: Callable[[], None]) -> None:
+    def remove_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('chains', callback)
 
-    def remove_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def remove_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('drum_pads', callback)
 
-    def remove_has_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_drum_pads', callback)
 
-    def remove_has_macro_mappings_listener(self, callback: Callable[[], None]) -> None:
+    def remove_has_macro_mappings_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('has_macro_mappings', callback)
 
-    def remove_is_showing_chains_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_showing_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_showing_chains', callback)
 
     def remove_macro(self) -> None:
         """Decreases the number of visible macro controls in the rack. Throws an exception if the minimum number of macro controls is reached."""
         return self._call('remove_macro', (), {}, None)
 
-    def remove_macros_mapped_listener(self, callback: Callable[[], None]) -> None:
+    def remove_macros_mapped_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('macros_mapped', callback)
 
-    def remove_return_chains_listener(self, callback: Callable[[], None]) -> None:
+    def remove_return_chains_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('return_chains', callback)
 
-    def remove_variation_count_listener(self, callback: Callable[[], None]) -> None:
+    def remove_variation_count_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('variation_count', callback)
 
-    def remove_visible_drum_pads_listener(self, callback: Callable[[], None]) -> None:
+    def remove_visible_drum_pads_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('visible_drum_pads', callback)
 
-    def remove_visible_macro_count_listener(self, callback: Callable[[], None]) -> None:
+    def remove_visible_macro_count_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('visible_macro_count', callback)
 
     @property
@@ -285,7 +285,7 @@ class RackDevice(Device):
         """Return const access to the list of return chains in this device. Throws an exception if can_have_chains is false."""
         return self._get('return_chains', ('Base', 'Vector'))
 
-    def return_chains_has_listener(self, callback: Callable[[], None]) -> bool:
+    def return_chains_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('return_chains', callback)
 
     @property
@@ -306,7 +306,7 @@ class RackDevice(Device):
         """Access to the number of macro variations currently stored."""
         return self._get('variation_count', 0)
 
-    def variation_count_has_listener(self, callback: Callable[[], None]) -> bool:
+    def variation_count_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('variation_count', callback)
 
     @property
@@ -319,7 +319,7 @@ class RackDevice(Device):
         """Return const access to the list of visible drum pads in this device. Throws an exception if can_have_drum_pads is false."""
         return self._get('visible_drum_pads', ('Base', 'Vector'))
 
-    def visible_drum_pads_has_listener(self, callback: Callable[[], None]) -> bool:
+    def visible_drum_pads_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('visible_drum_pads', callback)
 
     @property
@@ -327,7 +327,7 @@ class RackDevice(Device):
         """Access to the number of macros that are currently visible."""
         return self._get('visible_macro_count', 0)
 
-    def visible_macro_count_has_listener(self, callback: Callable[[], None]) -> bool:
+    def visible_macro_count_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('visible_macro_count', callback)
 
 __all__ = ['RackDevice']

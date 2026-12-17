@@ -64,7 +64,8 @@ For the Mantra component checkout layout and full test pipeline, see the
 * Undo/redo covers property assignments, not structural edits (creating/deleting tracks, clips, devices).
 * Values are not validated (e.g. out-of-range `DeviceParameter.value`, wrong-kind devices), so a passing
   test is necessary but not sufficient for real Live.
-* Positional-only parameters (`/` in the stubs) are accepted by keyword too (Python 3.7 has no `/`).
+* The package requires Python 3.11+. Regenerating the checked-in API surface preserves positional-only
+  parameters (`/`) exactly as declared by the Live stubs.
 
 ---
 

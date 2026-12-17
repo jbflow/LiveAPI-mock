@@ -10,53 +10,53 @@ from .Base import Vector  # noqa: F401
 
 class WavetableDevice(Device):
     """This class represents a Wavetable device."""
-    def add_filter_routing_listener(self, callback: Callable[[], None]) -> None:
+    def add_filter_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('filter_routing', callback)
 
-    def add_modulation_matrix_changed_listener(self, callback: Callable[[], None]) -> None:
+    def add_modulation_matrix_changed_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('modulation_matrix_changed', callback)
 
-    def add_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def add_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mono_poly', callback)
 
-    def add_oscillator_1_effect_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_1_effect_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_1_effect_mode', callback)
 
-    def add_oscillator_1_wavetable_category_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_1_wavetable_category_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_1_wavetable_category', callback)
 
-    def add_oscillator_1_wavetable_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_1_wavetable_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_1_wavetable_index', callback)
 
-    def add_oscillator_1_wavetables_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_1_wavetables_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_1_wavetables', callback)
 
-    def add_oscillator_2_effect_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_2_effect_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_2_effect_mode', callback)
 
-    def add_oscillator_2_wavetable_category_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_2_wavetable_category_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_2_wavetable_category', callback)
 
-    def add_oscillator_2_wavetable_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_2_wavetable_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_2_wavetable_index', callback)
 
-    def add_oscillator_2_wavetables_listener(self, callback: Callable[[], None]) -> None:
+    def add_oscillator_2_wavetables_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('oscillator_2_wavetables', callback)
 
-    def add_parameter_to_modulation_matrix(self, parameter: DeviceParameter) -> int:
+    def add_parameter_to_modulation_matrix(self, parameter: DeviceParameter, /) -> int:
         """Add a non-pitch parameter to the modulation matrix."""
         return self._call('add_parameter_to_modulation_matrix', (parameter, ), {}, 0)
 
-    def add_poly_voices_listener(self, callback: Callable[[], None]) -> None:
+    def add_poly_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('poly_voices', callback)
 
-    def add_unison_mode_listener(self, callback: Callable[[], None]) -> None:
+    def add_unison_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('unison_mode', callback)
 
-    def add_unison_voice_count_listener(self, callback: Callable[[], None]) -> None:
+    def add_unison_voice_count_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('unison_voice_count', callback)
 
-    def add_visible_modulation_target_names_listener(self, callback: Callable[[], None]) -> None:
+    def add_visible_modulation_target_names_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('visible_modulation_target_names', callback)
 
     @property
@@ -68,14 +68,14 @@ class WavetableDevice(Device):
     def filter_routing(self, value: FilterRouting) -> None:
         self._set('filter_routing', value, ('WavetableDevice', 'FilterRouting', 0))
 
-    def filter_routing_has_listener(self, callback: Callable[[], None]) -> bool:
+    def filter_routing_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('filter_routing', callback)
 
-    def get_modulation_target_parameter_name(self, target_index: int) -> str:
+    def get_modulation_target_parameter_name(self, target_index: int, /) -> str:
         """Get the parameter name of the modulation target at the given index."""
         return self._call('get_modulation_target_parameter_name', (target_index, ), {}, '')
 
-    def get_modulation_value(self, target_index: int, source: int) -> float:
+    def get_modulation_value(self, target_index: int, source: int, /) -> float:
         """Get the value of a modulation amount for the given target-source connection."""
         return self._call('get_modulation_value', (target_index, source, ), {}, 0.0)
 
@@ -84,7 +84,7 @@ class WavetableDevice(Device):
         """Return const access to whether this device is active. This will be false bothwhen the device is off and when it's inside a rack device which is off."""
         return self._get('is_active', False)
 
-    def is_parameter_modulatable(self, parameter: DeviceParameter) -> bool:
+    def is_parameter_modulatable(self, parameter: DeviceParameter, /) -> bool:
         """Indicate whether the parameter is modulatable. Note that pitch parameters only exist in python and must be handled there."""
         return self._call('is_parameter_modulatable', (parameter, ), {}, False)
 
@@ -107,7 +107,7 @@ class WavetableDevice(Device):
         """Returns the latency of the device in samples."""
         return self._get('latency_in_samples', 0)
 
-    def modulation_matrix_changed_has_listener(self, callback: Callable[[], None]) -> bool:
+    def modulation_matrix_changed_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('modulation_matrix_changed', callback)
 
     @property
@@ -119,7 +119,7 @@ class WavetableDevice(Device):
     def mono_poly(self, value: int) -> None:
         self._set('mono_poly', value, 0)
 
-    def mono_poly_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mono_poly_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mono_poly', callback)
 
     @property
@@ -140,7 +140,7 @@ class WavetableDevice(Device):
     def oscillator_1_effect_mode(self, value: EffectMode) -> None:
         self._set('oscillator_1_effect_mode', value, ('WavetableDevice', 'EffectMode', 0))
 
-    def oscillator_1_effect_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_1_effect_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_1_effect_mode', callback)
 
     @property
@@ -152,7 +152,7 @@ class WavetableDevice(Device):
     def oscillator_1_wavetable_category(self, value: int) -> None:
         self._set('oscillator_1_wavetable_category', value, 0)
 
-    def oscillator_1_wavetable_category_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_1_wavetable_category_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_1_wavetable_category', callback)
 
     @property
@@ -164,7 +164,7 @@ class WavetableDevice(Device):
     def oscillator_1_wavetable_index(self, value: int) -> None:
         self._set('oscillator_1_wavetable_index', value, 0)
 
-    def oscillator_1_wavetable_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_1_wavetable_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_1_wavetable_index', callback)
 
     @property
@@ -172,7 +172,7 @@ class WavetableDevice(Device):
         """Get a vector of oscillator 1's wavetable names."""
         return self._get('oscillator_1_wavetables', ('Base', 'StringVector'))
 
-    def oscillator_1_wavetables_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_1_wavetables_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_1_wavetables', callback)
 
     @property
@@ -184,7 +184,7 @@ class WavetableDevice(Device):
     def oscillator_2_effect_mode(self, value: EffectMode) -> None:
         self._set('oscillator_2_effect_mode', value, ('WavetableDevice', 'EffectMode', 0))
 
-    def oscillator_2_effect_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_2_effect_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_2_effect_mode', callback)
 
     @property
@@ -196,7 +196,7 @@ class WavetableDevice(Device):
     def oscillator_2_wavetable_category(self, value: int) -> None:
         self._set('oscillator_2_wavetable_category', value, 0)
 
-    def oscillator_2_wavetable_category_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_2_wavetable_category_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_2_wavetable_category', callback)
 
     @property
@@ -208,7 +208,7 @@ class WavetableDevice(Device):
     def oscillator_2_wavetable_index(self, value: int) -> None:
         self._set('oscillator_2_wavetable_index', value, 0)
 
-    def oscillator_2_wavetable_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_2_wavetable_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_2_wavetable_index', callback)
 
     @property
@@ -216,7 +216,7 @@ class WavetableDevice(Device):
         """Get a vector of oscillator 2's wavetable names."""
         return self._get('oscillator_2_wavetables', ('Base', 'StringVector'))
 
-    def oscillator_2_wavetables_has_listener(self, callback: Callable[[], None]) -> bool:
+    def oscillator_2_wavetables_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('oscillator_2_wavetables', callback)
 
     @property
@@ -238,55 +238,55 @@ class WavetableDevice(Device):
     def poly_voices(self, value: int) -> None:
         self._set('poly_voices', value, 0)
 
-    def poly_voices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def poly_voices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('poly_voices', callback)
 
-    def remove_filter_routing_listener(self, callback: Callable[[], None]) -> None:
+    def remove_filter_routing_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('filter_routing', callback)
 
-    def remove_modulation_matrix_changed_listener(self, callback: Callable[[], None]) -> None:
+    def remove_modulation_matrix_changed_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('modulation_matrix_changed', callback)
 
-    def remove_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mono_poly', callback)
 
-    def remove_oscillator_1_effect_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_1_effect_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_1_effect_mode', callback)
 
-    def remove_oscillator_1_wavetable_category_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_1_wavetable_category_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_1_wavetable_category', callback)
 
-    def remove_oscillator_1_wavetable_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_1_wavetable_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_1_wavetable_index', callback)
 
-    def remove_oscillator_1_wavetables_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_1_wavetables_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_1_wavetables', callback)
 
-    def remove_oscillator_2_effect_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_2_effect_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_2_effect_mode', callback)
 
-    def remove_oscillator_2_wavetable_category_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_2_wavetable_category_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_2_wavetable_category', callback)
 
-    def remove_oscillator_2_wavetable_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_2_wavetable_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_2_wavetable_index', callback)
 
-    def remove_oscillator_2_wavetables_listener(self, callback: Callable[[], None]) -> None:
+    def remove_oscillator_2_wavetables_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('oscillator_2_wavetables', callback)
 
-    def remove_poly_voices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_poly_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('poly_voices', callback)
 
-    def remove_unison_mode_listener(self, callback: Callable[[], None]) -> None:
+    def remove_unison_mode_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('unison_mode', callback)
 
-    def remove_unison_voice_count_listener(self, callback: Callable[[], None]) -> None:
+    def remove_unison_voice_count_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('unison_voice_count', callback)
 
-    def remove_visible_modulation_target_names_listener(self, callback: Callable[[], None]) -> None:
+    def remove_visible_modulation_target_names_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('visible_modulation_target_names', callback)
 
-    def set_modulation_value(self, target_index: int, source: int, value: float) -> None:
+    def set_modulation_value(self, target_index: int, source: int, value: float, /) -> None:
         """Set the value of a modulation amount for the given target-source connection."""
         return self._call('set_modulation_value', (target_index, source, value, ), {}, None)
 
@@ -299,7 +299,7 @@ class WavetableDevice(Device):
     def unison_mode(self, value: UnisonMode) -> None:
         self._set('unison_mode', value, ('WavetableDevice', 'UnisonMode', 0))
 
-    def unison_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+    def unison_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('unison_mode', callback)
 
     @property
@@ -311,7 +311,7 @@ class WavetableDevice(Device):
     def unison_voice_count(self, value: VoiceCount) -> None:
         self._set('unison_voice_count', value, ('WavetableDevice', 'VoiceCount', 0))
 
-    def unison_voice_count_has_listener(self, callback: Callable[[], None]) -> bool:
+    def unison_voice_count_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('unison_voice_count', callback)
 
     @property
@@ -319,7 +319,7 @@ class WavetableDevice(Device):
         """Get the names of all the visible modulation targets."""
         return self._get('visible_modulation_target_names', ('Base', 'StringVector'))
 
-    def visible_modulation_target_names_has_listener(self, callback: Callable[[], None]) -> bool:
+    def visible_modulation_target_names_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('visible_modulation_target_names', callback)
 
 

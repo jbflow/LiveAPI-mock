@@ -12,13 +12,13 @@ from .Base import Vector  # noqa: F401
 
 class Browser(LomObject):
     """This class represents the live browser data base."""
-    def add_filter_type_listener(self, callback: Callable[[], None]) -> None:
+    def add_filter_type_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('filter_type', callback)
 
-    def add_full_refresh_listener(self, callback: Callable[[], None]) -> None:
+    def add_full_refresh_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('full_refresh', callback)
 
-    def add_hotswap_target_listener(self, callback: Callable[[], None]) -> None:
+    def add_hotswap_target_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('hotswap_target', callback)
 
     @property
@@ -55,10 +55,10 @@ class Browser(LomObject):
     def filter_type(self, value: FilterType) -> None:
         self._set('filter_type', value, ('Browser', 'FilterType', -1))
 
-    def filter_type_has_listener(self, callback: Callable[[], None]) -> bool:
+    def filter_type_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('filter_type', callback)
 
-    def full_refresh_has_listener(self, callback: Callable[[], None]) -> bool:
+    def full_refresh_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('full_refresh', callback)
 
     @property
@@ -70,7 +70,7 @@ class Browser(LomObject):
     def hotswap_target(self, value: Device | None) -> None:
         self._set('hotswap_target', value, None)
 
-    def hotswap_target_has_listener(self, callback: Callable[[], None]) -> bool:
+    def hotswap_target_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('hotswap_target', callback)
 
     @property
@@ -83,7 +83,7 @@ class Browser(LomObject):
         """Returns a list of browser items containing the installed legacy libraries. The list is always empty as legacy library handling has been removed."""
         return self._get('legacy_libraries', ('Browser', 'BrowserItemVector'))
 
-    def load_item(self, item: BrowserItem) -> None:
+    def load_item(self, item: BrowserItem, /) -> None:
         """Loads the provided browser item."""
         return self._call('load_item', (item, ), {}, None)
 
@@ -107,21 +107,21 @@ class Browser(LomObject):
         """Returns a browser item with access to all the Plugins content."""
         return self._get('plugins', ('Browser', 'BrowserItem'))
 
-    def preview_item(self, item: BrowserItem) -> None:
+    def preview_item(self, item: BrowserItem, /) -> None:
         """Previews the provided browser item."""
         return self._call('preview_item', (item, ), {}, None)
 
-    def relation_to_hotswap_target(self, item: BrowserItem) -> Relation:
+    def relation_to_hotswap_target(self, item: BrowserItem, /) -> Relation:
         """Returns the relation between the given browser item and the current hotswap target"""
         return self._call('relation_to_hotswap_target', (item, ), {}, ('Browser', 'Relation', 0))
 
-    def remove_filter_type_listener(self, callback: Callable[[], None]) -> None:
+    def remove_filter_type_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('filter_type', callback)
 
-    def remove_full_refresh_listener(self, callback: Callable[[], None]) -> None:
+    def remove_full_refresh_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('full_refresh', callback)
 
-    def remove_hotswap_target_listener(self, callback: Callable[[], None]) -> None:
+    def remove_hotswap_target_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('hotswap_target', callback)
 
     @property

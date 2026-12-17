@@ -9,16 +9,16 @@ from .Base import Vector  # noqa: F401
 
 class MeldDevice(Device):
     """This class represents a Meld device."""
-    def add_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def add_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('mono_poly', callback)
 
-    def add_poly_voices_listener(self, callback: Callable[[], None]) -> None:
+    def add_poly_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('poly_voices', callback)
 
-    def add_selected_engine_listener(self, callback: Callable[[], None]) -> None:
+    def add_selected_engine_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('selected_engine', callback)
 
-    def add_unison_voices_listener(self, callback: Callable[[], None]) -> None:
+    def add_unison_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('unison_voices', callback)
 
     @property
@@ -54,7 +54,7 @@ class MeldDevice(Device):
     def mono_poly(self, value: int) -> None:
         self._set('mono_poly', value, 0)
 
-    def mono_poly_has_listener(self, callback: Callable[[], None]) -> bool:
+    def mono_poly_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('mono_poly', callback)
 
     @property
@@ -80,19 +80,19 @@ class MeldDevice(Device):
     def poly_voices(self, value: int) -> None:
         self._set('poly_voices', value, 0)
 
-    def poly_voices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def poly_voices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('poly_voices', callback)
 
-    def remove_mono_poly_listener(self, callback: Callable[[], None]) -> None:
+    def remove_mono_poly_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('mono_poly', callback)
 
-    def remove_poly_voices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_poly_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('poly_voices', callback)
 
-    def remove_selected_engine_listener(self, callback: Callable[[], None]) -> None:
+    def remove_selected_engine_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('selected_engine', callback)
 
-    def remove_unison_voices_listener(self, callback: Callable[[], None]) -> None:
+    def remove_unison_voices_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('unison_voices', callback)
 
     @property
@@ -104,7 +104,7 @@ class MeldDevice(Device):
     def selected_engine(self, value: bool) -> None:
         self._set('selected_engine', value, False)
 
-    def selected_engine_has_listener(self, callback: Callable[[], None]) -> bool:
+    def selected_engine_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('selected_engine', callback)
 
     @property
@@ -116,7 +116,7 @@ class MeldDevice(Device):
     def unison_voices(self, value: int) -> None:
         self._set('unison_voices', value, 0)
 
-    def unison_voices_has_listener(self, callback: Callable[[], None]) -> bool:
+    def unison_voices_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('unison_voices', callback)
 
 __all__ = ['MeldDevice']

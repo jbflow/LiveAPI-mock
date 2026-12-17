@@ -19,19 +19,19 @@ class Application(LomObject):
             left = 2
             right = 3
 
-        def add_browse_mode_listener(self, callback: Callable[[], None]) -> None:
+        def add_browse_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('browse_mode', callback)
 
-        def add_focused_document_view_listener(self, callback: Callable[[], None]) -> None:
+        def add_focused_document_view_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('focused_document_view', callback)
 
-        def add_is_view_visible_listener(self, view_name: str, callback: Callable[[], None]) -> None:
+        def add_is_view_visible_listener(self, view_name: str, callback: Callable[[], None], /) -> None:
             """Add a listener function or method, which will be called as soon as the
             property "is_view_visible" has changed.
             """
             return self._call('add_is_view_visible_listener', (view_name, callback, ), {}, None)
 
-        def add_view_focus_changed_listener(self, callback: Callable[[], None]) -> None:
+        def add_view_focus_changed_listener(self, callback: Callable[[], None], /) -> None:
             self._add_listener('view_focus_changed', callback)
 
         def available_main_views(self) -> StringVector:
@@ -47,7 +47,7 @@ class Application(LomObject):
             """Return true if HotSwap mode is active for any target."""
             return self._get('browse_mode', False)
 
-        def browse_mode_has_listener(self, callback: Callable[[], None]) -> bool:
+        def browse_mode_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('browse_mode', callback)
 
         @property
@@ -55,7 +55,7 @@ class Application(LomObject):
             """Get the canonical parent of the application view."""
             return self._get('canonical_parent', ('Application', 'Application'))
 
-        def focus_view(self, view: str) -> None:
+        def focus_view(self, view: str, /) -> None:
             """Show and focus one through the identifier string specified view."""
             return self._call('focus_view', (view, ), {}, None)
 
@@ -66,49 +66,49 @@ class Application(LomObject):
             """
             return self._get('focused_document_view', '')
 
-        def focused_document_view_has_listener(self, callback: Callable[[], None]) -> bool:
+        def focused_document_view_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('focused_document_view', callback)
 
-        def hide_view(self, view_name: str) -> None:
+        def hide_view(self, view_name: str, /) -> None:
             """Hide one through the identifier string specified view."""
             return self._call('hide_view', (view_name, ), {}, None)
 
-        def is_view_visible(self, view_name: str, main_window_only: bool=True) -> bool:
+        def is_view_visible(self, view_name: str, main_window_only: bool=True, /) -> bool:
             """Return true if the through the identifier string specified view is currently
             visible. If main_window_only is set to False, this will also check in second
             window. Notifications from the second window are not yet supported.
             """
             return self._call('is_view_visible', (view_name, main_window_only, ), {}, False)
 
-        def is_view_visible_has_listener(self, view_name: str, callback: Callable[[], None]) -> bool:
+        def is_view_visible_has_listener(self, view_name: str, callback: Callable[[], None], /) -> bool:
             """Returns true, if the given listener function or method is connected
             to the property "is_view_visible".
             """
             return self._call('is_view_visible_has_listener', (view_name, callback, ), {}, False)
 
-        def remove_browse_mode_listener(self, callback: Callable[[], None]) -> None:
+        def remove_browse_mode_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('browse_mode', callback)
 
-        def remove_focused_document_view_listener(self, callback: Callable[[], None]) -> None:
+        def remove_focused_document_view_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('focused_document_view', callback)
 
-        def remove_is_view_visible_listener(self, view_name: str, callback: Callable[[], None]) -> None:
+        def remove_is_view_visible_listener(self, view_name: str, callback: Callable[[], None], /) -> None:
             """Remove a previously set listener function or method from
             property "is_view_visible".
             """
             return self._call('remove_is_view_visible_listener', (view_name, callback, ), {}, None)
 
-        def remove_view_focus_changed_listener(self, callback: Callable[[], None]) -> None:
+        def remove_view_focus_changed_listener(self, callback: Callable[[], None], /) -> None:
             self._remove_listener('view_focus_changed', callback)
 
-        def scroll_view(self, direction: NavDirection | int, view_name: str, modifier_pressed: bool) -> None:
+        def scroll_view(self, direction: NavDirection | int, view_name: str, modifier_pressed: bool, /) -> None:
             """Scroll through the identifier string specified view into the given
             direction, if possible. Will silently return if the specified view
             can not perform the requested action.
             """
             return self._call('scroll_view', (direction, view_name, modifier_pressed, ), {}, None)
 
-        def show_view(self, view: str) -> None:
+        def show_view(self, view: str, /) -> None:
             """Show one through the identifier string specified view. Will throw a
             runtime error if this is called in Live's initialization scope.
             """
@@ -120,29 +120,29 @@ class Application(LomObject):
             """
             return self._call('toggle_browse', (), {}, None)
 
-        def view_focus_changed_has_listener(self, callback: Callable[[], None]) -> bool:
+        def view_focus_changed_has_listener(self, callback: Callable[[], None], /) -> bool:
             return self._has_listener('view_focus_changed', callback)
 
-        def zoom_view(self, direction: NavDirection | int, view_name: str, modifier_pressed: bool) -> None:
+        def zoom_view(self, direction: NavDirection | int, view_name: str, modifier_pressed: bool, /) -> None:
             """Zoom through the identifier string specified view into the given
             direction, if possible. Will silently return if the specified view
             can not perform the requested action.
             """
             return self._call('zoom_view', (direction, view_name, modifier_pressed, ), {}, None)
 
-    def add_average_process_usage_listener(self, callback: Callable[[], None]) -> None:
+    def add_average_process_usage_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('average_process_usage', callback)
 
-    def add_control_surfaces_listener(self, callback: Callable[[], None]) -> None:
+    def add_control_surfaces_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('control_surfaces', callback)
 
-    def add_open_dialog_count_listener(self, callback: Callable[[], None]) -> None:
+    def add_open_dialog_count_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('open_dialog_count', callback)
 
-    def add_peak_process_usage_listener(self, callback: Callable[[], None]) -> None:
+    def add_peak_process_usage_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('peak_process_usage', callback)
 
-    def add_unavailable_features_listener(self, callback: Callable[[], None]) -> None:
+    def add_unavailable_features_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('unavailable_features', callback)
 
     @property
@@ -150,7 +150,7 @@ class Application(LomObject):
         """Reports Live's average CPU load."""
         return self._get('average_process_usage', 0.0)
 
-    def average_process_usage_has_listener(self, callback: Callable[[], None]) -> bool:
+    def average_process_usage_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('average_process_usage', callback)
 
     @property
@@ -170,7 +170,7 @@ class Application(LomObject):
         """
         return self._get('control_surfaces', ('Base', 'Vector'))
 
-    def control_surfaces_has_listener(self, callback: Callable[[], None]) -> bool:
+    def control_surfaces_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('control_surfaces', callback)
 
     @property
@@ -211,7 +211,7 @@ class Application(LomObject):
         """Returns the full version string of Live."""
         return self._call('get_version_string', (), {}, '')
 
-    def has_option(self, option_name: str) -> bool:
+    def has_option(self, option_name: str, /) -> bool:
         """Returns True if the given entry exists in Options.txt, False otherwise."""
         return self._call('has_option', (option_name, ), {}, False)
 
@@ -225,7 +225,7 @@ class Application(LomObject):
         """The number of open dialogs in Live. 0 if not dialog is open."""
         return self._get('open_dialog_count', 0)
 
-    def open_dialog_count_has_listener(self, callback: Callable[[], None]) -> bool:
+    def open_dialog_count_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('open_dialog_count', callback)
 
     @property
@@ -233,33 +233,33 @@ class Application(LomObject):
         """Reports Live's peak CPU load."""
         return self._get('peak_process_usage', 0.0)
 
-    def peak_process_usage_has_listener(self, callback: Callable[[], None]) -> bool:
+    def peak_process_usage_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('peak_process_usage', callback)
 
-    def press_current_dialog_button(self, index: int) -> None:
+    def press_current_dialog_button(self, index: int, /) -> None:
         """Press a button, by index, on the current message box."""
         return self._call('press_current_dialog_button', (index, ), {}, None)
 
-    def remove_average_process_usage_listener(self, callback: Callable[[], None]) -> None:
+    def remove_average_process_usage_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('average_process_usage', callback)
 
-    def remove_control_surfaces_listener(self, callback: Callable[[], None]) -> None:
+    def remove_control_surfaces_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('control_surfaces', callback)
 
-    def remove_open_dialog_count_listener(self, callback: Callable[[], None]) -> None:
+    def remove_open_dialog_count_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('open_dialog_count', callback)
 
-    def remove_peak_process_usage_listener(self, callback: Callable[[], None]) -> None:
+    def remove_peak_process_usage_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('peak_process_usage', callback)
 
-    def remove_unavailable_features_listener(self, callback: Callable[[], None]) -> None:
+    def remove_unavailable_features_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('unavailable_features', callback)
 
-    def show_message(self, text: Text, buttons: MessageButtons | int=0, enable_markup: bool=False, show_success_icon: bool=False) -> int:
+    def show_message(self, text: Text, buttons: MessageButtons | int=0, enable_markup: bool=False, show_success_icon: bool=False, /) -> int:
         """Shows a message box, returning the position of the pressed button."""
         return self._call('show_message', (text, buttons, enable_markup, show_success_icon, ), {}, 0)
 
-    def show_on_the_fly_message(self, message: str, buttons: MessageButtons | int=0, enable_markup: bool=False, show_success_icon: bool=False, push_dialog_type: PushDialogType | int=0) -> int:
+    def show_on_the_fly_message(self, message: str, buttons: MessageButtons | int=0, enable_markup: bool=False, show_success_icon: bool=False, push_dialog_type: PushDialogType | int=0, /) -> int:
         """Same as show_message, but for when there is no predefined Text object."""
         return self._call('show_on_the_fly_message', (message, buttons, enable_markup, show_success_icon, push_dialog_type, ), {}, 0)
 
@@ -268,7 +268,7 @@ class Application(LomObject):
         """List of features that are unavailable due to limitations of the current Live edition."""
         return self._get('unavailable_features', ('Application', 'UnavailableFeatureVector'))
 
-    def unavailable_features_has_listener(self, callback: Callable[[], None]) -> bool:
+    def unavailable_features_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('unavailable_features', callback)
 
     @property
@@ -301,23 +301,23 @@ class ControlDescriptionVector(Vector):
 
 class ControlSurfaceProxy(MockObject):
     """Represents a control surface running in a different process. For use by M4L"""
-    def add_control_values_arrived_listener(self, callback: Callable[[], None]) -> None:
+    def add_control_values_arrived_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('control_values_arrived', callback)
 
-    def add_midi_received_listener(self, callback: Callable[[], None]) -> None:
+    def add_midi_received_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('midi_received', callback)
 
-    def add_pad_layout_listener(self, callback: Callable[[], None]) -> None:
+    def add_pad_layout_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('pad_layout', callback)
 
     @property
     def control_descriptions(self) -> ControlDescriptionVector:
         return self._get('control_descriptions', ('Application', 'ControlDescriptionVector'))
 
-    def control_values_arrived_has_listener(self, callback: Callable[[], None]) -> bool:
+    def control_values_arrived_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('control_values_arrived', callback)
 
-    def enable_receive_midi(self, enabled: bool) -> None:
+    def enable_receive_midi(self, enabled: bool, /) -> None:
         return self._call('enable_receive_midi', (enabled, ), {}, None)
 
     def fetch_received_midi_messages(self) -> tuple[tuple[int, ...], ...]:
@@ -326,10 +326,10 @@ class ControlSurfaceProxy(MockObject):
     def fetch_received_values(self) -> tuple[tuple[int, Any], ...]:
         return self._call('fetch_received_values', (), {}, ())
 
-    def grab_control(self, control_id: int) -> None:
+    def grab_control(self, control_id: int, /) -> None:
         return self._call('grab_control', (control_id, ), {}, None)
 
-    def midi_received_has_listener(self, callback: Callable[[], None]) -> bool:
+    def midi_received_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('midi_received', callback)
 
     @property
@@ -337,35 +337,35 @@ class ControlSurfaceProxy(MockObject):
         """The layout of pads on Push."""
         return self._get('pad_layout', '')
 
-    def pad_layout_has_listener(self, callback: Callable[[], None]) -> bool:
+    def pad_layout_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('pad_layout', callback)
 
-    def release_control(self, control_id: int) -> None:
+    def release_control(self, control_id: int, /) -> None:
         return self._call('release_control', (control_id, ), {}, None)
 
-    def remove_control_values_arrived_listener(self, callback: Callable[[], None]) -> None:
+    def remove_control_values_arrived_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('control_values_arrived', callback)
 
-    def remove_midi_received_listener(self, callback: Callable[[], None]) -> None:
+    def remove_midi_received_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('midi_received', callback)
 
-    def remove_pad_layout_listener(self, callback: Callable[[], None]) -> None:
+    def remove_pad_layout_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('pad_layout', callback)
 
-    def send_midi(self, midi_event_bytes: tuple[int, ...]) -> None:
+    def send_midi(self, midi_event_bytes: tuple[int, ...], /) -> None:
         return self._call('send_midi', (midi_event_bytes, ), {}, None)
 
-    def send_value(self, value: tuple[Any, ...]) -> None:
+    def send_value(self, value: tuple[Any, ...], /) -> None:
         return self._call('send_value', (value, ), {}, None)
 
-    def subscribe_to_control(self, control_id: int) -> None:
+    def subscribe_to_control(self, control_id: int, /) -> None:
         return self._call('subscribe_to_control', (control_id, ), {}, None)
 
     @property
     def type_name(self) -> str:
         return self._get('type_name', '')
 
-    def unsubscribe_from_control(self, control_id: int) -> None:
+    def unsubscribe_from_control(self, control_id: int, /) -> None:
         return self._call('unsubscribe_from_control', (control_id, ), {}, None)
 
 
@@ -408,12 +408,12 @@ def combine_apcs() -> bool:
     return call_function('Application', 'combine_apcs', (), {}, False)
 
 
-def encrypt_challenge(dongle1: int, dongle2: int, key_index: int=0) -> tuple[int, ...]:
+def encrypt_challenge(dongle1: int, dongle2: int, key_index: int=0, /) -> tuple[int, ...]:
     """Returns an encrypted challenge based on the TEA algortithm"""
     return call_function('Application', 'encrypt_challenge', (dongle1, dongle2, key_index, ), {}, ())
 
 
-def encrypt_challenge2(challenge: int) -> int:
+def encrypt_challenge2(challenge: int, /) -> int:
     """Returns the UMAC hash for the given challenge."""
     return call_function('Application', 'encrypt_challenge2', (challenge, ), {}, 0)
 
@@ -423,7 +423,7 @@ def get_application() -> Application:
     return call_function('Application', 'get_application', (), {}, ('Application', 'Application'))
 
 
-def get_random_int(min_value: int, max_value: int) -> int:
+def get_random_int(min_value: int, max_value: int, /) -> int:
     """Returns a random integer from the given range."""
     return call_function('Application', 'get_random_int', (min_value, max_value, ), {}, 0)
 

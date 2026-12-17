@@ -9,16 +9,16 @@ from .Base import Vector  # noqa: F401
 
 class CompressorDevice(Device):
     """This class represents a Compressor device."""
-    def add_available_input_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_input_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_input_routing_channels', callback)
 
-    def add_available_input_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def add_available_input_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('available_input_routing_types', callback)
 
-    def add_input_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_routing_channel', callback)
 
-    def add_input_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def add_input_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('input_routing_type', callback)
 
     @property
@@ -26,7 +26,7 @@ class CompressorDevice(Device):
         """Return a list of source channels for input routing in the sidechain."""
         return self._get('available_input_routing_channels', ('Track', 'RoutingChannelVector'))
 
-    def available_input_routing_channels_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_input_routing_channels_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_input_routing_channels', callback)
 
     @property
@@ -34,7 +34,7 @@ class CompressorDevice(Device):
         """Return a list of source types for input routing in the sidechain."""
         return self._get('available_input_routing_types', ('Track', 'RoutingTypeVector'))
 
-    def available_input_routing_types_has_listener(self, callback: Callable[[], None]) -> bool:
+    def available_input_routing_types_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('available_input_routing_types', callback)
 
     @property
@@ -49,7 +49,7 @@ class CompressorDevice(Device):
     def input_routing_channel(self, value: RoutingChannel) -> None:
         self._set('input_routing_channel', value, ('Track', 'RoutingChannel'))
 
-    def input_routing_channel_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_routing_channel_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_routing_channel', callback)
 
     @property
@@ -64,7 +64,7 @@ class CompressorDevice(Device):
     def input_routing_type(self, value: RoutingType) -> None:
         self._set('input_routing_type', value, ('Track', 'RoutingType'))
 
-    def input_routing_type_has_listener(self, callback: Callable[[], None]) -> bool:
+    def input_routing_type_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('input_routing_type', callback)
 
     @property
@@ -105,16 +105,16 @@ class CompressorDevice(Device):
         """Const access to the list of available automatable parameters for this device."""
         return self._get('parameters', ('Device', 'ATimeableValueVector'))
 
-    def remove_available_input_routing_channels_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_input_routing_channels_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_input_routing_channels', callback)
 
-    def remove_available_input_routing_types_listener(self, callback: Callable[[], None]) -> None:
+    def remove_available_input_routing_types_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('available_input_routing_types', callback)
 
-    def remove_input_routing_channel_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_routing_channel_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_routing_channel', callback)
 
-    def remove_input_routing_type_listener(self, callback: Callable[[], None]) -> None:
+    def remove_input_routing_type_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('input_routing_type', callback)
 
 __all__ = ['CompressorDevice']

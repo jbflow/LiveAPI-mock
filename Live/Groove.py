@@ -10,19 +10,19 @@ from .Base import Vector  # noqa: F401
 
 class Groove(LomObject):
     """This class represents a groove in Live."""
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_quantization_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_quantization_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('quantization_amount', callback)
 
-    def add_random_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_random_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('random_amount', callback)
 
-    def add_timing_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_timing_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('timing_amount', callback)
 
-    def add_velocity_amount_listener(self, callback: Callable[[], None]) -> None:
+    def add_velocity_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('velocity_amount', callback)
 
     @property
@@ -48,7 +48,7 @@ class Groove(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
     @property
@@ -60,7 +60,7 @@ class Groove(LomObject):
     def quantization_amount(self, value: float) -> None:
         self._set('quantization_amount', value, 0.0)
 
-    def quantization_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def quantization_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('quantization_amount', callback)
 
     @property
@@ -72,22 +72,22 @@ class Groove(LomObject):
     def random_amount(self, value: float) -> None:
         self._set('random_amount', value, 0.0)
 
-    def random_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def random_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('random_amount', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_quantization_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_quantization_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('quantization_amount', callback)
 
-    def remove_random_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_random_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('random_amount', callback)
 
-    def remove_timing_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_timing_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('timing_amount', callback)
 
-    def remove_velocity_amount_listener(self, callback: Callable[[], None]) -> None:
+    def remove_velocity_amount_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('velocity_amount', callback)
 
     @property
@@ -99,7 +99,7 @@ class Groove(LomObject):
     def timing_amount(self, value: float) -> None:
         self._set('timing_amount', value, 0.0)
 
-    def timing_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def timing_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('timing_amount', callback)
 
     @property
@@ -111,7 +111,7 @@ class Groove(LomObject):
     def velocity_amount(self, value: float) -> None:
         self._set('velocity_amount', value, 0.0)
 
-    def velocity_amount_has_listener(self, callback: Callable[[], None]) -> bool:
+    def velocity_amount_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('velocity_amount', callback)
 
 

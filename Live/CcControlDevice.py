@@ -9,43 +9,43 @@ from .Base import Vector  # noqa: F401
 
 class CcControlDevice(Device):
     """This class represents a CcControl device."""
-    def add_custom_bool_target_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_bool_target_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_bool_target', callback)
 
-    def add_custom_float_target_0_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_0_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_0', callback)
 
-    def add_custom_float_target_10_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_10_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_10', callback)
 
-    def add_custom_float_target_11_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_11_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_11', callback)
 
-    def add_custom_float_target_1_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_1_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_1', callback)
 
-    def add_custom_float_target_2_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_2_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_2', callback)
 
-    def add_custom_float_target_3_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_3_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_3', callback)
 
-    def add_custom_float_target_4_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_4_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_4', callback)
 
-    def add_custom_float_target_5_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_5_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_5', callback)
 
-    def add_custom_float_target_6_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_6_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_6', callback)
 
-    def add_custom_float_target_7_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_7_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_7', callback)
 
-    def add_custom_float_target_8_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_8_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_8', callback)
 
-    def add_custom_float_target_9_listener(self, callback: Callable[[], None]) -> None:
+    def add_custom_float_target_9_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('custom_float_target_9', callback)
 
     @property
@@ -57,7 +57,7 @@ class CcControlDevice(Device):
     def custom_bool_target(self, value: int) -> None:
         self._set('custom_bool_target', value, 0)
 
-    def custom_bool_target_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_bool_target_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_bool_target', callback)
 
     @property
@@ -74,7 +74,7 @@ class CcControlDevice(Device):
     def custom_float_target_0(self, value: int) -> None:
         self._set('custom_float_target_0', value, 0)
 
-    def custom_float_target_0_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_0_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_0', callback)
 
     @property
@@ -100,7 +100,7 @@ class CcControlDevice(Device):
     def custom_float_target_10(self, value: int) -> None:
         self._set('custom_float_target_10', value, 0)
 
-    def custom_float_target_10_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_10_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_10', callback)
 
     @property
@@ -117,7 +117,7 @@ class CcControlDevice(Device):
     def custom_float_target_11(self, value: int) -> None:
         self._set('custom_float_target_11', value, 0)
 
-    def custom_float_target_11_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_11_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_11', callback)
 
     @property
@@ -125,7 +125,7 @@ class CcControlDevice(Device):
         """Return the custom float target 11 list"""
         return self._get('custom_float_target_11_list', ('Base', 'StringVector'))
 
-    def custom_float_target_1_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_1_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_1', callback)
 
     @property
@@ -142,7 +142,7 @@ class CcControlDevice(Device):
     def custom_float_target_2(self, value: int) -> None:
         self._set('custom_float_target_2', value, 0)
 
-    def custom_float_target_2_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_2_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_2', callback)
 
     @property
@@ -159,7 +159,7 @@ class CcControlDevice(Device):
     def custom_float_target_3(self, value: int) -> None:
         self._set('custom_float_target_3', value, 0)
 
-    def custom_float_target_3_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_3_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_3', callback)
 
     @property
@@ -176,7 +176,7 @@ class CcControlDevice(Device):
     def custom_float_target_4(self, value: int) -> None:
         self._set('custom_float_target_4', value, 0)
 
-    def custom_float_target_4_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_4_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_4', callback)
 
     @property
@@ -193,7 +193,7 @@ class CcControlDevice(Device):
     def custom_float_target_5(self, value: int) -> None:
         self._set('custom_float_target_5', value, 0)
 
-    def custom_float_target_5_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_5_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_5', callback)
 
     @property
@@ -210,7 +210,7 @@ class CcControlDevice(Device):
     def custom_float_target_6(self, value: int) -> None:
         self._set('custom_float_target_6', value, 0)
 
-    def custom_float_target_6_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_6_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_6', callback)
 
     @property
@@ -227,7 +227,7 @@ class CcControlDevice(Device):
     def custom_float_target_7(self, value: int) -> None:
         self._set('custom_float_target_7', value, 0)
 
-    def custom_float_target_7_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_7_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_7', callback)
 
     @property
@@ -244,7 +244,7 @@ class CcControlDevice(Device):
     def custom_float_target_8(self, value: int) -> None:
         self._set('custom_float_target_8', value, 0)
 
-    def custom_float_target_8_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_8_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_8', callback)
 
     @property
@@ -261,7 +261,7 @@ class CcControlDevice(Device):
     def custom_float_target_9(self, value: int) -> None:
         self._set('custom_float_target_9', value, 0)
 
-    def custom_float_target_9_has_listener(self, callback: Callable[[], None]) -> bool:
+    def custom_float_target_9_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('custom_float_target_9', callback)
 
     @property
@@ -269,43 +269,43 @@ class CcControlDevice(Device):
         """Return the custom float target 9 list"""
         return self._get('custom_float_target_9_list', ('Base', 'StringVector'))
 
-    def remove_custom_bool_target_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_bool_target_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_bool_target', callback)
 
-    def remove_custom_float_target_0_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_0_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_0', callback)
 
-    def remove_custom_float_target_10_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_10_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_10', callback)
 
-    def remove_custom_float_target_11_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_11_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_11', callback)
 
-    def remove_custom_float_target_1_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_1_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_1', callback)
 
-    def remove_custom_float_target_2_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_2_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_2', callback)
 
-    def remove_custom_float_target_3_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_3_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_3', callback)
 
-    def remove_custom_float_target_4_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_4_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_4', callback)
 
-    def remove_custom_float_target_5_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_5_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_5', callback)
 
-    def remove_custom_float_target_6_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_6_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_6', callback)
 
-    def remove_custom_float_target_7_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_7_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_7', callback)
 
-    def remove_custom_float_target_8_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_8_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_8', callback)
 
-    def remove_custom_float_target_9_listener(self, callback: Callable[[], None]) -> None:
+    def remove_custom_float_target_9_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('custom_float_target_9', callback)
 
     def resend(self) -> None:

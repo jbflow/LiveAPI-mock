@@ -9,34 +9,34 @@ from .Base import Vector  # noqa: F401
 
 class Scene(LomObject):
     """This class represents an series of ClipSlots in Lives Sessionview matrix."""
-    def add_clip_slots_listener(self, callback: Callable[[], None]) -> None:
+    def add_clip_slots_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('clip_slots', callback)
 
-    def add_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color_index', callback)
 
-    def add_color_listener(self, callback: Callable[[], None]) -> None:
+    def add_color_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('color', callback)
 
-    def add_is_triggered_listener(self, callback: Callable[[], None]) -> None:
+    def add_is_triggered_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('is_triggered', callback)
 
-    def add_name_listener(self, callback: Callable[[], None]) -> None:
+    def add_name_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('name', callback)
 
-    def add_tempo_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_tempo_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tempo_enabled', callback)
 
-    def add_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def add_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('tempo', callback)
 
-    def add_time_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def add_time_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('time_signature_denominator', callback)
 
-    def add_time_signature_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def add_time_signature_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('time_signature_enabled', callback)
 
-    def add_time_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def add_time_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._add_listener('time_signature_numerator', callback)
 
     @property
@@ -49,7 +49,7 @@ class Scene(LomObject):
         """return a list of clipslots (see class AClipSlot) that this scene covers."""
         return self._get('clip_slots', ('Base', 'Vector'))
 
-    def clip_slots_has_listener(self, callback: Callable[[], None]) -> bool:
+    def clip_slots_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('clip_slots', callback)
 
     @property
@@ -61,7 +61,7 @@ class Scene(LomObject):
     def color(self, value: int) -> None:
         self._set('color', value, 0)
 
-    def color_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color', callback)
 
     @property
@@ -73,16 +73,16 @@ class Scene(LomObject):
     def color_index(self, value: int | None) -> None:
         self._set('color_index', value, None)
 
-    def color_index_has_listener(self, callback: Callable[[], None]) -> bool:
+    def color_index_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('color_index', callback)
 
-    def fire(self, force_legato: bool=False, can_select_scene_on_launch: bool=True) -> None:
+    def fire(self, force_legato: bool=False, can_select_scene_on_launch: bool=True, /) -> None:
         """Fire the scene directly. Will fire all clipslots that this scene owns and
         select the scene itself.
         """
         return self._call('fire', (force_legato, can_select_scene_on_launch, ), {}, None)
 
-    def fire_as_selected(self, force_legato: bool=False) -> None:
+    def fire_as_selected(self, force_legato: bool=False, /) -> None:
         """Fire the selected scene. Will fire all clipslots that this scene owns and
         select the next scene if necessary.
         """
@@ -98,7 +98,7 @@ class Scene(LomObject):
         """Const access to the scene's trigger state."""
         return self._get('is_triggered', False)
 
-    def is_triggered_has_listener(self, callback: Callable[[], None]) -> bool:
+    def is_triggered_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('is_triggered', callback)
 
     @property
@@ -110,40 +110,40 @@ class Scene(LomObject):
     def name(self, value: str) -> None:
         self._set('name', value, '')
 
-    def name_has_listener(self, callback: Callable[[], None]) -> bool:
+    def name_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('name', callback)
 
-    def remove_clip_slots_listener(self, callback: Callable[[], None]) -> None:
+    def remove_clip_slots_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('clip_slots', callback)
 
-    def remove_color_index_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_index_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color_index', callback)
 
-    def remove_color_listener(self, callback: Callable[[], None]) -> None:
+    def remove_color_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('color', callback)
 
-    def remove_is_triggered_listener(self, callback: Callable[[], None]) -> None:
+    def remove_is_triggered_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('is_triggered', callback)
 
-    def remove_name_listener(self, callback: Callable[[], None]) -> None:
+    def remove_name_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('name', callback)
 
-    def remove_tempo_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tempo_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tempo_enabled', callback)
 
-    def remove_tempo_listener(self, callback: Callable[[], None]) -> None:
+    def remove_tempo_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('tempo', callback)
 
-    def remove_time_signature_denominator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_time_signature_denominator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('time_signature_denominator', callback)
 
-    def remove_time_signature_enabled_listener(self, callback: Callable[[], None]) -> None:
+    def remove_time_signature_enabled_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('time_signature_enabled', callback)
 
-    def remove_time_signature_numerator_listener(self, callback: Callable[[], None]) -> None:
+    def remove_time_signature_numerator_listener(self, callback: Callable[[], None], /) -> None:
         self._remove_listener('time_signature_numerator', callback)
 
-    def set_fire_button_state(self, state: bool) -> None:
+    def set_fire_button_state(self, state: bool, /) -> None:
         """Set the scene's fire button state directly. Supports all launch modes."""
         return self._call('set_fire_button_state', (state, ), {}, None)
 
@@ -170,10 +170,10 @@ class Scene(LomObject):
     def tempo_enabled(self, value: bool) -> None:
         self._set('tempo_enabled', value, False)
 
-    def tempo_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tempo_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tempo_enabled', callback)
 
-    def tempo_has_listener(self, callback: Callable[[], None]) -> bool:
+    def tempo_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('tempo', callback)
 
     @property
@@ -188,7 +188,7 @@ class Scene(LomObject):
     def time_signature_denominator(self, value: int) -> None:
         self._set('time_signature_denominator', value, 0)
 
-    def time_signature_denominator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def time_signature_denominator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('time_signature_denominator', callback)
 
     @property
@@ -202,7 +202,7 @@ class Scene(LomObject):
     def time_signature_enabled(self, value: bool) -> None:
         self._set('time_signature_enabled', value, False)
 
-    def time_signature_enabled_has_listener(self, callback: Callable[[], None]) -> bool:
+    def time_signature_enabled_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('time_signature_enabled', callback)
 
     @property
@@ -217,7 +217,7 @@ class Scene(LomObject):
     def time_signature_numerator(self, value: int) -> None:
         self._set('time_signature_numerator', value, 0)
 
-    def time_signature_numerator_has_listener(self, callback: Callable[[], None]) -> bool:
+    def time_signature_numerator_has_listener(self, callback: Callable[[], None], /) -> bool:
         return self._has_listener('time_signature_numerator', callback)
 
 __all__ = ['Scene']

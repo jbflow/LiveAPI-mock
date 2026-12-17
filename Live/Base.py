@@ -50,16 +50,16 @@ class StringVector(Vector):
         self._extend(value)
 
 
-def get_text(classname: str, textname: str) -> Text:
+def get_text(classname: str, textname: str, /) -> Text:
     """Retrieves the (translated) Text identified by `classname` and `textname`."""
     return call_function('Base', 'get_text', (classname, textname, ), {}, ('Base', 'Text'))
 
 
-def log(string: str) -> None:
+def log(string: str, /) -> None:
     return call_function('Base', 'log', (string, ), {}, None)
 
 
-def subst_args(text: Text, arg1: str='', arg2: str='', arg3: str='', arg4: str='', arg5: str='') -> str:
+def subst_args(text: Text, arg1: str='', arg2: str='', arg3: str='', arg4: str='', arg5: str='', /) -> str:
     return call_function('Base', 'subst_args', (text, arg1, arg2, arg3, arg4, arg5, ), {}, '')
 
 __all__ = ['FloatVector', 'IntU64Vector', 'IntVector', 'LimitationError', 'ObjectVector', 'StringVector', 'Text', 'Timer', 'Vector', 'get_text', 'log', 'subst_args']
